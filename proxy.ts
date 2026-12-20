@@ -5,9 +5,15 @@ import {
 } from "@convex-dev/auth/nextjs/server";
 
 const isPublicPage = createRouteMatcher(["/login", "/invite/(.*)"]);
+// app/shell-fixture answers 404 in production; elsewhere the browser checks
+// open it with no session.
+const isShellFixture = createRouteMatcher(["/shell-fixture(.*)"]);
 
 export const proxy = convexAuthNextjsMiddleware(
   async (request, { convexAuth }) => {
+    if (process.env.NODE_ENV !== "production" && isShellFixture(request)) {
+      return;
+    }
     const isAuthenticated = await convexAuth.isAuthenticated();
     if (!isPublicPage(request) && !isAuthenticated) {
       return nextjsMiddlewareRedirect(request, "/login");

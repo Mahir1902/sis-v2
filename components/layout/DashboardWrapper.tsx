@@ -4,16 +4,13 @@ import { useConvexAuth, useQuery } from "convex/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { api } from "@/convex/_generated/api";
-import { useSidebar } from "@/hooks/use-sidebar";
-import { cn } from "@/lib/utils";
-import { Sidebar } from "./Sidebar";
+import { DashboardShell } from "./DashboardShell";
 
 const AUTH_GRACE_PERIOD_MS = 10_000;
 
 export function DashboardWrapper({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const { isAuthenticated, isLoading } = useConvexAuth();
-  const { isCollapsed } = useSidebar();
   const me = useQuery(api.users.getMe);
 
   // Cache the last valid user so we don't flash a loading spinner when `me`
@@ -81,19 +78,11 @@ export function DashboardWrapper({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="h-screen bg-gray-50 overflow-hidden">
-      <Sidebar
-        caller={displayUser.isActive ? displayUser : undefined}
-        email={displayUser.email}
-      />
-      <main
-        className={cn(
-          "transition-all duration-300 h-full flex flex-col overflow-hidden",
-          isCollapsed ? "pl-16" : "pl-[300px]",
-        )}
-      >
-        <div className="flex-1 min-h-0 overflow-auto p-6">{children}</div>
-      </main>
-    </div>
+    <DashboardShell
+      caller={displayUser.isActive ? displayUser : undefined}
+      email={displayUser.email}
+    >
+      {children}
+    </DashboardShell>
   );
 }
