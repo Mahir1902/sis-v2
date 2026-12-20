@@ -579,7 +579,6 @@ function PromotionsPageContent() {
               </div>
 
               <Button
-                className="bg-school-green hover:bg-school-green/90 text-white"
                 disabled={isSubmitting || actionableCount === 0}
                 onClick={() => {
                   if (!selectedTargetYearId) {
@@ -628,7 +627,6 @@ function PromotionsPageContent() {
             <AlertDialogAction
               onClick={handleConfirmPromotion}
               disabled={isSubmitting}
-              className="bg-school-green hover:bg-school-green/90 text-white"
             >
               {isSubmitting ? "Processing..." : "Confirm"}
             </AlertDialogAction>
@@ -713,7 +711,6 @@ function PromotionsPageContent() {
                 </Button>
                 <Button
                   type="submit"
-                  className="bg-school-green hover:bg-school-green/90 text-white"
                   disabled={createYearForm.formState.isSubmitting}
                   aria-label="Create academic year"
                 >

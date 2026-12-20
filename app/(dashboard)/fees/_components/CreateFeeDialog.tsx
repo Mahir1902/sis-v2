@@ -249,7 +249,6 @@ export function CreateFeeDialog({
               </Button>
               <Button
                 type="submit"
-                className="bg-school-green hover:bg-school-green/90 text-white"
                 disabled={form.formState.isSubmitting}
                 aria-label="Create fee structure"
               >

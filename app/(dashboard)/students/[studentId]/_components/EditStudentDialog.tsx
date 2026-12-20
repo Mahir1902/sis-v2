@@ -885,11 +885,7 @@ export function EditStudentDialog({
                 >
                   Cancel
                 </Button>
-                <Button
-                  type="submit"
-                  className="bg-school-green hover:bg-school-green/90 text-white"
-                  disabled={isSubmitting}
-                >
+                <Button type="submit" disabled={isSubmitting}>
                   {isSubmitting ? "Saving\u2026" : "Save Changes"}
                 </Button>
               </DialogFooter>

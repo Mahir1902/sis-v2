@@ -503,7 +503,6 @@ export function QuestionManager({
                       Cancel
                     </Button>
                     <Button
-                      className="bg-school-green hover:bg-school-green/90 text-white"
                       disabled={
                         isSubmitting ||
                         !customFitsRemaining ||
@@ -613,7 +612,6 @@ export function QuestionManager({
                         </Button>
                         <Button
                           type="submit"
-                          className="bg-school-green hover:bg-school-green/90 text-white"
                           disabled={
                             isSubmitting ||
                             !quickFitsRemaining ||

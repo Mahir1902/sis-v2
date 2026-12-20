@@ -206,7 +206,6 @@ export function EditAssessmentDialog({
               </Button>
               <Button
                 type="submit"
-                className="bg-school-green hover:bg-school-green/90 text-white"
                 disabled={isSubmitting}
                 aria-label="Save assessment changes"
               >

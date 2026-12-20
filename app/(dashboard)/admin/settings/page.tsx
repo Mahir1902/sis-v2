@@ -117,10 +117,7 @@ function AdminSettingsPageContent() {
                 )}
               </TabsTrigger>
             </TabsList>
-            <Button
-              onClick={() => setInviteOpen(true)}
-              className="bg-school-green hover:bg-school-green/90 text-white"
-            >
+            <Button onClick={() => setInviteOpen(true)}>
               <UserPlus className="h-4 w-4" />
               Invite user
             </Button>

@@ -204,7 +204,7 @@ function AssessmentDetailContent({
             Define the questions and their mark allocations first.
           </p>
           <Button
-            className="mt-4 bg-school-green hover:bg-school-green/90 text-white"
+            className="mt-4"
             onClick={() => setQuestionManagerOpen(true)}
             aria-label="Add questions to this assessment"
           >

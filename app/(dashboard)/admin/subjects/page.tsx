@@ -73,10 +73,7 @@ function SubjectsPageContent() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-gray-900">Subjects</h1>
-        <Button
-          onClick={() => setCreateOpen(true)}
-          className="bg-school-green hover:bg-school-green/90 text-white"
-        >
+        <Button onClick={() => setCreateOpen(true)}>
           <Plus className="h-4 w-4 mr-1.5" />
           Add Subject
         </Button>
@@ -100,10 +97,7 @@ function SubjectsPageContent() {
           <p className="text-sm text-gray-400 mt-1">
             Add subjects to get started with the assessment system.
           </p>
-          <Button
-            onClick={() => setCreateOpen(true)}
-            className="mt-4 bg-school-green hover:bg-school-green/90 text-white"
-          >
+          <Button onClick={() => setCreateOpen(true)} className="mt-4">
             <Plus className="h-4 w-4 mr-1.5" />
             Add Subject
           </Button>
@@ -275,12 +269,7 @@ function CreateSubjectDialog({
               <Button type="button" variant="outline" onClick={onClose}>
                 Cancel
               </Button>
-              <Button
-                type="submit"
-                className="bg-school-green hover:bg-school-green/90 text-white"
-              >
-                Add Subject
-              </Button>
+              <Button type="submit">Add Subject</Button>
             </div>
           </form>
         </Form>

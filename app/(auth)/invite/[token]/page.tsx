@@ -179,11 +179,7 @@ function AcceptForm({
                 </FormItem>
               )}
             />
-            <Button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full bg-school-green hover:bg-school-green/90 text-white"
-            >
+            <Button type="submit" disabled={isSubmitting} className="w-full">
               {isSubmitting ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" /> Creating account…

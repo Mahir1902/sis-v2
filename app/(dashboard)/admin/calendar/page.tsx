@@ -180,7 +180,6 @@ function SemesterBoundary({ year }: { year: Doc<"academicYears"> }) {
           size="sm"
           onClick={save}
           disabled={saving || !value || value === saved}
-          className="bg-school-green text-white hover:bg-school-green/90"
         >
           Save
         </Button>
@@ -445,7 +444,7 @@ function AddClosureForm({
           <Button
             type="submit"
             disabled={form.formState.isSubmitting}
-            className="w-full bg-school-green text-white hover:bg-school-green/90"
+            className="w-full"
           >
             Add closure
           </Button>

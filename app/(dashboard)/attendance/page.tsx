@@ -286,11 +286,7 @@ function Register({ classKey, date }: { classKey: ClassKey; date: string }) {
                 ? `${reg.exceptions.length} exception${reg.exceptions.length === 1 ? "" : "s"} marked.`
                 : "Nothing tapped yet — this day is not marked until you confirm."}
         </p>
-        <Button
-          onClick={handleSave}
-          disabled={locked || saving}
-          className="bg-school-green text-white hover:bg-school-green/90"
-        >
+        <Button onClick={handleSave} disabled={locked || saving}>
           {reg.buttonLabel}
         </Button>
       </div>
