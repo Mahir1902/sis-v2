@@ -273,7 +273,6 @@ export function EditFeeDialog({ open, onClose, fee }: EditFeeDialogProps) {
               </Button>
               <Button
                 type="submit"
-                className="bg-school-green hover:bg-school-green/90 text-white"
                 disabled={form.formState.isSubmitting}
                 aria-label="Save fee changes"
               >

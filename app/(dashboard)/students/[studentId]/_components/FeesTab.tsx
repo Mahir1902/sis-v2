@@ -231,7 +231,6 @@ export function FeesTab({ studentId }: FeesTabProps) {
             <Button
               size="sm"
               onClick={() => setCollectDialogOpen(true)}
-              className="bg-school-green hover:bg-school-green/90 text-white"
               aria-label="Collect selected fees"
             >
               Collect Fees

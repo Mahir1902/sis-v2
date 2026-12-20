@@ -245,7 +245,6 @@ export function AssignFeeDialog({
           <Button
             onClick={handleSubmit}
             disabled={!canSubmit}
-            className="bg-school-green hover:bg-school-green/90 text-white"
             aria-label="Assign fee to student"
           >
             {isSubmitting ? (

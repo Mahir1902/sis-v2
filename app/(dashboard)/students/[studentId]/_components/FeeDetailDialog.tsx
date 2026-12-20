@@ -222,7 +222,7 @@ export function FeeDetailDialog({
                   Apply Discount
                 </Button>
                 <Button
-                  className="flex-1 bg-school-green hover:bg-school-green/90 text-white"
+                  className="flex-1"
                   onClick={onCollectFee}
                   aria-label="Collect payment for this fee"
                 >
@@ -519,7 +519,6 @@ function ApplyDiscountSubDialog({
                 <Button
                   onClick={handleApplyDiscount}
                   disabled={!selectedRule || isSubmitting}
-                  className="bg-school-green hover:bg-school-green/90 text-white"
                   aria-label="Confirm and apply the selected discount"
                 >
                   {isSubmitting ? "Applying..." : "Apply Discount"}

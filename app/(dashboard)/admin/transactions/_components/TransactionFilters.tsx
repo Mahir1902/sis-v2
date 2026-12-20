@@ -523,7 +523,7 @@ export function TransactionFilters({
                 Reset
               </Button>
               <Button
-                className="flex-1 bg-school-green hover:bg-school-green/90"
+                className="flex-1"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Apply filters and close"
               >

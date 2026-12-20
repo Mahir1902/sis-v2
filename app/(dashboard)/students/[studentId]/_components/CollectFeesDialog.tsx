@@ -513,7 +513,6 @@ export function CollectFeesDialog({
           <Button
             onClick={handleCollect}
             disabled={isSubmitting || selectedFees.length === 0}
-            className="bg-school-green hover:bg-school-green/90 text-white"
             aria-label="Confirm fee collection"
           >
             {isSubmitting ? (
@@ -665,7 +664,6 @@ function PerStructureFutureMonths({
           size="sm"
           onClick={handleAdd}
           disabled={selected.size === 0 || isAdding}
-          className="bg-school-green hover:bg-school-green/90 text-white"
           aria-label={`Add selected future months for ${group.structureName}`}
         >
           {isAdding ? (

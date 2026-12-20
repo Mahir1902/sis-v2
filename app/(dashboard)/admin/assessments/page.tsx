@@ -238,7 +238,6 @@ function AssessmentsPageContent() {
         <Button
           onClick={openCreateFresh}
           disabled={!selectedLevelId || !selectedYearId}
-          className="bg-school-green hover:bg-school-green/90 text-white"
         >
           <Plus className="h-4 w-4 mr-1.5" />
           Create Assessment
@@ -841,10 +840,7 @@ function CreateAssessmentDialog({
               <Button type="button" variant="outline" onClick={onClose}>
                 Cancel
               </Button>
-              <Button
-                type="submit"
-                className="bg-school-green hover:bg-school-green/90 text-white"
-              >
+              <Button type="submit">
                 {bulkMode ? "Create CA-1/2/3" : "Create"}
               </Button>
             </div>

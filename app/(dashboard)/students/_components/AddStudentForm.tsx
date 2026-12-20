@@ -85,19 +85,11 @@ export function AddStudentForm({ onSuccess }: AddStudentFormProps) {
             <span />
           )}
           {step < 3 ? (
-            <Button
-              type="button"
-              onClick={handleNext}
-              className="bg-school-green hover:bg-school-green/90 text-white"
-            >
+            <Button type="button" onClick={handleNext}>
               Next
             </Button>
           ) : (
-            <Button
-              type="submit"
-              disabled={isSubmitting}
-              className="bg-school-green hover:bg-school-green/90 text-white"
-            >
+            <Button type="submit" disabled={isSubmitting}>
               {isSubmitting ? "Submitting…" : "Complete Admission"}
             </Button>
           )}

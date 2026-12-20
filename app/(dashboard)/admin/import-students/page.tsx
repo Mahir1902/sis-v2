@@ -164,10 +164,7 @@ function DropZone({ onFile }: { onFile: (file: File) => void }) {
       <p className="mt-1 text-sm text-gray-500">
         .xlsx · every sheet in the file is imported
       </p>
-      <Button
-        type="button"
-        className="mt-4 bg-school-green hover:bg-school-green/90"
-      >
+      <Button type="button" className="mt-4">
         <Upload className="mr-2 h-4 w-4" aria-hidden="true" />
         Choose file
       </Button>
@@ -348,11 +345,7 @@ function CommitBar({
           {phase.created} created · {phase.updated} updated · {phase.skipped}{" "}
           skipped
         </p>
-        <Button
-          size="sm"
-          className="ml-auto bg-school-green hover:bg-school-green/90"
-          onClick={onReset}
-        >
+        <Button size="sm" className="ml-auto" onClick={onReset}>
           Import another file
         </Button>
       </div>
@@ -376,7 +369,7 @@ function CommitBar({
         </strong>
       </span>
       <Button
-        className="ml-auto bg-school-green hover:bg-school-green/90"
+        className="ml-auto"
         // A file-level abort means nothing at all may be written (§3.2); a
         // file of nothing but rejections has nothing to write.
         disabled={phase.preview.fileError !== undefined || writable === 0}

@@ -227,7 +227,7 @@ function FeeDetailContent({ levelId }: { levelId: Id<"standardLevels"> }) {
             Add your first fee type to this standard level
           </p>
           <Button
-            className="mt-4 bg-school-green hover:bg-school-green/90 text-white"
+            className="mt-4"
             onClick={() => setCreateDialogOpen(true)}
             aria-label="Add your first fee type"
           >
@@ -270,7 +270,6 @@ function FeeDetailContent({ levelId }: { levelId: Id<"standardLevels"> }) {
           </p>
         </div>
         <Button
-          className="bg-school-green hover:bg-school-green/90 text-white"
           onClick={() => setCreateDialogOpen(true)}
           aria-label="Add a new fee type"
         >

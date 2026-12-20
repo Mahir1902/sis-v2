@@ -205,11 +205,7 @@ export function InviteUserDialog({
                   >
                     Cancel
                   </Button>
-                  <Button
-                    type="submit"
-                    className="bg-school-green hover:bg-school-green/90 text-white"
-                    disabled={form.formState.isSubmitting}
-                  >
+                  <Button type="submit" disabled={form.formState.isSubmitting}>
                     <Send className="h-4 w-4" />
                     {form.formState.isSubmitting
                       ? "Creating..."
@@ -350,11 +346,7 @@ function InviteReveal({
         <Button type="button" variant="ghost" onClick={onInviteAnother}>
           Invite another
         </Button>
-        <Button
-          type="button"
-          onClick={onDone}
-          className="bg-school-green hover:bg-school-green/90 text-white"
-        >
+        <Button type="button" onClick={onDone}>
           Done
         </Button>
       </DialogFooter>

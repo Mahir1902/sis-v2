@@ -154,7 +154,6 @@ export function ReadmitDialog({
               <Button
                 type="submit"
                 disabled={loading || form.formState.isSubmitting}
-                className="bg-school-green hover:bg-school-green/90"
               >
                 {form.formState.isSubmitting ? "Re-admitting…" : "Re-admit"}
               </Button>

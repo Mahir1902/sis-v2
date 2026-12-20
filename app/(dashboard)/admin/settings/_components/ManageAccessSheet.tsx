@@ -290,7 +290,6 @@ function AccessForm({
           <Button
             type="submit"
             disabled={!hasChanges || isSaving || changedElsewhere}
-            className="bg-school-green text-white hover:bg-school-green/90"
           >
             {isSaving ? "Saving…" : "Save access"}
           </Button>

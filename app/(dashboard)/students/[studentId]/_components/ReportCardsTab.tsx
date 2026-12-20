@@ -85,11 +85,7 @@ export function ReportCardsTab({ studentId }: ReportCardsTabProps) {
           {reportCards.length} report card{reportCards.length !== 1 ? "s" : ""}
         </p>
         {canUpload && (
-          <Button
-            size="sm"
-            onClick={() => setUploadOpen(true)}
-            className="bg-school-green hover:bg-school-green/90 text-white"
-          >
+          <Button size="sm" onClick={() => setUploadOpen(true)}>
             <Plus className="h-4 w-4 mr-1" />
             Upload
           </Button>
@@ -377,7 +373,6 @@ function UploadReportCardDialog({
             <Button
               onClick={handleSubmit}
               disabled={isUploading || !file || !enrollmentId}
-              className="bg-school-green hover:bg-school-green/90 text-white"
             >
               {isUploading ? "Uploading…" : "Upload"}
             </Button>

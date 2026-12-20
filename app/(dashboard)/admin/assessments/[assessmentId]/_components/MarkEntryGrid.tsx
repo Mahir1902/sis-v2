@@ -347,7 +347,6 @@ export function MarkEntryGrid({
           <Button
             onClick={handleSave}
             disabled={changeCount === 0 || isSaving}
-            className="bg-school-green hover:bg-school-green/90 text-white"
             aria-label={`Save ${changeCount} mark entries`}
           >
             <Save className="h-4 w-4 mr-1.5" />
@@ -496,7 +495,6 @@ export function MarkEntryGrid({
             onClick={handleSave}
             disabled={isSaving}
             size="sm"
-            className="bg-school-green hover:bg-school-green/90 text-white"
             aria-label={`Save ${changeCount} mark entries`}
           >
             <Save className="h-4 w-4 mr-1" />

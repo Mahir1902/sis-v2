@@ -109,11 +109,7 @@ function LoginForm() {
                 </FormItem>
               )}
             />
-            <Button
-              type="submit"
-              className="w-full bg-school-green hover:bg-school-green/90 text-white"
-              disabled={isLoading}
-            >
+            <Button type="submit" className="w-full" disabled={isLoading}>
               {isLoading ? "Signing in…" : "Sign In"}
             </Button>
           </form>
