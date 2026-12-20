@@ -1,0 +1,218 @@
+/**
+ * The named list of views the screenshot harness photographs.
+ *
+ * Each view is `{ name, role, open }`. `open(ctx)` navigates and leaves the
+ * page ready to shoot; `ctx` carries `page`, `ids` (resolved from the seeded
+ * data) and small helpers. Names are the file names, so keep them stable:
+ * before/after pairs across pull requests match on them.
+ *
+ * A view that needs a dialog or tab opened does it inside `open`, and the
+ * harness waits for the network to settle and animations to finish before the
+ * shot.
+ */
+
+const VIEWPORTS = [
+  { width: 375, height: 812 },
+  { width: 1280, height: 800 },
+];
+
+/** Click a button by its visible name and wait for the dialog/sheet it opens. */
+async function openDialog(page, buttonName, { exact = false } = {}) {
+  await page.getByRole("button", { name: buttonName, exact }).first().click();
+  await page.locator('[role="dialog"], [role="alertdialog"]').first().waitFor();
+}
+
+async function openTab(page, tabName) {
+  await page.getByRole("tab", { name: tabName }).click();
+}
+
+/** Pick an option in a Select, by the trigger's label and the option's name. */
+async function choose(page, selectLabel, optionName) {
+  await page.getByRole("combobox", { name: selectLabel }).first().click();
+  await page.getByRole("option", { name: optionName }).first().click();
+}
+
+/** The seeded class every class-scoped view opens: Grade 5 at Campus 01. */
+async function chooseClass(page) {
+  await choose(page, "Select class", /Grade 5/);
+  await choose(page, "Select campus", "Campus 01");
+}
+
+const admin = (name, open) => ({ name, role: "admin", open });
+const teacher = (name, open) => ({ name, role: "teacher", open });
+const student = (name, open) => ({ name, role: "student", open });
+
+export const views = [
+  // ── Admin: overview and students ──────────────────────────────────────────
+  admin("dashboard", ({ goto }) => goto("/dashboard")),
+  // The one view shot with the sidebar as it loads; see `goto` in shoot.mjs.
+  admin("shell-sidebar-as-loaded", async ({ page }) => {
+    await page.goto("/dashboard");
+  }),
+  admin("students-list", ({ goto }) => goto("/students")),
+  admin("students-add-dialog", async ({ goto, page }) => {
+    await goto("/students");
+    await openDialog(page, /add student/i);
+  }),
+  admin("student-tab-fees", ({ goto, ids }) =>
+    goto(`/students/${ids.student}`),
+  ),
+  admin("student-tab-grades", async ({ goto, ids, page }) => {
+    await goto(`/students/${ids.student}`);
+    await openTab(page, /^grades/i);
+  }),
+  admin("student-tab-attendance", async ({ goto, ids, page }) => {
+    await goto(`/students/${ids.student}`);
+    await openTab(page, /attendance/i);
+  }),
+  admin("student-tab-academic-history", async ({ goto, ids, page }) => {
+    await goto(`/students/${ids.student}`);
+    await openTab(page, /academic history/i);
+  }),
+  admin("student-tab-report-cards", async ({ goto, ids, page }) => {
+    await goto(`/students/${ids.student}`);
+    await openTab(page, /report cards/i);
+  }),
+  admin("student-assign-fee-dialog", async ({ goto, ids, page }) => {
+    await goto(`/students/${ids.student}`);
+    await openTab(page, /fees/i);
+    await openDialog(page, /assign new fee/i);
+  }),
+  admin("student-collect-fees-dialog", async ({ goto, ids, page }) => {
+    await goto(`/students/${ids.unpaidStudent}`);
+    await openTab(page, /fees/i);
+    await page.getByRole("checkbox").nth(1).check();
+    await openDialog(page, /collect selected fees/i);
+  }),
+  admin("student-edit-dialog", async ({ goto, ids, page }) => {
+    await goto(`/students/${ids.student}`);
+    await openDialog(page, "Edit student");
+  }),
+  admin("student-status-menu", async ({ goto, ids, page }) => {
+    await goto(`/students/${ids.student}`);
+    await page
+      .getByRole("button", { name: /change status/i })
+      .first()
+      .click();
+    await page.getByRole("menu").waitFor();
+  }),
+
+  // ── Admin: fees and receipts ──────────────────────────────────────────────
+  admin("student-fees", ({ goto }) => goto("/student-fees")),
+  admin("fee-structures", ({ goto }) => goto("/fees")),
+  admin("fee-structures-level", ({ goto, ids }) => goto(`/fees/${ids.level}`)),
+  admin("fee-structures-create-dialog", async ({ goto, ids, page }) => {
+    await goto(`/fees/${ids.level}`);
+    await openDialog(page, "Add a new fee type");
+  }),
+  admin("receipts-list", ({ goto }) => goto("/receipts")),
+  admin("receipt-detail", ({ goto, ids }) => goto(`/receipts/${ids.receipt}`)),
+  admin("receipt-voided", ({ goto, ids }) =>
+    goto(`/receipts/${ids.voidedReceipt}`),
+  ),
+  admin("receipt-void-dialog", async ({ goto, ids, page }) => {
+    await goto(`/receipts/${ids.receipt}`);
+    await openDialog(page, "Void this receipt");
+  }),
+  admin("receipt-reissue-dialog", async ({ goto, ids, page }) => {
+    await goto(`/receipts/${ids.receipt}`);
+    await openDialog(page, "Void and re-issue this receipt");
+  }),
+  admin("receipt-edit-dialog", async ({ goto, ids, page }) => {
+    await goto(`/receipts/${ids.receipt}`);
+    await openDialog(page, "Edit", { exact: true });
+  }),
+  admin("transactions", ({ goto }) => goto("/admin/transactions")),
+
+  // ── Admin: grades and assessments ─────────────────────────────────────────
+  admin("assessments", async ({ goto, page }) => {
+    await goto("/admin/assessments");
+    await page.getByRole("button", { name: "Select Grade 5" }).click();
+  }),
+  admin("assessment-create-dialog", async ({ goto, page }) => {
+    await goto("/admin/assessments");
+    await page.getByRole("button", { name: "Select Grade 5" }).click();
+    await openDialog(page, "Create Assessment");
+  }),
+  admin("assessment-mark-entry", async ({ goto, ids, page }) => {
+    await goto(`/admin/assessments/${ids.assessment}`);
+    await choose(page, "Select campus", "Campus 01");
+  }),
+  admin("assessment-questions-dialog", async ({ goto, ids, page }) => {
+    await goto(`/admin/assessments/${ids.assessment}`);
+    await openDialog(page, "Manage questions for this assessment");
+  }),
+  admin("class-analytics", async ({ goto, ids, page }) => {
+    await goto("/admin/class-analytics");
+    await choose(page, "Select campus", "Campus 01");
+    await choose(page, "Select standard level", "Grade 5");
+    await choose(page, "Select academic year", ids.yearName);
+  }),
+  admin("subjects", ({ goto }) => goto("/admin/subjects")),
+
+  // ── Admin: administration ─────────────────────────────────────────────────
+  admin("import-students", ({ goto }) => goto("/admin/import-students")),
+  admin("promotions", async ({ goto, ids, page }) => {
+    await goto("/admin/promotions");
+    await choose(page, "Select source academic year", ids.yearName);
+    await choose(page, "Select grade level", "Grade 5");
+    await choose(page, "Select campus", "Campus 01");
+  }),
+  admin("audit-log", ({ goto }) => goto("/admin/audit-log")),
+  admin("calendar", ({ goto }) => goto("/admin/calendar")),
+  admin("settings-users", ({ goto }) => goto("/admin/settings")),
+  admin("settings-pending-invites", async ({ goto, page }) => {
+    await goto("/admin/settings");
+    await openTab(page, /pending invites/i);
+  }),
+  admin("settings-invite-dialog", async ({ goto, page }) => {
+    await goto("/admin/settings");
+    await openDialog(page, "Invite user");
+  }),
+  admin("settings-manage-access-sheet", async ({ goto, page }) => {
+    await goto("/admin/settings");
+    await openDialog(page, "Manage access for Mahfuz Alam");
+  }),
+
+  // ── Admin: attendance ─────────────────────────────────────────────────────
+  admin("attendance-register", async ({ goto, page }) => {
+    await goto("/attendance");
+    await chooseClass(page);
+  }),
+  admin("attendance-today", ({ goto }) => goto("/attendance/today")),
+  admin("attendance-report", async ({ goto, page }) => {
+    await goto("/attendance/report");
+    await chooseClass(page);
+  }),
+
+  // ── Teacher ───────────────────────────────────────────────────────────────
+  teacher("teacher-students-list", ({ goto }) => goto("/students")),
+  teacher("teacher-student", ({ goto, ids }) =>
+    goto(`/students/${ids.student}`),
+  ),
+  teacher("teacher-attendance-register", async ({ goto, page }) => {
+    await goto("/attendance");
+    await chooseClass(page);
+  }),
+  teacher("teacher-attendance-today", ({ goto }) => goto("/attendance/today")),
+
+  // ── Student account ───────────────────────────────────────────────────────
+  student("student-own-fees", ({ goto, ids }) =>
+    goto(`/students/${ids.student}`),
+  ),
+  student("student-own-grades", async ({ goto, ids, page }) => {
+    await goto(`/students/${ids.student}`);
+    await openTab(page, /^grades/i);
+  }),
+];
+
+/** Shot under `emulateMedia({ media: "print" })`, at the desktop size only. */
+export const printViews = [
+  {
+    name: "receipt-print",
+    role: "admin",
+    path: ({ ids }) => `/receipts/${ids.receipt}`,
+  },
+];
+
+export { VIEWPORTS };
