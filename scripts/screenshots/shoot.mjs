@@ -2,7 +2,7 @@
  * Signs in per role against a running app and saves every named view.
  * Started by `run.mjs`; configured through environment variables:
  *
- *   SIS_SHOT_BASE_URL   the harness's Next server (never port 3000)
+ *   SIS_SHOT_BASE_URL   the harness's Next server
  *   SIS_SHOT_OUT        folder for the PNGs (outside the repository)
  *   SIS_SHOT_THEME      light (default) or dark
  *   SIS_SHOT_PASSWORD   the password the seed gave the three accounts
@@ -33,12 +33,6 @@ function requiredEnv(name) {
   const value = process.env[name];
   if (!value) throw new Error(`${name} is not set`);
   return value;
-}
-
-if (new URL(baseURL).port === "3000") {
-  throw new Error(
-    "Port 3000 is the captain's own dev server; not shooting it.",
-  );
 }
 
 async function signIn(browser, role) {

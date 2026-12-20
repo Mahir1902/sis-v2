@@ -166,8 +166,8 @@ async function main() {
     fail(`port ${options.port} is in use; pass --port`);
   }
 
-  // SIS_SCREENSHOTS_WORK_DIR pins the scratch folder, so a supervisor can find
-  // harness.pid there and stop the run (SIGTERM stops the backend and server).
+  // SIS_SCREENSHOTS_WORK_DIR pins where the work folder is made and gets a
+  // harness.pid, so a supervisor can stop the run (SIGTERM stops everything).
   workDir = process.env.SIS_SCREENSHOTS_WORK_DIR
     ? fs.mkdtempSync(path.join(process.env.SIS_SCREENSHOTS_WORK_DIR, "run-"))
     : fs.mkdtempSync(path.join(os.tmpdir(), "sis-screenshots-"));
@@ -177,16 +177,32 @@ async function main() {
       String(process.pid),
     );
   }
-  fs.writeFileSync(path.join(workDir, "harness.pid"), String(process.pid));
   log(`work folder ${workDir}`);
 
   // ── 1. Local Convex backend, from a scratch copy of the functions ─────────
   const scratch = path.join(workDir, "project");
   fs.mkdirSync(scratch);
-  for (const dir of ["convex", "lib"]) {
-    fs.cpSync(path.join(repo, dir), path.join(scratch, dir), {
-      recursive: true,
-    });
+  // Only files git tracks or would track: ignored local files (fixtures with
+  // real data, private seed scripts) must neither leave the working copy nor
+  // be pushed to the backend.
+  const sources = execFileSync(
+    "git",
+    [
+      "ls-files",
+      "--cached",
+      "--others",
+      "--exclude-standard",
+      "-z",
+      "convex",
+      "lib",
+    ],
+    { cwd: repo, encoding: "utf8" },
+  )
+    .split("\0")
+    .filter((file) => file && fs.existsSync(path.join(repo, file)));
+  for (const file of sources) {
+    fs.mkdirSync(path.dirname(path.join(scratch, file)), { recursive: true });
+    fs.copyFileSync(path.join(repo, file), path.join(scratch, file));
   }
   fs.copyFileSync(
     path.join(repo, "package.json"),
@@ -252,7 +268,11 @@ async function main() {
     ].join("\n"),
     { mode: 0o600 },
   );
-  convex(scratch, ["env", "set", "--from-file", backendEnvFile, "--force"]);
+  try {
+    convex(scratch, ["env", "set", "--from-file", backendEnvFile, "--force"]);
+  } finally {
+    fs.rmSync(backendEnvFile, { force: true }); // holds the private key
+  }
 
   // ── 3. Seed ───────────────────────────────────────────────────────────────
   log("seeding made-up school data");
@@ -356,21 +376,33 @@ async function main() {
   return failed ? 1 : 0;
 }
 
+/**
+ * Stops the servers and, unless the run failed, deletes the work folder (the
+ * backend's database, the copied functions, logs, the serve-mode password).
+ * A failed run keeps it, because its error message points at the logs there.
+ */
+async function finish(code, { keepWorkDir }) {
+  const stopped = children.map(({ child }) => child);
+  stopAll();
+  await waitFor(
+    "the servers to stop",
+    () => stopped.every((child) => child.exitCode !== null || child.signalCode),
+    10_000,
+  ).catch(() => {});
+  if (workDir && !keepWorkDir) {
+    fs.rmSync(workDir, { recursive: true, force: true, maxRetries: 5 });
+  }
+  process.exit(code);
+}
+
 for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) {
-  process.on(signal, () => {
-    stopAll();
-    process.exit(130);
-  });
+  process.on(signal, () => finish(130, { keepWorkDir: false }));
 }
 
 main()
-  .then((code) => {
-    stopAll();
-    process.exit(code);
-  })
+  .then((code) => finish(code, { keepWorkDir: code !== 0 }))
   .catch((error) => {
-    stopAll();
     console.error(`screenshots: ${error.message}`);
     if (workDir) console.error(`screenshots: logs are in ${workDir}`);
-    process.exit(1);
+    return finish(1, { keepWorkDir: true });
   });

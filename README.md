@@ -63,8 +63,16 @@ Pass options after `--`, for example `npm run screenshots -- --theme dark`.
 
 Safety rules the harness enforces:
 
-- It never reads or writes this folder's `.env.local`, and it stops unless the
+- The Convex CLI runs only in a scratch folder outside the repository, so it
+  never sees this folder's `.env.local`, and the harness stops unless the
   backend it started is an anonymous local deployment on `127.0.0.1`.
+- `next build` and `next start` do load this folder's `.env.local`, as always;
+  the harness passes `NEXT_PUBLIC_CONVEX_URL` for the local backend explicitly,
+  which takes precedence, so the app talks only to the local backend.
+- Only files git tracks or would track in `convex/` and `lib/` are copied to
+  the scratch folder; ignored local files stay where they are. The scratch
+  folder is deleted when a run succeeds or is stopped, and kept after a
+  failure for its logs.
 - The seed functions (`convex/harnessSeed.ts`) deploy with the app, so each one
   refuses to run unless the backend is local and the harness's own opt-in
   variable is set on it. They cannot seed a cloud deployment.
