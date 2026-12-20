@@ -6,8 +6,6 @@ import {
   BarChart3,
   BookOpen,
   CalendarOff,
-  ChevronLeft,
-  ChevronRight,
   ClipboardCheck,
   ClipboardList,
   DollarSign,
@@ -21,17 +19,22 @@ import {
   UserRound,
   Users,
 } from "lucide-react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { useSidebar } from "@/hooks/use-sidebar";
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  Sidebar as SidebarRoot,
+  useSidebar,
+} from "@/components/ui/sidebar";
 import { type Capability, can, type PolicyCaller } from "@/lib/accessPolicy";
-import { cn } from "@/lib/utils";
-import { SidebarItem } from "./SidebarItem";
 
 interface NavItem {
   href: string;
@@ -154,6 +157,10 @@ const navGroups: NavGroup[] = [
   },
 ];
 
+// The block's rows are 32px; this app's were 40px, which phones need to tap.
+const ROW_SIZE =
+  "h-10 group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:p-3!";
+
 interface SidebarProps {
   /** The signed-in account: its role, granted features and linked student. */
   caller?: PolicyCaller;
@@ -161,7 +168,8 @@ interface SidebarProps {
 }
 
 export function Sidebar({ caller, email }: SidebarProps) {
-  const { isCollapsed, onToggle } = useSidebar();
+  const { isMobile, setOpenMobile } = useSidebar();
+  const pathname = usePathname();
   const { signOut } = useAuthActions();
   const router = useRouter();
 
@@ -193,113 +201,72 @@ export function Sidebar({ caller, email }: SidebarProps) {
     });
   }
 
+  // The phone drawer is a modal over the page: without this it would stay
+  // open across a client-side navigation and hide the screen just opened.
+  function closeDrawer() {
+    if (isMobile) setOpenMobile(false);
+  }
+
   return (
-    <TooltipProvider delayDuration={0}>
-      <div
-        className={cn(
-          "fixed left-0 top-0 h-full bg-white border-r border-gray-200 flex flex-col z-40 transition-all duration-300 overflow-hidden",
-          isCollapsed ? "w-16" : "w-[300px] max-w-[300px]",
-        )}
-      >
-        {/* Header */}
-        <div
-          className={cn(
-            "flex items-center h-16 border-b border-gray-200 shrink-0",
-            isCollapsed ? "justify-center px-2" : "justify-between px-4",
-          )}
-        >
-          {!isCollapsed && (
-            <span className="font-bold text-school-green text-lg truncate">
-              SIS v2
-            </span>
-          )}
-          <button
-            type="button"
-            onClick={onToggle}
-            className={cn(
-              "p-1 rounded hover:bg-gray-100 text-gray-500",
-              !isCollapsed && "ml-auto",
-            )}
-            aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          >
-            {isCollapsed ? (
-              <ChevronRight className="h-4 w-4" />
-            ) : (
-              <ChevronLeft className="h-4 w-4" />
-            )}
-          </button>
-        </div>
+    <SidebarRoot collapsible="icon">
+      <SidebarHeader className="h-14 justify-center border-b px-4 group-data-[collapsible=icon]:px-2">
+        <span className="truncate text-lg font-bold text-school-green group-data-[collapsible=icon]:hidden">
+          SIS v2
+        </span>
+      </SidebarHeader>
 
-        {/* Navigation */}
-        <nav
-          className={cn(
-            "flex-1 overflow-y-auto py-4 space-y-4",
-            isCollapsed && "px-2",
-          )}
-        >
-          {visibleGroups.map((group) => (
-            <div key={group.label}>
-              {!isCollapsed && (
-                <p className="px-4 mb-1 text-xs font-semibold text-gray-400 uppercase tracking-wider">
-                  {group.label}
-                </p>
-              )}
-              <div className="space-y-0.5">
+      <SidebarContent>
+        {visibleGroups.map((group) => (
+          <SidebarGroup key={group.label}>
+            <SidebarGroupLabel className="h-6 uppercase tracking-wider">
+              {group.label}
+            </SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu className="gap-0.5 group-data-[collapsible=icon]:items-center">
                 {group.items.map((item) => (
-                  <SidebarItem
-                    key={item.href}
-                    href={item.href}
-                    label={item.label}
-                    icon={item.icon}
-                    isCollapsed={isCollapsed}
-                  />
+                  <SidebarMenuItem key={item.href}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={
+                        pathname === item.href ||
+                        pathname.startsWith(`${item.href}/`)
+                      }
+                      tooltip={item.label}
+                      className={`${ROW_SIZE} rounded-l-none border-l-2 border-transparent group-data-[collapsible=icon]:rounded-md group-data-[collapsible=icon]:border-l-0 data-[active=true]:border-school-green data-[active=true]:bg-green-50 data-[active=true]:text-school-green`}
+                    >
+                      <Link href={item.href} onClick={closeDrawer}>
+                        <item.icon />
+                        <span>{item.label}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
                 ))}
-              </div>
-            </div>
-          ))}
-        </nav>
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ))}
+      </SidebarContent>
 
-        {/* Sign-out footer */}
-        <div
-          className={cn(
-            "shrink-0 border-t border-gray-200 flex items-center",
-            isCollapsed ? "justify-center p-2" : "p-3 gap-2",
-          )}
+      <SidebarFooter className="border-t">
+        <span
+          className="truncate px-2 text-xs text-muted-foreground group-data-[collapsible=icon]:hidden"
+          title={email}
         >
-          {!isCollapsed && (
-            <span
-              className="flex-1 truncate text-xs text-gray-500"
-              title={email}
-            >
-              {email ?? ""}
-            </span>
-          )}
-          {isCollapsed ? (
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  onClick={handleSignOut}
-                  aria-label="Sign out"
-                  className="p-1.5 rounded hover:bg-gray-100 text-gray-500 hover:text-red-500 transition-colors shrink-0"
-                >
-                  <LogOut className="h-4 w-4" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="right">Sign out</TooltipContent>
-            </Tooltip>
-          ) : (
-            <button
-              type="button"
+          {email ?? ""}
+        </span>
+        <SidebarMenu className="gap-0.5 group-data-[collapsible=icon]:items-center">
+          <SidebarMenuItem>
+            <SidebarMenuButton
               onClick={handleSignOut}
-              aria-label="Sign out"
-              className="p-1.5 rounded hover:bg-gray-100 text-gray-500 hover:text-red-500 transition-colors shrink-0"
+              tooltip="Sign out"
+              className={`${ROW_SIZE} hover:text-red-500`}
             >
-              <LogOut className="h-4 w-4" />
-            </button>
-          )}
-        </div>
-      </div>
-    </TooltipProvider>
+              <LogOut />
+              <span>Sign out</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
+    </SidebarRoot>
   );
 }

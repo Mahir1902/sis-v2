@@ -604,7 +604,8 @@ under "Decisions Made" in `TASK_LOG.md`.
 | `convex/seed.ts` | Seed data (academic years, levels, grade mapping) |
 | `lib/gradeUtils.ts` | `getLetterGradeBadgeColor`, `getTrendIndicator`, `formatPercentage` |
 | `lib/validations/` | Zod schemas, one file per domain |
-| `hooks/use-sidebar.ts` | Zustand sidebar state |
+| `components/ui/sidebar.tsx` | shadcn Sidebar block; `SidebarProvider` holds the open state (desktop state saved in the `sidebar_state` cookie, phones get a drawer via `hooks/use-mobile.ts`) |
+| `components/layout/DashboardShell.tsx` | Signed-in page frame: sidebar, header with `SidebarTrigger`, and the one `p-6` page scroller |
 | `middleware.ts` | Auth route protection |
 | `TASK_LOG.md` | Live task tracking — always up to date |
 

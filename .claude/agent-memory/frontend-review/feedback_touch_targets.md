@@ -4,8 +4,8 @@ description: Sidebar toggle and sign-out buttons are below the 44px minimum touc
 type: feedback
 ---
 
-Sidebar toggle button uses `p-1` (approx 24px hit area) and sign-out button uses `p-1.5` (approx 28px). Both fall below the WCAG 44x44px minimum touch target.
+The sidebar is the shadcn Sidebar block (`components/ui/sidebar.tsx`). Its defaults are small: `SidebarMenuButton` rows are 32px (`h-8`) and `SidebarTrigger` is 28px (`size-7`). `components/layout/Sidebar.tsx` raises nav rows and sign-out to 40px (`h-10`, `size-10` when collapsed) and `components/layout/DashboardShell.tsx` raises the trigger to 36px (`size-9`). All are still below the WCAG 44x44px minimum touch target.
 
-**Why:** Previously flagged in Frontend Review (Sign-out button, 2026-04-13) as a non-blocking suggestion. Has not been addressed.
+**Why:** Previously flagged in Frontend Review (Sign-out button, 2026-04-13) as a non-blocking suggestion. The sidebar replacement kept the earlier 40px rows rather than the block's 32px.
 
-**How to apply:** Any future PR touching Sidebar.tsx or SidebarItem.tsx should include upgrading both to `shadcn Button variant="ghost" size="icon"` (h-9 w-9) to meet the 44px minimum. Flag as 🟡 SUGGESTED in review if still not addressed.
+**How to apply:** Any future PR touching `components/layout/Sidebar.tsx`, `DashboardShell.tsx` or `components/ui/sidebar.tsx` must not shrink these below their current sizes. Flag as 🟡 SUGGESTED in review while they stay under 44px.

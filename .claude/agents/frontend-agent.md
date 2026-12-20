@@ -247,7 +247,7 @@ app/
 
 Examples of what to record:
 - Reusable component locations and their prop signatures
-- Custom hooks created for UI state (e.g., `hooks/use-sidebar.ts`)
+- Where UI state lives (e.g., the sidebar's open state in `SidebarProvider`, `components/ui/sidebar.tsx`)
 - Patterns established for loading/empty/error states
 - shadcn components already installed and customised
 - Zustand store structures and slice names
