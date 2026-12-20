@@ -157,6 +157,10 @@ const navGroups: NavGroup[] = [
   },
 ];
 
+// The block's rows are 32px; this app's were 40px, which phones need to tap.
+const ROW_SIZE =
+  "h-10 group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:p-3!";
+
 interface SidebarProps {
   /** The signed-in account: its role, granted features and linked student. */
   caller?: PolicyCaller;
@@ -204,7 +208,7 @@ export function Sidebar({ caller, email }: SidebarProps) {
   }
 
   return (
-    <SidebarRoot collapsible="icon" className="print:hidden">
+    <SidebarRoot collapsible="icon">
       <SidebarHeader className="h-14 justify-center border-b px-4 group-data-[collapsible=icon]:px-2">
         <span className="truncate text-lg font-bold text-school-green group-data-[collapsible=icon]:hidden">
           SIS v2
@@ -214,11 +218,11 @@ export function Sidebar({ caller, email }: SidebarProps) {
       <SidebarContent>
         {visibleGroups.map((group) => (
           <SidebarGroup key={group.label}>
-            <SidebarGroupLabel className="uppercase tracking-wider">
+            <SidebarGroupLabel className="h-6 uppercase tracking-wider">
               {group.label}
             </SidebarGroupLabel>
             <SidebarGroupContent>
-              <SidebarMenu className="group-data-[collapsible=icon]:items-center">
+              <SidebarMenu className="gap-0.5 group-data-[collapsible=icon]:items-center">
                 {group.items.map((item) => (
                   <SidebarMenuItem key={item.href}>
                     <SidebarMenuButton
@@ -228,7 +232,7 @@ export function Sidebar({ caller, email }: SidebarProps) {
                         pathname.startsWith(`${item.href}/`)
                       }
                       tooltip={item.label}
-                      className="data-[active=true]:bg-green-50 data-[active=true]:text-school-green"
+                      className={`${ROW_SIZE} rounded-l-none border-l-2 border-transparent group-data-[collapsible=icon]:rounded-md group-data-[collapsible=icon]:border-l-0 data-[active=true]:border-school-green data-[active=true]:bg-green-50 data-[active=true]:text-school-green`}
                     >
                       <Link href={item.href} onClick={closeDrawer}>
                         <item.icon />
@@ -250,12 +254,12 @@ export function Sidebar({ caller, email }: SidebarProps) {
         >
           {email ?? ""}
         </span>
-        <SidebarMenu className="group-data-[collapsible=icon]:items-center">
+        <SidebarMenu className="gap-0.5 group-data-[collapsible=icon]:items-center">
           <SidebarMenuItem>
             <SidebarMenuButton
               onClick={handleSignOut}
               tooltip="Sign out"
-              className="hover:text-red-500"
+              className={`${ROW_SIZE} hover:text-red-500`}
             >
               <LogOut />
               <span>Sign out</span>

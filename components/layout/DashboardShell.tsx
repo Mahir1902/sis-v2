@@ -49,7 +49,7 @@ export function DashboardShell({
       <Sidebar caller={caller} email={email} />
       <SidebarInset className="min-h-0 min-w-0 overflow-hidden bg-gray-50 print:overflow-visible">
         <header className="flex h-14 shrink-0 items-center border-b bg-white px-4 print:hidden">
-          <SidebarTrigger />
+          <SidebarTrigger className="size-9" />
         </header>
         {/* The page's only scroller: the attendance save bar and the mark
             entry grid's sticky column and bar stick to this box, and their

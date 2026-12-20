@@ -2,6 +2,36 @@
 
 ---
 
+## Current Feature: shadcn Sidebar block replaces the custom sidebar (2026-12-20)
+**Status**: Implemented on branch `inf/replace-the-sis-v2-sidebar-with-the-shadcn-2f7a` — awaiting review
+**Active Agent**: CODING AGENT
+
+Source: the shadcn survey, Phase 2. The custom sidebar was fixed at 300px and the page was padded
+300px at every width, so a 375px phone kept about 75px for the page. Three looks were shown first
+(flat, inset, floating); the flat one, which matches the earlier look, was picked.
+
+### Devil's Advocate Findings
+- Concern: a role is offered a screen it could not open before → Mitigation: `navGroups`, each item's capability and the `can(caller, capability)` filter are unchanged; the five per-role cases in `Sidebar.test.tsx` still pass.
+- Concern: the phone drawer stays open over the screen just opened → Mitigation: a nav click closes it (unit case and a 375px browser check).
+- Concern: the attendance save bar and `MarkEntryGrid`'s sticky column lose their scroller → Mitigation: the `p-6` overflow scroller is kept as the one scroller inside `SidebarInset`; a browser check holds a `sticky -bottom-6` bar at its bottom edge.
+- Concern: the sidebar or its gutter prints with a receipt → Mitigation: the sidebar wrapper and the header are `print:hidden`; a browser check prints the receipt layout.
+- Concern: the browser checks have no signed-in session → Mitigation: `/shell-fixture` renders the same frame with a fixed admin account and no backend; it answers 404 in production and `proxy.ts` lets it through only outside production.
+- Concern: the block's rows (32px) are smaller than the earlier 40px rows → Mitigation: rows and sign-out are raised to 40px and the active row keeps its green left border.
+
+### Sub-tasks
+- [x] 1. `components/ui/sidebar.tsx`, `hooks/use-mobile.ts` and the `--sidebar-*` tokens from the shadcn registry.
+- [x] 2. `components/layout/Sidebar.tsx` on `SidebarGroup` / `SidebarMenu` / `SidebarMenuButton` with `isActive` and `tooltip`; sign-out footer kept.
+- [x] 3. `components/layout/DashboardShell.tsx`: `SidebarProvider` (300px open, 4rem collapsed), `SidebarInset`, header with `SidebarTrigger`; `DashboardWrapper` keeps its auth logic and renders it.
+- [x] 4. Deleted `SidebarItem.tsx` and `hooks/use-sidebar.ts`.
+- [x] 5. Tests: `Sidebar.test.tsx` (phone drawer case added); `e2e/sidebar-shell.spec.ts` (4: phone drawer, desktop widths and reload, scroller and save bar, receipt print).
+
+### Follow-ups (not built)
+- The frame has only been exercised through `/shell-fixture`, not with a signed-in session and real pages.
+- Nav rows (40px) and the trigger (36px) are still under the 44px touch-target minimum.
+- The block's Cmd/Ctrl+B shortcut now toggles the sidebar.
+
+---
+
 ## Current Feature: Sibling link / unlink on the student page (issue #89, 2026-11-22)
 **Status**: Implemented on branch `fm/sis-89-proto` — awaiting the no-mistakes review pipeline
 **Active Agent**: CODING AGENT
