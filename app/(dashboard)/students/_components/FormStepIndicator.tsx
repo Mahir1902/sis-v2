@@ -18,10 +18,10 @@ export function FormStepIndicator({ currentStep }: { currentStep: number }) {
             className={cn(
               "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs transition-colors",
               isDone
-                ? "bg-green-50 text-green-800 font-medium"
+                ? "bg-primary/10 text-primary font-medium"
                 : isActive
-                  ? "bg-white border-[1.5px] border-school-green text-school-green font-semibold"
-                  : "bg-slate-100 text-slate-400",
+                  ? "bg-card border-[1.5px] border-school-green text-school-green font-semibold"
+                  : "bg-muted text-muted-foreground",
             )}
           >
             {isDone ? (

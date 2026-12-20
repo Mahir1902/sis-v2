@@ -14,7 +14,7 @@ function ParentCard({ prefix, label }: { prefix: string; label: string }) {
   const form = useFormContext();
   return (
     <div className="border rounded-xl p-4">
-      <h4 className="text-xs font-semibold text-slate-700 mb-3">{label}</h4>
+      <h4 className="text-xs font-semibold text-foreground mb-3">{label}</h4>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <FormField
           control={form.control}
@@ -82,7 +82,7 @@ export function FamilyInfoStep() {
 
       {/* Guardian & Financial Card */}
       <div className="border rounded-xl p-4">
-        <h4 className="text-xs font-semibold text-slate-700 mb-3">
+        <h4 className="text-xs font-semibold text-foreground mb-3">
           Guardian & Financial
         </h4>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

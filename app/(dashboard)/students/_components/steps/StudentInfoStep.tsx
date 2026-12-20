@@ -44,13 +44,13 @@ export function StudentInfoStep() {
     <div className="space-y-3">
       {/* Identity Card */}
       <div className="border rounded-xl p-4">
-        <h4 className="text-xs font-semibold text-slate-700 mb-3">Identity</h4>
+        <h4 className="text-xs font-semibold text-foreground mb-3">Identity</h4>
         <div className="flex gap-4">
           <div className="shrink-0">
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="h-20 w-20 rounded-xl border-2 border-dashed border-gray-300 flex items-center justify-center cursor-pointer overflow-hidden hover:border-school-green transition-colors"
+              className="h-20 w-20 rounded-xl border-2 border-dashed border-border flex items-center justify-center cursor-pointer overflow-hidden hover:border-school-green transition-colors"
             >
               {photoPreview ? (
                 <Image
@@ -61,7 +61,7 @@ export function StudentInfoStep() {
                   className="object-cover w-full h-full"
                 />
               ) : (
-                <span className="text-[10px] text-gray-400 text-center px-1">
+                <span className="text-[10px] text-muted-foreground text-center px-1">
                   Upload Photo
                 </span>
               )}
@@ -141,7 +141,7 @@ export function StudentInfoStep() {
 
       {/* Personal Details Card */}
       <div className="border rounded-xl p-4">
-        <h4 className="text-xs font-semibold text-slate-700 mb-3">
+        <h4 className="text-xs font-semibold text-foreground mb-3">
           Personal Details
         </h4>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
@@ -241,7 +241,7 @@ export function StudentInfoStep() {
 
       {/* Academic Placement Card */}
       <div className="border rounded-xl p-4">
-        <h4 className="text-xs font-semibold text-slate-700 mb-3">
+        <h4 className="text-xs font-semibold text-foreground mb-3">
           Academic Placement
         </h4>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -322,7 +322,7 @@ export function StudentInfoStep() {
 
       {/* Address Card */}
       <div className="border rounded-xl p-4">
-        <h4 className="text-xs font-semibold text-slate-700 mb-3">Address</h4>
+        <h4 className="text-xs font-semibold text-foreground mb-3">Address</h4>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <FormField
             control={form.control}
@@ -355,7 +355,7 @@ export function StudentInfoStep() {
 
       {/* Previous School Card */}
       <div className="border rounded-xl p-4">
-        <h4 className="text-xs font-semibold text-slate-700 mb-3">
+        <h4 className="text-xs font-semibold text-foreground mb-3">
           Previous School
         </h4>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -390,7 +390,7 @@ export function StudentInfoStep() {
 
       {/* Health Card */}
       <div className="border rounded-xl p-4">
-        <h4 className="text-xs font-semibold text-slate-700 mb-3">Health</h4>
+        <h4 className="text-xs font-semibold text-foreground mb-3">Health</h4>
         <FormField
           control={form.control}
           name="hasHealthIssues"

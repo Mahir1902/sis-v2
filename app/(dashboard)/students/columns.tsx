@@ -30,14 +30,16 @@ export const columns: ColumnDef<StudentRow>[] = [
           </AvatarFallback>
         </Avatar>
         <div>
-          <p className="font-semibold text-gray-900">
+          <p className="font-semibold text-foreground">
             {row.original.studentFullName ?? (
-              <span className="italic font-medium text-gray-400">
+              <span className="italic font-medium text-muted-foreground">
                 Name not recorded
               </span>
             )}
           </p>
-          <p className="text-xs text-gray-500">{row.original.studentNumber}</p>
+          <p className="text-xs text-muted-foreground">
+            {row.original.studentNumber}
+          </p>
         </div>
       </div>
     ),
@@ -46,7 +48,7 @@ export const columns: ColumnDef<StudentRow>[] = [
     accessorKey: "academicYearName",
     header: "Academic Year",
     cell: ({ row }) => (
-      <span className="text-sm text-gray-700">
+      <span className="text-sm text-foreground">
         {row.original.academicYearName ?? "—"}
       </span>
     ),
@@ -55,7 +57,7 @@ export const columns: ColumnDef<StudentRow>[] = [
     accessorKey: "standardLevelName",
     header: "Standard Level",
     cell: ({ row }) => (
-      <span className="text-sm text-gray-700">
+      <span className="text-sm text-foreground">
         {row.original.standardLevelName ?? "—"}
       </span>
     ),
@@ -64,7 +66,7 @@ export const columns: ColumnDef<StudentRow>[] = [
     accessorKey: "gender",
     header: "Gender",
     cell: ({ row }) => (
-      <span className="text-sm text-gray-700">
+      <span className="text-sm text-foreground">
         {row.original.gender ?? "—"}
       </span>
     ),
@@ -73,7 +75,7 @@ export const columns: ColumnDef<StudentRow>[] = [
     accessorKey: "classStartDate",
     header: "Class Start Date",
     cell: ({ row }) => (
-      <span className="text-sm text-gray-700">
+      <span className="text-sm text-foreground">
         {row.original.classStartDate
           ? format(new Date(row.original.classStartDate), "dd/MM/yyyy")
           : "—"}

@@ -63,7 +63,11 @@ function getInitials(name: string | undefined | null): string {
 
 /** Muted "we have no value for this" label, used where a name would go. */
 function NotRecorded() {
-  return <span className="italic font-normal text-gray-400">Not recorded</span>;
+  return (
+    <span className="italic font-normal text-muted-foreground">
+      Not recorded
+    </span>
+  );
 }
 
 /**
@@ -178,7 +182,7 @@ export function StudentInfoSidebar({ studentId }: StudentInfoSidebarProps) {
     <div className="flex flex-col gap-3 p-3.5 text-xs overflow-y-auto">
       {/* ── Metrics ── */}
       <div className={cn("grid gap-2", seesFees && "grid-cols-2")}>
-        <div className="bg-white border rounded-lg p-3">
+        <div className="bg-card border rounded-lg p-3">
           <div className="text-[10px] uppercase tracking-wide text-muted-foreground font-semibold">
             Avg Grade
           </div>
@@ -187,14 +191,14 @@ export function StudentInfoSidebar({ studentId }: StudentInfoSidebarProps) {
           </div>
         </div>
         {seesFees && (
-          <div className="bg-white border rounded-lg p-3">
+          <div className="bg-card border rounded-lg p-3">
             <div className="text-[10px] uppercase tracking-wide text-muted-foreground font-semibold">
               Fees Due
             </div>
             <div
               className={cn(
                 "text-xl font-bold mt-0.5",
-                totalBalance > 0 ? "text-red-600" : "text-foreground",
+                totalBalance > 0 ? "text-destructive" : "text-foreground",
               )}
             >
               {totalBalance > 0
@@ -202,7 +206,7 @@ export function StudentInfoSidebar({ studentId }: StudentInfoSidebarProps) {
                 : "৳0"}
             </div>
             {unpaidCount > 0 && (
-              <div className="text-[10px] text-red-600 mt-0.5">
+              <div className="text-[10px] text-destructive mt-0.5">
                 {unpaidCount} unpaid
               </div>
             )}
@@ -219,9 +223,9 @@ export function StudentInfoSidebar({ studentId }: StudentInfoSidebarProps) {
         {/* Personal Info */}
         <AccordionItem
           value="personal"
-          className="bg-white border rounded-lg overflow-hidden"
+          className="bg-card border rounded-lg overflow-hidden"
         >
-          <AccordionTrigger className="px-3.5 py-2.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500 hover:no-underline [&[data-state=open]>svg]:rotate-180">
+          <AccordionTrigger className="px-3.5 py-2.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground hover:no-underline [&[data-state=open]>svg]:rotate-180">
             Personal Info
           </AccordionTrigger>
           <AccordionContent className="px-3.5 pb-3 pt-0">
@@ -242,9 +246,9 @@ export function StudentInfoSidebar({ studentId }: StudentInfoSidebarProps) {
         {/* Enrollment */}
         <AccordionItem
           value="enrollment"
-          className="bg-white border rounded-lg overflow-hidden"
+          className="bg-card border rounded-lg overflow-hidden"
         >
-          <AccordionTrigger className="px-3.5 py-2.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500 hover:no-underline [&[data-state=open]>svg]:rotate-180">
+          <AccordionTrigger className="px-3.5 py-2.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground hover:no-underline [&[data-state=open]>svg]:rotate-180">
             Enrollment
           </AccordionTrigger>
           <AccordionContent className="px-3.5 pb-3 pt-0">
@@ -283,17 +287,17 @@ export function StudentInfoSidebar({ studentId }: StudentInfoSidebarProps) {
         {/* Family & Contacts */}
         <AccordionItem
           value="family"
-          className="bg-white border rounded-lg overflow-hidden"
+          className="bg-card border rounded-lg overflow-hidden"
         >
-          <AccordionTrigger className="px-3.5 py-2.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500 hover:no-underline [&[data-state=open]>svg]:rotate-180">
+          <AccordionTrigger className="px-3.5 py-2.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground hover:no-underline [&[data-state=open]>svg]:rotate-180">
             Family &amp; Contacts
           </AccordionTrigger>
           <AccordionContent className="px-3.5 pb-3 pt-0">
             <div className="flex flex-col gap-2.5">
               {/* Father */}
-              <div className="bg-slate-50 rounded-md p-2.5">
+              <div className="bg-muted rounded-md p-2.5">
                 <div className="flex items-center gap-2 mb-1.5">
-                  <div className="w-7 h-7 rounded-md bg-slate-200 flex items-center justify-center text-[10px] font-semibold shrink-0">
+                  <div className="w-7 h-7 rounded-md bg-border flex items-center justify-center text-[10px] font-semibold shrink-0">
                     {getInitials(student.fatherName)}
                   </div>
                   <div>
@@ -316,7 +320,7 @@ export function StudentInfoSidebar({ studentId }: StudentInfoSidebarProps) {
               </div>
 
               {/* Mother */}
-              <div className="bg-slate-50 rounded-md p-2.5">
+              <div className="bg-muted rounded-md p-2.5">
                 <div className="flex items-center gap-2 mb-1.5">
                   <div className="w-7 h-7 rounded-md bg-pink-100 flex items-center justify-center text-[10px] font-semibold shrink-0">
                     {getInitials(student.motherName)}
@@ -341,7 +345,7 @@ export function StudentInfoSidebar({ studentId }: StudentInfoSidebarProps) {
               </div>
 
               {/* Guardian */}
-              <div className="bg-slate-50 rounded-md p-2.5">
+              <div className="bg-muted rounded-md p-2.5">
                 <div className="flex items-center gap-2 mb-1.5">
                   <div className="w-7 h-7 rounded-md bg-blue-100 flex items-center justify-center text-[10px] font-semibold shrink-0">
                     {getInitials(student.guardianName)}
@@ -381,9 +385,9 @@ export function StudentInfoSidebar({ studentId }: StudentInfoSidebarProps) {
         {/* Addresses */}
         <AccordionItem
           value="addresses"
-          className="bg-white border rounded-lg overflow-hidden"
+          className="bg-card border rounded-lg overflow-hidden"
         >
-          <AccordionTrigger className="px-3.5 py-2.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500 hover:no-underline [&[data-state=open]>svg]:rotate-180">
+          <AccordionTrigger className="px-3.5 py-2.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground hover:no-underline [&[data-state=open]>svg]:rotate-180">
             Addresses
           </AccordionTrigger>
           <AccordionContent className="px-3.5 pb-3 pt-0">
@@ -411,11 +415,11 @@ export function StudentInfoSidebar({ studentId }: StudentInfoSidebarProps) {
         {/* Documents (collapsed by default) */}
         <AccordionItem
           value="documents"
-          className="bg-white border rounded-lg overflow-hidden"
+          className="bg-card border rounded-lg overflow-hidden"
         >
           <AccordionTrigger className="px-3.5 py-2.5 hover:no-underline [&[data-state=open]>svg]:rotate-180">
             <div className="flex items-center justify-between w-full pr-2">
-              <span className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+              <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                 Documents
               </span>
               <span className="text-[9px] text-muted-foreground">
@@ -445,11 +449,11 @@ export function StudentInfoSidebar({ studentId }: StudentInfoSidebarProps) {
         {/* Health (collapsed by default) */}
         <AccordionItem
           value="health"
-          className="bg-white border rounded-lg overflow-hidden"
+          className="bg-card border rounded-lg overflow-hidden"
         >
           <AccordionTrigger className="px-3.5 py-2.5 hover:no-underline [&[data-state=open]>svg]:rotate-180">
             <div className="flex items-center justify-between w-full pr-2">
-              <span className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+              <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                 Health
               </span>
               {/* `healthIssue` is optional since #93. "No issues" is a
@@ -461,7 +465,7 @@ export function StudentInfoSidebar({ studentId }: StudentInfoSidebarProps) {
                   student.healthIssue === undefined
                     ? "text-muted-foreground"
                     : student.healthIssue.hasHealthIssues
-                      ? "text-red-600"
+                      ? "text-destructive"
                       : "text-green-600",
                 )}
               >
@@ -503,11 +507,11 @@ export function StudentInfoSidebar({ studentId }: StudentInfoSidebarProps) {
         {student.previousSchoolName && (
           <AccordionItem
             value="previousSchool"
-            className="bg-white border rounded-lg overflow-hidden"
+            className="bg-card border rounded-lg overflow-hidden"
           >
             <AccordionTrigger className="px-3.5 py-2.5 hover:no-underline [&[data-state=open]>svg]:rotate-180">
               <div className="flex items-center justify-between w-full pr-2">
-                <span className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+                <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                   Previous School
                 </span>
                 <span className="text-[9px] text-muted-foreground truncate max-w-[120px]">
@@ -532,11 +536,11 @@ export function StudentInfoSidebar({ studentId }: StudentInfoSidebarProps) {
         {siblings && (siblings.length > 0 || canLinkSiblings) && (
           <AccordionItem
             value="siblings"
-            className="bg-white border rounded-lg overflow-hidden"
+            className="bg-card border rounded-lg overflow-hidden"
           >
             <AccordionTrigger className="px-3.5 py-2.5 hover:no-underline [&[data-state=open]>svg]:rotate-180">
               <div className="flex items-center justify-between w-full pr-2">
-                <span className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+                <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                   Siblings
                 </span>
                 <span className="text-[9px] text-muted-foreground">
@@ -557,9 +561,9 @@ export function StudentInfoSidebar({ studentId }: StudentInfoSidebarProps) {
                       <div key={s._id} className="flex items-center gap-1">
                         <Link
                           href={`/students/${s._id}`}
-                          className="flex flex-1 min-w-0 items-center gap-2 p-2 bg-slate-50 rounded-md hover:bg-green-50 hover:border-school-green transition-colors border border-transparent"
+                          className="flex flex-1 min-w-0 items-center gap-2 p-2 bg-muted rounded-md hover:bg-green-50 hover:border-school-green transition-colors border border-transparent"
                         >
-                          <div className="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center text-[9px] font-semibold shrink-0">
+                          <div className="w-6 h-6 rounded-full bg-border flex items-center justify-center text-[9px] font-semibold shrink-0">
                             {getInitials(s.studentFullName)}
                           </div>
                           <div className="min-w-0">
@@ -579,7 +583,7 @@ export function StudentInfoSidebar({ studentId }: StudentInfoSidebarProps) {
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-7 w-7 shrink-0 text-muted-foreground hover:text-red-600"
+                            className="h-7 w-7 shrink-0 text-muted-foreground hover:text-destructive"
                             aria-label={`Unlink ${s.studentFullName ?? s.studentNumber}`}
                             disabled={siblingLinks.isPending}
                             onClick={() => siblingLinks.unlink(s)}

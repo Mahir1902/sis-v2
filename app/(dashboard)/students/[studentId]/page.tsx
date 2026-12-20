@@ -92,7 +92,7 @@ export default function StudentDetailPage() {
   if (!student) {
     return (
       <div className="text-center py-20">
-        <p className="text-gray-500">Student not found.</p>
+        <p className="text-muted-foreground">Student not found.</p>
         {canListStudents && (
           <button
             type="button"
@@ -113,7 +113,7 @@ export default function StudentDetailPage() {
         <button
           type="button"
           onClick={() => router.push("/students")}
-          className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-900 transition-colors"
+          className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
           aria-label="Back to students list"
         >
           <ArrowLeft className="h-4 w-4" />
@@ -131,7 +131,7 @@ export default function StudentDetailPage() {
       {/* Two-column layout */}
       <div className="grid grid-cols-1 md:grid-cols-[310px_1fr] gap-4">
         {/* Left: Info sidebar */}
-        <aside className="bg-slate-50/50 border rounded-lg overflow-y-auto md:max-h-[calc(100vh-220px)]">
+        <aside className="bg-muted/50 border rounded-lg overflow-y-auto md:max-h-[calc(100vh-220px)]">
           <StudentInfoSidebar studentId={studentId} />
         </aside>
 
@@ -146,7 +146,7 @@ export default function StudentDetailPage() {
             <TabsList
               variant="line"
               aria-label="Student detail tabs"
-              className="w-full justify-start gap-0 overflow-x-auto rounded-t-lg border-b bg-white p-0 group-data-[orientation=horizontal]/tabs:h-auto"
+              className="w-full justify-start gap-0 overflow-x-auto rounded-t-lg border-b bg-card p-0 group-data-[orientation=horizontal]/tabs:h-auto"
             >
               {tabs.map((id) => (
                 <TabsTrigger
@@ -174,7 +174,7 @@ export default function StudentDetailPage() {
             {/* Tab content */}
             <TabsContent
               value={activeTab}
-              className="bg-white border border-t-0 rounded-b-lg p-4 md:p-5 overflow-y-auto md:max-h-[calc(100vh-268px)]"
+              className="bg-card border border-t-0 rounded-b-lg p-4 md:p-5 overflow-y-auto md:max-h-[calc(100vh-268px)]"
             >
               <ErrorBoundary key={activeTab}>
                 {activeTab === "fees" && <FeesTab studentId={studentId} />}

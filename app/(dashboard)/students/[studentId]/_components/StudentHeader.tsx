@@ -115,7 +115,7 @@ export function StudentHeader({
     .join(" · ");
 
   return (
-    <div className="bg-white rounded-lg border p-4 md:p-5">
+    <div className="bg-card rounded-lg border p-4 md:p-5">
       <div className="flex flex-col gap-4 md:flex-row md:items-start">
         {/* Avatar + Info */}
         <div className="flex items-start gap-3.5 flex-1 min-w-0">
@@ -144,9 +144,9 @@ export function StudentHeader({
 
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-lg font-bold text-gray-900 truncate">
+              <h1 className="text-lg font-bold text-foreground truncate">
                 {student.studentFullName ?? (
-                  <span className="italic font-medium text-gray-400">
+                  <span className="italic font-medium text-muted-foreground">
                     Name not recorded
                   </span>
                 )}
@@ -156,7 +156,7 @@ export function StudentHeader({
 
             {/* Color-coded chips */}
             <div className="flex gap-1.5 mt-2 flex-wrap">
-              <span className="bg-slate-100 text-slate-600 rounded-md px-2.5 py-0.5 text-xs font-medium">
+              <span className="bg-muted text-muted-foreground rounded-md px-2.5 py-0.5 text-xs font-medium">
                 {student.studentNumber}
               </span>
               {levelWithSection && (
@@ -201,7 +201,7 @@ export function StudentHeader({
 
           {canManage && (
             <>
-              <div className="w-px h-5 bg-gray-200 mx-1 hidden md:block" />
+              <div className="w-px h-5 bg-border mx-1 hidden md:block" />
 
               <Button
                 variant="outline"
