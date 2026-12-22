@@ -232,7 +232,7 @@ export function Sidebar({ caller, email }: SidebarProps) {
                         pathname.startsWith(`${item.href}/`)
                       }
                       tooltip={item.label}
-                      className={`${ROW_SIZE} rounded-l-none border-l-2 border-transparent group-data-[collapsible=icon]:rounded-md group-data-[collapsible=icon]:border-l-0 data-[active=true]:border-school-green data-[active=true]:bg-green-50 data-[active=true]:text-school-green`}
+                      className={`${ROW_SIZE} rounded-l-none border-l-2 border-transparent group-data-[collapsible=icon]:rounded-md group-data-[collapsible=icon]:border-l-0 data-[active=true]:border-school-green data-[active=true]:bg-primary/10 data-[active=true]:text-school-green`}
                     >
                       <Link href={item.href} onClick={closeDrawer}>
                         <item.icon />
@@ -259,7 +259,7 @@ export function Sidebar({ caller, email }: SidebarProps) {
             <SidebarMenuButton
               onClick={handleSignOut}
               tooltip="Sign out"
-              className={`${ROW_SIZE} hover:text-red-500`}
+              className={`${ROW_SIZE} hover:text-destructive`}
             >
               <LogOut />
               <span>Sign out</span>

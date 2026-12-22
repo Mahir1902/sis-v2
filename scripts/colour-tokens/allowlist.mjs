@@ -11,8 +11,6 @@ export const permanent = ["components/receipts/ReceiptDocument.tsx"];
  * to move, and nothing may be added here.
  */
 export const notYetMoved = [
-  "app/(auth)/invite/[token]/page.tsx",
-  "app/(auth)/layout.tsx",
   "app/(dashboard)/admin/assessments/[assessmentId]/_components/EditAssessmentDialog.tsx",
   "app/(dashboard)/admin/assessments/[assessmentId]/_components/MarkEntryGrid.tsx",
   "app/(dashboard)/admin/assessments/[assessmentId]/_components/QuestionManager.tsx",
@@ -34,12 +32,6 @@ export const notYetMoved = [
   "app/(dashboard)/admin/transactions/_components/TransactionFilters.tsx",
   "app/(dashboard)/admin/transactions/columns.tsx",
   "app/(dashboard)/admin/transactions/page.tsx",
-  "app/(dashboard)/attendance/layout.tsx",
-  "app/(dashboard)/attendance/page.tsx",
-  "app/(dashboard)/attendance/report/page.tsx",
-  "app/(dashboard)/attendance/today/page.tsx",
-  "app/(dashboard)/dashboard/page.tsx",
-  "app/(dashboard)/error.tsx",
   "app/(dashboard)/fees/[levelId]/page.tsx",
   "app/(dashboard)/fees/page.tsx",
   "app/(dashboard)/receipts/[receiptId]/page.tsx",
@@ -50,7 +42,6 @@ export const notYetMoved = [
   "app/(dashboard)/students/[studentId]/_components/AcademicHistoryTab.tsx",
   "app/(dashboard)/students/[studentId]/_components/AssessmentDetailDialog.tsx",
   "app/(dashboard)/students/[studentId]/_components/AssignFeeDialog.tsx",
-  "app/(dashboard)/students/[studentId]/_components/AttendanceTab.tsx",
   "app/(dashboard)/students/[studentId]/_components/ClassComparisonCard.tsx",
   "app/(dashboard)/students/[studentId]/_components/CollectFeesDialog.tsx",
   "app/(dashboard)/students/[studentId]/_components/FeeDetailDialog.tsx",
@@ -58,12 +49,5 @@ export const notYetMoved = [
   "app/(dashboard)/students/[studentId]/_components/GradesTab.tsx",
   "app/(dashboard)/students/[studentId]/_components/PerCaClassChart.tsx",
   "app/(dashboard)/students/[studentId]/_components/ReportCardsTab.tsx",
-  "app/shell-fixture/page.tsx",
-  "components/DataTable.tsx",
-  "components/ErrorBoundary.tsx",
-  "components/layout/DashboardShell.tsx",
-  "components/layout/DashboardWrapper.tsx",
-  "components/layout/Sidebar.tsx",
-  "components/shared/RoleGate.tsx",
   "lib/transactionLogUtils.ts",
 ];

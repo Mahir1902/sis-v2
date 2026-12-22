@@ -42,3 +42,19 @@ export const ATTENDANCE_STATUS_TONE: Record<AttendanceStatus, Tone> = {
   late: "caution",
   absent: "danger",
 };
+
+/**
+ * A tone's soft fill for banners and flagged boxes, which sit behind more
+ * text than a pill: a third of the tone's strength on light, and the tone's
+ * own fill on dark, where the tone tokens are already muted. The text on it
+ * is the tone's `text-tone-<name>-foreground`.
+ */
+export const SOFT_TONE_FILL: Record<Tone, string> = {
+  success: "bg-tone-success/30 dark:bg-tone-success",
+  info: "bg-tone-info/30 dark:bg-tone-info",
+  highlight: "bg-tone-highlight/30 dark:bg-tone-highlight",
+  caution: "bg-tone-caution/30 dark:bg-tone-caution",
+  warning: "bg-tone-warning/30 dark:bg-tone-warning",
+  danger: "bg-tone-danger/30 dark:bg-tone-danger",
+  neutral: "bg-tone-neutral/30 dark:bg-tone-neutral",
+};

@@ -37,6 +37,8 @@ import { assertLocalHarnessDeployment } from "./lib/localOnly";
 export const ADMIN_EMAIL = "admin@harness.test";
 export const TEACHER_EMAIL = "teacher@harness.test";
 export const STUDENT_EMAIL = "student@harness.test";
+/** Still able to sign in, so the screens a deactivated account meets can be shot. */
+export const DEACTIVATED_EMAIL = "former.teacher@harness.test";
 
 const DAY_MS = 86_400_000;
 const STUDENT_PREFIX = "DEMO-";
@@ -363,9 +365,9 @@ export const seedPeople = internalMutation({
       isActive: true,
       studentId: studentIds[11],
     });
-    await ctx.db.insert("users", {
+    const formerTeacher = await ctx.db.insert("users", {
       name: "Former Teacher",
-      email: "former.teacher@harness.test",
+      email: DEACTIVATED_EMAIL,
       role: "teacher",
       isActive: false,
     });
@@ -373,6 +375,7 @@ export const seedPeople = internalMutation({
       [admin, ADMIN_EMAIL],
       [teacher, TEACHER_EMAIL],
       [studentUser, STUDENT_EMAIL],
+      [formerTeacher, DEACTIVATED_EMAIL],
     ] as const) {
       await ctx.db.insert("authAccounts", {
         userId,

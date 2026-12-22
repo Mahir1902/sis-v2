@@ -71,7 +71,7 @@ export function DashboardWrapper({ children }: { children: React.ReactNode }) {
 
   if (isLoading || !displayUser) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
+      <div className="flex min-h-screen items-center justify-center bg-muted/50">
         <div className="h-6 w-6 animate-spin rounded-full border-2 border-school-green border-t-transparent" />
       </div>
     );

@@ -6,13 +6,13 @@ export default function ShellFixturePage() {
     <div className="space-y-2">
       <h1 className="text-xl font-semibold">Shell fixture</h1>
       {ROWS.map((row) => (
-        <p key={row} className="rounded border bg-white p-3">
+        <p key={row} className="rounded border bg-card p-3">
           {row}
         </p>
       ))}
       <div
         data-testid="save-bar"
-        className="sticky -bottom-6 -mx-6 border-t bg-white px-6 py-3"
+        className="sticky -bottom-6 -mx-6 border-t bg-card px-6 py-3"
       >
         Save bar
       </div>

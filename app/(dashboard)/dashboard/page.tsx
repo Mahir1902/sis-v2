@@ -12,8 +12,10 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { PageHeader } from "@/components/PageHeader";
 import { RoleGate } from "@/components/shared/RoleGate";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/convex/_generated/api";
 import { useCapabilities } from "@/hooks/use-capabilities";
@@ -47,15 +49,10 @@ function DashboardContent() {
 
   return (
     <div className="space-y-8">
-      {/* Greeting */}
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">
-          Welcome back, {me?.name ?? "Admin"}
-        </h1>
-        <p className="text-sm text-gray-500 mt-1">
-          {format(new Date(), "EEEE, dd MMMM yyyy")}
-        </p>
-      </div>
+      <PageHeader
+        title={`Welcome back, ${me?.name ?? "Admin"}`}
+        description={format(new Date(), "EEEE, dd MMMM yyyy")}
+      />
 
       {/* Stats Cards */}
       {stats === undefined ? (
@@ -77,7 +74,7 @@ function DashboardContent() {
             label="Active Students"
             value={stats.activeStudents}
             icon={UserCheck}
-            accent="bg-emerald-100 text-emerald-700"
+            accent="bg-tone-success text-tone-success-foreground"
           />
           <StatCard
             label="Outstanding Fees"
@@ -90,22 +87,22 @@ function DashboardContent() {
             icon={DollarSign}
             accent={
               stats.totalOutstanding > 0
-                ? "bg-red-100 text-red-600"
-                : "bg-green-100 text-green-700"
+                ? "bg-tone-danger text-tone-danger-foreground"
+                : "bg-tone-success text-tone-success-foreground"
             }
           />
           <StatCard
             label="Active Assessments"
             value={stats.assessmentCount}
             icon={BookOpen}
-            accent="bg-blue-100 text-blue-700"
+            accent="bg-tone-info text-tone-info-foreground"
           />
         </div>
       )}
 
       {/* Quick Actions */}
       <div>
-        <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">
+        <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">
           Quick Actions
         </h2>
         <div className="flex flex-wrap gap-3">
@@ -117,7 +114,7 @@ function DashboardContent() {
             >
               <Users className="h-4 w-4" />
               View Students
-              <ArrowRight className="h-3.5 w-3.5 text-gray-400" />
+              <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
             </Button>
           </Link>
           <Link href="/student-fees">
@@ -128,7 +125,7 @@ function DashboardContent() {
             >
               <DollarSign className="h-4 w-4" />
               Collect Fees
-              <ArrowRight className="h-3.5 w-3.5 text-gray-400" />
+              <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
             </Button>
           </Link>
           <Link href="/admin/assessments">
@@ -139,7 +136,7 @@ function DashboardContent() {
             >
               <BookOpen className="h-4 w-4" />
               Assessments
-              <ArrowRight className="h-3.5 w-3.5 text-gray-400" />
+              <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
             </Button>
           </Link>
         </div>
@@ -164,17 +161,19 @@ function StatCard({
   accent: string;
 }) {
   return (
-    <div className="bg-white rounded-lg border p-5 flex items-start gap-4">
+    <Card className="flex-row items-start gap-4 p-5">
       <div className={`p-2.5 rounded-lg ${accent}`}>
         <Icon className="h-5 w-5" />
       </div>
       <div className="min-w-0">
-        <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">
+        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
           {label}
         </p>
-        <p className="text-2xl font-bold text-gray-900 mt-0.5">{value}</p>
-        {subtitle && <p className="text-xs text-gray-400 mt-0.5">{subtitle}</p>}
+        <p className="text-2xl font-bold text-foreground mt-0.5">{value}</p>
+        {subtitle && (
+          <p className="text-xs text-muted-foreground mt-0.5">{subtitle}</p>
+        )}
       </div>
-    </div>
+    </Card>
   );
 }

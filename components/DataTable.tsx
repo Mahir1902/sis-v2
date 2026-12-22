@@ -83,7 +83,7 @@ export function DataTable<TData, TValue>({
       {/* Toolbar: Search + Filters */}
       <div className="flex flex-wrap items-center gap-2 shrink-0">
         <div className="relative w-full sm:max-w-sm">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             placeholder={searchPlaceholder}
             value={globalFilter}
@@ -98,7 +98,7 @@ export function DataTable<TData, TValue>({
       </div>
 
       {/* Table */}
-      <div className="flex-1 min-h-0 rounded-md border bg-white overflow-auto">
+      <div className="flex-1 min-h-0 rounded-md border bg-card overflow-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -122,9 +122,7 @@ export function DataTable<TData, TValue>({
                 <TableRow
                   key={row.id}
                   onClick={() => onRowClick?.(row.original)}
-                  className={
-                    onRowClick ? "cursor-pointer hover:bg-gray-50" : ""
-                  }
+                  className={onRowClick ? "cursor-pointer" : ""}
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>
@@ -142,7 +140,7 @@ export function DataTable<TData, TValue>({
                   colSpan={columns.length}
                   className="h-32 text-center"
                 >
-                  <div className="flex flex-col items-center gap-2 text-gray-400">
+                  <div className="flex flex-col items-center gap-2 text-muted-foreground">
                     <span className="text-sm">No results found</span>
                   </div>
                 </TableCell>
@@ -155,7 +153,7 @@ export function DataTable<TData, TValue>({
       {/* Pagination */}
       <div className="flex flex-wrap items-center justify-between gap-4 shrink-0">
         <div className="flex items-center gap-2">
-          <span className="text-sm text-gray-500">Rows per page</span>
+          <span className="text-sm text-muted-foreground">Rows per page</span>
           <Select
             value={String(table.getState().pagination.pageSize)}
             onValueChange={(value) => {
@@ -175,7 +173,7 @@ export function DataTable<TData, TValue>({
             </SelectContent>
           </Select>
         </div>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-muted-foreground">
           {table.getFilteredRowModel().rows.length} result
           {table.getFilteredRowModel().rows.length !== 1 ? "s" : ""}
         </p>
@@ -188,7 +186,7 @@ export function DataTable<TData, TValue>({
           >
             Previous
           </Button>
-          <span className="text-sm text-gray-600">
+          <span className="text-sm text-muted-foreground">
             Page {table.getState().pagination.pageIndex + 1} of{" "}
             {table.getPageCount()}
           </span>

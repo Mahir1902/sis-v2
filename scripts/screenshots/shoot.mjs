@@ -1,5 +1,6 @@
 /**
- * Signs in per role against a running app and saves every named view.
+ * Signs in per role against a running app and saves every named view,
+ * the signed-out ones from a context with no session.
  * Started by `run.mjs`; configured through environment variables:
  *
  *   SIS_SHOT_BASE_URL   the harness's Next server
@@ -18,6 +19,7 @@ const ACCOUNTS = {
   admin: "admin@harness.test",
   teacher: "teacher@harness.test",
   student: "student@harness.test",
+  deactivated: "former.teacher@harness.test",
 };
 
 const baseURL = requiredEnv("SIS_SHOT_BASE_URL");
@@ -35,7 +37,7 @@ function requiredEnv(name) {
   return value;
 }
 
-async function signIn(browser, role) {
+async function openContext(browser) {
   const context = await browser.newContext({
     baseURL,
     colorScheme: theme,
@@ -48,7 +50,11 @@ async function signIn(browser, role) {
       window.localStorage.setItem("theme", t);
     } catch {}
   }, theme);
-  const page = await context.newPage();
+  return { context, page: await context.newPage() };
+}
+
+async function signIn(browser, role) {
+  const { context, page } = await openContext(browser);
   await page.goto("/login");
   await page.getByLabel("Email").fill(ACCOUNTS[role]);
   await page.getByLabel("Password").fill(password);
@@ -101,9 +107,10 @@ async function main() {
   const sessions = {};
   const results = [];
   try {
-    for (const role of ["admin", "teacher", "student"]) {
+    for (const role of Object.keys(ACCOUNTS)) {
       sessions[role] = await signIn(browser, role);
     }
+    sessions.signedOut = await openContext(browser);
     const wanted = (name) => !only || only.has(name);
 
     for (const view of views.filter((v) => wanted(v.name))) {

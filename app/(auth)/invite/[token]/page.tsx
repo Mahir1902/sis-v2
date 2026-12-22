@@ -34,6 +34,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Form,
   FormControl,
@@ -104,24 +105,24 @@ function AcceptForm({
   const isSubmitting = form.formState.isSubmitting;
 
   return (
-    <div className="w-full max-w-3xl grid md:grid-cols-2 rounded-xl border bg-white overflow-hidden shadow-sm">
-      <div className="bg-school-green text-white p-8 flex flex-col justify-center gap-3">
+    <Card className="grid w-full max-w-3xl gap-0 overflow-hidden py-0 md:grid-cols-2">
+      <div className="bg-primary text-primary-foreground p-8 flex flex-col justify-center gap-3">
         <GraduationCap className="h-8 w-8" />
         <h1 className="text-2xl font-bold leading-tight">
           Welcome,
           <br />
           {name.split(" ")[0]}
         </h1>
-        <p className="text-white/80 text-sm">
+        <p className="text-primary-foreground/80 text-sm">
           You&apos;ve been invited as a{" "}
           <span className="font-semibold">{roleLabel(role)}</span>. Set a
           password to finish setting up your account.
         </p>
-        <div className="mt-2 rounded-lg bg-white/10 p-3 text-sm">
+        <div className="mt-2 rounded-lg bg-primary-foreground/10 p-3 text-sm">
           <div className="flex items-center gap-1.5">
             <Lock className="h-3 w-3" /> {email}
           </div>
-          <p className="text-white/60 text-xs mt-0.5">
+          <p className="text-primary-foreground/60 text-xs mt-0.5">
             This is your login — set by your admin.
           </p>
         </div>
@@ -147,7 +148,7 @@ function AcceptForm({
                         type="button"
                         onClick={() => setShow((s) => !s)}
                         aria-label={show ? "Hide password" : "Show password"}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                       >
                         {show ? (
                           <EyeOff className="h-4 w-4" />
@@ -193,7 +194,7 @@ function AcceptForm({
           </form>
         </Form>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -206,15 +207,15 @@ function DeadTokenScreen({
   const router = useRouter();
   const cfg = {
     expired: {
-      icon: <Clock className="h-6 w-6 text-amber-600" />,
-      tint: "bg-amber-100",
+      icon: <Clock className="h-6 w-6" />,
+      tint: "bg-tone-caution text-tone-caution-foreground",
       title: "This invite has expired",
       body: "Invite links are valid for 7 days. Ask your administrator to send you a new one.",
       cta: null,
     },
     used: {
-      icon: <Check className="h-6 w-6 text-gray-600" />,
-      tint: "bg-gray-100",
+      icon: <Check className="h-6 w-6" />,
+      tint: "bg-muted text-muted-foreground",
       title: "This invite has already been used",
       body: "An account has already been set up with this link. Sign in with your email and password.",
       cta: (
@@ -228,15 +229,15 @@ function DeadTokenScreen({
       ),
     },
     revoked: {
-      icon: <Ban className="h-6 w-6 text-gray-600" />,
-      tint: "bg-gray-100",
+      icon: <Ban className="h-6 w-6" />,
+      tint: "bg-muted text-muted-foreground",
       title: "This invite is no longer active",
       body: "This invite link can no longer be used. Contact your administrator if you still need access.",
       cta: null,
     },
     invalid: {
-      icon: <ShieldQuestion className="h-6 w-6 text-gray-600" />,
-      tint: "bg-gray-100",
+      icon: <ShieldQuestion className="h-6 w-6" />,
+      tint: "bg-muted text-muted-foreground",
       title: "This invite link isn't valid",
       body: "Check that you copied the full link, or contact your administrator for a new invite.",
       cta: null,
@@ -244,34 +245,36 @@ function DeadTokenScreen({
   }[state];
 
   return (
-    <div className="w-full max-w-sm rounded-xl border bg-white p-6 shadow-sm">
-      <div className="text-center space-y-4 py-4">
+    <Card className="w-full max-w-sm">
+      <CardContent className="text-center space-y-4 py-4">
         <div
           className={`mx-auto flex h-12 w-12 items-center justify-center rounded-full ${cfg.tint}`}
         >
           {cfg.icon}
         </div>
         <div>
-          <h1 className="text-xl font-bold text-gray-900">{cfg.title}</h1>
-          <p className="text-sm text-gray-500 mt-1 max-w-xs mx-auto">
+          <h1 className="text-xl font-bold text-foreground">{cfg.title}</h1>
+          <p className="text-sm text-muted-foreground mt-1 max-w-xs mx-auto">
             {cfg.body}
           </p>
         </div>
         {cfg.cta}
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   );
 }
 
 function LoadingCard() {
   return (
-    <div className="w-full max-w-sm rounded-xl border bg-white p-6 shadow-sm space-y-4">
-      <Skeleton className="h-12 w-12 rounded-full mx-auto" />
-      <Skeleton className="h-6 w-40 mx-auto" />
-      <Skeleton className="h-4 w-56 mx-auto" />
-      <Skeleton className="h-10 w-full" />
-      <Skeleton className="h-10 w-full" />
-    </div>
+    <Card className="w-full max-w-sm">
+      <CardContent className="space-y-4">
+        <Skeleton className="h-12 w-12 rounded-full mx-auto" />
+        <Skeleton className="h-6 w-40 mx-auto" />
+        <Skeleton className="h-4 w-56 mx-auto" />
+        <Skeleton className="h-10 w-full" />
+        <Skeleton className="h-10 w-full" />
+      </CardContent>
+    </Card>
   );
 }
 

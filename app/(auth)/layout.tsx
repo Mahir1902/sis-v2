@@ -18,7 +18,7 @@ export default function AuthLayout({
 }) {
   return (
     <ConvexAuthNextjsProvider client={convex}>
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <div className="min-h-screen flex items-center justify-center bg-muted/50">
         {children}
       </div>
     </ConvexAuthNextjsProvider>
