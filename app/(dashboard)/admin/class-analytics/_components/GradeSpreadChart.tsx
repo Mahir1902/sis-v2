@@ -65,7 +65,7 @@ export function GradeSpreadChart({ series, total, loading }: Props) {
       </CardHeader>
       <CardContent>
         <p className="mb-3 text-xs text-muted-foreground">
-          <span className="font-medium text-gray-700">
+          <span className="font-medium text-foreground">
             {gradeCountLabel(total)}
           </span>{" "}
           in this selection

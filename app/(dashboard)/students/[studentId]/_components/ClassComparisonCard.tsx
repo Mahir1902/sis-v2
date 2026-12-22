@@ -66,7 +66,7 @@ function DeltaIndicator({ delta }: { delta: number | null }) {
     return (
       <span
         role="img"
-        className="inline-flex items-center gap-1 text-red-600"
+        className="inline-flex items-center gap-1 text-destructive"
         aria-label={`${d.text.replace("-", "")} below class`}
       >
         <TrendingDown

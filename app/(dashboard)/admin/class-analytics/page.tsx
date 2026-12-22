@@ -3,6 +3,7 @@
 import { useQuery } from "convex/react";
 import { BarChart3, CheckCircle2, Inbox } from "lucide-react";
 import { useState } from "react";
+import { PageHeader } from "@/components/PageHeader";
 import { RoleGate } from "@/components/shared/RoleGate";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -113,24 +114,18 @@ function ClassAnalyticsContent() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div>
-        <div className="flex items-center gap-3">
-          <BarChart3 className="h-6 w-6 text-school-green" />
-          <h1 className="text-2xl font-bold text-gray-900">Class Analytics</h1>
-        </div>
-        <p className="ml-9 mt-1 text-sm text-gray-500">
-          Cohort grade distribution and students who need support
-        </p>
-      </div>
+      <PageHeader
+        title="Class Analytics"
+        description="Cohort grade distribution and students who need support"
+      />
 
       {/* Selector bar */}
-      <div className="rounded-lg border bg-white p-4">
+      <Card className="p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
           {/* Campus (required) */}
           <div className="flex-1 space-y-1.5">
             <label
-              className="text-sm font-medium text-gray-700"
+              className="text-sm font-medium text-foreground"
               htmlFor="ca-campus"
             >
               Campus
@@ -155,7 +150,7 @@ function ClassAnalyticsContent() {
           {/* Standard level (required) */}
           <div className="flex-1 space-y-1.5">
             <label
-              className="text-sm font-medium text-gray-700"
+              className="text-sm font-medium text-foreground"
               htmlFor="ca-level"
             >
               Standard Level
@@ -177,7 +172,7 @@ function ClassAnalyticsContent() {
           {/* Academic year (required) */}
           <div className="flex-1 space-y-1.5">
             <label
-              className="text-sm font-medium text-gray-700"
+              className="text-sm font-medium text-foreground"
               htmlFor="ca-year"
             >
               Academic Year
@@ -199,7 +194,7 @@ function ClassAnalyticsContent() {
           {/* Term (default Semester 1) */}
           <div className="flex-1 space-y-1.5">
             <label
-              className="text-sm font-medium text-gray-700"
+              className="text-sm font-medium text-foreground"
               htmlFor="ca-term"
             >
               Term
@@ -221,7 +216,7 @@ function ClassAnalyticsContent() {
           {/* Subject (optional) */}
           <div className="flex-1 space-y-1.5">
             <label
-              className="text-sm font-medium text-gray-700"
+              className="text-sm font-medium text-foreground"
               htmlFor="ca-subject"
             >
               Subject
@@ -243,7 +238,7 @@ function ClassAnalyticsContent() {
             </Select>
           </div>
         </div>
-      </div>
+      </Card>
 
       {/* Body */}
       {!filtersReady ? (
@@ -292,7 +287,7 @@ function CohortBody({
   if (state.kind === "empty" || state.kind === "empty_subject") {
     return (
       <EmptyState
-        icon={<Inbox className="h-10 w-10 text-gray-300" />}
+        icon={<Inbox className="h-10 w-10 text-muted-foreground/50" />}
         message={
           state.kind === "empty_subject" ? EMPTY_SUBJECT_COPY : EMPTY_CLASS_COPY
         }
@@ -336,13 +331,13 @@ function CohortBody({
 
 function PromptState() {
   return (
-    <div className="flex flex-col items-center justify-center rounded-lg border bg-white py-20 text-center">
-      <BarChart3 className="mb-3 h-10 w-10 text-gray-300" />
-      <p className="font-medium text-gray-500">
+    <Card className="items-center gap-0 px-6 py-20 text-center">
+      <BarChart3 className="mb-3 h-10 w-10 text-muted-foreground/50" />
+      <p className="font-medium text-muted-foreground">
         Select a campus, standard level and academic year to view class
         analytics
       </p>
-    </div>
+    </Card>
   );
 }
 
@@ -380,10 +375,10 @@ function EmptyState({
   message: string;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-lg border bg-white py-20 text-center">
+    <Card className="items-center gap-0 px-6 py-20 text-center">
       <div className="mb-3">{icon}</div>
-      <p className="font-medium text-gray-500">{message}</p>
-    </div>
+      <p className="font-medium text-muted-foreground">{message}</p>
+    </Card>
   );
 }
 
@@ -392,7 +387,7 @@ function GoodNewsState({ message }: { message: string }) {
     <Card>
       <CardContent className="flex flex-col items-center justify-center py-16 text-center">
         <CheckCircle2 className="mb-3 h-10 w-10 text-school-green" />
-        <p className="font-medium text-gray-700">{message}</p>
+        <p className="font-medium text-foreground">{message}</p>
       </CardContent>
     </Card>
   );

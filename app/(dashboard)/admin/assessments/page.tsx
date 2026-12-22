@@ -8,8 +8,10 @@ import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
+import { PageHeader } from "@/components/PageHeader";
 import { RoleGate } from "@/components/shared/RoleGate";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -224,28 +226,29 @@ function AssessmentsPageContent() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Assessments</h1>
-          {selectedLevel && (
-            <p className="text-sm text-gray-500 mt-0.5">
+      <PageHeader
+        title="Assessments"
+        description={
+          selectedLevel && (
+            <>
               {selectedLevel.name} &mdash;{" "}
               {years?.find((y) => y._id === selectedYearId)?.name}
-            </p>
-          )}
-        </div>
-        <Button
-          onClick={openCreateFresh}
-          disabled={!selectedLevelId || !selectedYearId}
-        >
-          <Plus className="h-4 w-4 mr-1.5" />
-          Create Assessment
-        </Button>
-      </div>
+            </>
+          )
+        }
+        actions={
+          <Button
+            onClick={openCreateFresh}
+            disabled={!selectedLevelId || !selectedYearId}
+          >
+            <Plus className="h-4 w-4 mr-1.5" />
+            Create Assessment
+          </Button>
+        }
+      />
 
       {/* Filters */}
-      <div className="bg-white rounded-lg border p-4 flex flex-wrap gap-3">
+      <Card className="flex-row flex-wrap gap-3 p-4">
         <Select value={selectedYearId} onValueChange={setSelectedYearId}>
           <SelectTrigger className="w-44" aria-label="Select academic year">
             <SelectValue placeholder="Academic Year" />
@@ -271,16 +274,16 @@ function AssessmentsPageContent() {
             ))}
           </SelectContent>
         </Select>
-      </div>
+      </Card>
 
       {/* Main content */}
       {!selectedLevelId ? (
         <LevelPickerGrid levels={levels} onSelect={setSelectedLevelId} />
       ) : !selectedYearId && currentYear !== undefined ? (
-        <p className="rounded-lg border border-dashed bg-white p-8 text-center text-sm text-gray-500">
+        <Card className="border-dashed p-8 text-center text-sm text-muted-foreground shadow-none">
           Today is not inside exactly one academic year, so none is preselected.
           Choose an academic year above.
-        </p>
+        </Card>
       ) : assessments === undefined ? (
         <div className="space-y-3">
           {Array.from({ length: 4 }).map((_, i) => (
@@ -355,21 +358,21 @@ function LevelPickerGrid({
 }) {
   if (!levels) {
     return (
-      <div className="bg-white rounded-lg border p-8">
+      <Card className="p-8">
         <div className="flex flex-wrap gap-2 justify-center">
           {Array.from({ length: 8 }).map((_, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton elements never reorder
             <Skeleton key={i} className="h-10 w-20 rounded-md" />
           ))}
         </div>
-      </div>
+      </Card>
     );
   }
 
   return (
-    <div className="bg-white rounded-lg border p-8 text-center">
-      <BookOpen className="h-10 w-10 text-gray-300 mx-auto mb-3" />
-      <p className="text-gray-600 font-medium mb-4">
+    <Card className="gap-0 p-8 text-center">
+      <BookOpen className="h-10 w-10 text-muted-foreground/50 mx-auto mb-3" />
+      <p className="text-muted-foreground font-medium mb-4">
         Select a level to view assessments
       </p>
       <div className="flex flex-wrap gap-2 justify-center">
@@ -378,14 +381,14 @@ function LevelPickerGrid({
             type="button"
             key={l._id}
             onClick={() => onSelect(l._id)}
-            className="px-4 py-2 rounded-md border text-sm font-medium text-gray-700 hover:border-school-green hover:text-school-green hover:bg-school-green/5 transition-colors"
+            className="px-4 py-2 rounded-md border text-sm font-medium text-foreground hover:border-school-green hover:text-school-green hover:bg-school-green/5 transition-colors"
             aria-label={`Select ${l.name}`}
           >
             {l.code}
           </button>
         ))}
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -403,15 +406,15 @@ function SummaryStats({
   withQuestions: number;
 }) {
   return (
-    <div className="flex items-center gap-4 text-sm text-gray-500">
+    <div className="flex items-center gap-4 text-sm text-muted-foreground">
       <span>
         {totalSubjects} subject{totalSubjects !== 1 ? "s" : ""}
       </span>
-      <span className="text-gray-300">|</span>
+      <span className="text-muted-foreground/50">|</span>
       <span>
         {created} of {possible} assessments created
       </span>
-      <span className="text-gray-300">|</span>
+      <span className="text-muted-foreground/50">|</span>
       <span>{withQuestions} have questions</span>
     </div>
   );
@@ -457,18 +460,18 @@ function AssessmentGrid({
 
   if (!grouped || grouped.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-16 text-center bg-white rounded-lg border mt-2">
-        <BookOpen className="h-10 w-10 text-gray-300 mb-3" />
-        <p className="text-gray-500 font-medium">No subjects found</p>
-        <p className="text-sm text-gray-400 mt-1">
+      <Card className="mt-2 items-center gap-0 px-6 py-16 text-center">
+        <BookOpen className="h-10 w-10 text-muted-foreground/50 mb-3" />
+        <p className="text-muted-foreground font-medium">No subjects found</p>
+        <p className="text-sm text-muted-foreground mt-1">
           Add subjects first, then create assessments.
         </p>
-      </div>
+      </Card>
     );
   }
 
   return (
-    <div className="bg-white rounded-lg border mt-2">
+    <Card className="mt-2 gap-0 overflow-hidden py-0">
       <Table>
         <TableHeader>
           <TableRow>
@@ -485,7 +488,7 @@ function AssessmentGrid({
               !g.assessments[1] && !g.assessments[2] && !g.assessments[3];
             return (
               <TableRow key={g.subject._id}>
-                <TableCell className="font-medium text-gray-900">
+                <TableCell className="font-medium text-foreground">
                   {g.subject.name}
                 </TableCell>
                 {([1, 2, 3] as const).map((ca) => (
@@ -522,7 +525,7 @@ function AssessmentGrid({
           })}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   );
 }
 
@@ -541,7 +544,7 @@ function AssessmentCell({
       <button
         type="button"
         onClick={onCreateClick}
-        className="flex flex-col items-center justify-center w-full py-3 px-2 rounded-md border border-dashed border-gray-200 hover:border-school-green hover:bg-school-green/5 text-gray-400 hover:text-school-green transition-colors"
+        className="flex flex-col items-center justify-center w-full py-3 px-2 rounded-md border border-dashed border-border hover:border-school-green hover:bg-school-green/5 text-muted-foreground hover:text-school-green transition-colors"
         aria-label="Create assessment"
       >
         <Plus className="h-4 w-4" />
@@ -555,16 +558,16 @@ function AssessmentCell({
     return (
       <Link
         href={`/admin/assessments/${assessment._id}`}
-        className="block py-2 px-3 rounded-md hover:bg-amber-50 border border-dashed border-amber-200 transition-colors"
+        className="block py-2 px-3 rounded-md border border-dashed border-tone-caution-foreground/40 hover:bg-tone-caution/30 transition-colors"
         aria-label={`${assessment.name} — no questions yet`}
       >
         <div className="flex items-center gap-1.5">
-          <AlertCircle className="h-3.5 w-3.5 text-amber-500" />
-          <span className="text-sm font-medium text-amber-600">
+          <AlertCircle className="h-3.5 w-3.5 text-tone-caution-foreground" />
+          <span className="text-sm font-medium text-tone-caution-foreground">
             No questions
           </span>
         </div>
-        <p className="text-xs text-gray-400 mt-0.5">
+        <p className="text-xs text-muted-foreground mt-0.5">
           {assessment.totalMarks} marks total
         </p>
       </Link>
@@ -575,17 +578,17 @@ function AssessmentCell({
   return (
     <Link
       href={`/admin/assessments/${assessment._id}`}
-      className="block py-2 px-3 rounded-md hover:bg-gray-50 border border-transparent hover:border-gray-200 transition-colors"
+      className="block py-2 px-3 rounded-md hover:bg-muted/50 border border-transparent hover:border-border transition-colors"
       aria-label={`${assessment.name} — ${assessment.questionCount} questions`}
     >
       <div className="flex items-center gap-1.5">
-        <CheckCircle2 className="h-3.5 w-3.5 text-green-500" />
-        <span className="text-sm font-medium text-gray-900">
+        <CheckCircle2 className="h-3.5 w-3.5 text-tone-success-foreground" />
+        <span className="text-sm font-medium text-foreground">
           {assessment.questionCount} question
           {assessment.questionCount !== 1 ? "s" : ""}
         </span>
       </div>
-      <p className="text-xs text-gray-500 mt-0.5">
+      <p className="text-xs text-muted-foreground mt-0.5">
         {assessment.totalQMarks}/{assessment.totalMarks} marks allocated
       </p>
     </Link>
@@ -708,7 +711,7 @@ function CreateAssessmentDialog({
                 aria-label="Single assessment mode"
                 aria-pressed={!bulkMode}
                 onClick={() => setBulkMode(false)}
-                className={`px-3 py-1.5 rounded-md transition-colors ${!bulkMode ? "bg-school-green text-white" : "text-gray-500 hover:bg-gray-100"}`}
+                className={`px-3 py-1.5 rounded-md transition-colors ${!bulkMode ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"}`}
               >
                 Single
               </button>
@@ -717,7 +720,7 @@ function CreateAssessmentDialog({
                 aria-label="Bulk create CA-1, CA-2, and CA-3 mode"
                 aria-pressed={bulkMode}
                 onClick={() => setBulkMode(true)}
-                className={`px-3 py-1.5 rounded-md transition-colors ${bulkMode ? "bg-school-green text-white" : "text-gray-500 hover:bg-gray-100"}`}
+                className={`px-3 py-1.5 rounded-md transition-colors ${bulkMode ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"}`}
               >
                 Bulk (CA-1/2/3)
               </button>

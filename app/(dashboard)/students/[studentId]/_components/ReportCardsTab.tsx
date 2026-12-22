@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -81,7 +82,7 @@ export function ReportCardsTab({ studentId }: ReportCardsTabProps) {
     <div className="space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-muted-foreground">
           {reportCards.length} report card{reportCards.length !== 1 ? "s" : ""}
         </p>
         {canUpload && (
@@ -95,10 +96,12 @@ export function ReportCardsTab({ studentId }: ReportCardsTabProps) {
       {/* Grid of cards */}
       {reportCards.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 text-center">
-          <FileText className="h-10 w-10 text-gray-300 mb-3" />
-          <p className="text-gray-500 font-medium">No report cards yet</p>
+          <FileText className="h-10 w-10 text-muted-foreground/50 mb-3" />
+          <p className="text-muted-foreground font-medium">
+            No report cards yet
+          </p>
           {canUpload && (
-            <p className="text-sm text-gray-400 mt-1">
+            <p className="text-sm text-muted-foreground mt-1">
               Upload a PDF report card for this student.
             </p>
           )}
@@ -106,17 +109,17 @@ export function ReportCardsTab({ studentId }: ReportCardsTabProps) {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
           {reportCards.map((card) => (
-            <div
+            <Card
               key={card._id}
-              className="border rounded-lg p-4 space-y-2 hover:border-gray-300 transition-colors"
+              className="gap-2 p-4 transition-colors hover:border-muted-foreground/40"
             >
               <div className="flex items-start gap-3">
-                <FileText className="h-8 w-8 text-red-500 shrink-0 mt-0.5" />
+                <FileText className="h-8 w-8 text-tone-danger-foreground shrink-0 mt-0.5" />
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-gray-900 truncate">
+                  <p className="text-sm font-medium text-foreground truncate">
                     {card.fileName}
                   </p>
-                  <p className="text-xs text-gray-500 mt-0.5">
+                  <p className="text-xs text-muted-foreground mt-0.5">
                     {card.yearName} &bull; {card.levelName}
                   </p>
                 </div>
@@ -125,12 +128,14 @@ export function ReportCardsTab({ studentId }: ReportCardsTabProps) {
                 <Badge variant="outline" className="text-xs">
                   Semester {card.semester}
                 </Badge>
-                <span className="text-xs text-gray-400">
+                <span className="text-xs text-muted-foreground">
                   {format(new Date(card.uploadedAt), "dd MMM yyyy")}
                 </span>
               </div>
               {card.notes && (
-                <p className="text-xs text-gray-500 italic">{card.notes}</p>
+                <p className="text-xs text-muted-foreground italic">
+                  {card.notes}
+                </p>
               )}
               <div className="flex gap-2 pt-1">
                 <Button
@@ -149,7 +154,7 @@ export function ReportCardsTab({ studentId }: ReportCardsTabProps) {
                   <Button
                     size="sm"
                     variant="outline"
-                    className="text-red-500 hover:bg-red-50 hover:text-red-600 border-red-200"
+                    className="border-destructive/30 text-destructive hover:bg-destructive/10 hover:text-destructive"
                     onClick={() => setDeleteId(card._id)}
                     aria-label={`Delete report card ${card.fileName}`}
                   >
@@ -157,7 +162,7 @@ export function ReportCardsTab({ studentId }: ReportCardsTabProps) {
                   </Button>
                 )}
               </div>
-            </div>
+            </Card>
           ))}
         </div>
       )}
@@ -182,10 +187,7 @@ export function ReportCardsTab({ studentId }: ReportCardsTabProps) {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={handleDelete}
-              className="bg-red-500 hover:bg-red-600 text-white"
-            >
+            <AlertDialogAction variant="destructive" onClick={handleDelete}>
               Delete
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -327,8 +329,8 @@ function UploadReportCardDialog({
               tabIndex={0}
               className={`border-2 border-dashed rounded-lg p-4 text-center cursor-pointer transition-colors ${
                 file
-                  ? "border-school-green bg-green-50"
-                  : "border-gray-200 hover:border-gray-300"
+                  ? "border-school-green bg-primary/10"
+                  : "border-border hover:border-muted-foreground/40"
               }`}
               onClick={() => document.getElementById("rc-file-input")?.click()}
               onKeyDown={(e) =>
@@ -343,13 +345,13 @@ function UploadReportCardDialog({
                 className="hidden"
                 onChange={(e) => setFile(e.target.files?.[0] ?? null)}
               />
-              <Upload className="h-6 w-6 mx-auto text-gray-400 mb-1" />
+              <Upload className="h-6 w-6 mx-auto text-muted-foreground mb-1" />
               {file ? (
                 <p className="text-sm text-school-green font-medium">
                   {file.name}
                 </p>
               ) : (
-                <p className="text-sm text-gray-400">
+                <p className="text-sm text-muted-foreground">
                   Click to select PDF (max 5MB)
                 </p>
               )}

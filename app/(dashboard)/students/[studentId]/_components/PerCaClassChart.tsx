@@ -50,7 +50,7 @@ export function PerCaClassChart({ data, subjectName, loading }: Props) {
     <Card>
       <CardContent className="pt-6">
         {subjectName ? (
-          <h3 className="mb-3 text-sm font-semibold text-gray-700">
+          <h3 className="mb-3 text-sm font-semibold text-foreground">
             {subjectName}: you vs class across CAs
           </h3>
         ) : null}
