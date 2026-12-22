@@ -33,9 +33,9 @@ export class ErrorBoundary extends Component<Props, State> {
       if (this.props.fallback) return this.props.fallback;
       return (
         <div className="flex flex-col items-center justify-center py-16 text-center">
-          <AlertTriangle className="h-10 w-10 text-red-400 mb-3" />
-          <p className="font-medium text-gray-900">Something went wrong</p>
-          <p className="text-sm text-gray-500 mt-1">
+          <AlertTriangle className="h-10 w-10 text-destructive mb-3" />
+          <p className="font-medium text-foreground">Something went wrong</p>
+          <p className="text-sm text-muted-foreground mt-1">
             An unexpected error occurred in this section.
           </p>
           <Button

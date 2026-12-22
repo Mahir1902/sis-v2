@@ -1,18 +1,14 @@
 "use client";
 
 import { useMutation, useQuery } from "convex/react";
-import {
-  ChevronLeft,
-  ChevronRight,
-  ClipboardCheck,
-  Lock,
-  Users,
-  X,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Lock, Users, X } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { PageHeader } from "@/components/PageHeader";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { api } from "@/convex/_generated/api";
@@ -34,21 +30,33 @@ import {
   formatLongDate,
 } from "@/lib/attendanceView";
 import { serverErrorMessage } from "@/lib/placementErrors";
+import { ATTENDANCE_STATUS_TONE, type Tone } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 import { ClassPicker } from "./_components/ClassPicker";
 
-const pillStyles: Record<AttendanceStatus, string> = {
-  present: "bg-green-400/40 text-green-700",
-  absent: "bg-red-400/40 text-red-700",
-  late: "bg-yellow-400/40 text-yellow-700",
-};
+/** The mark's tone, applied only to the selected segment. */
+const segmentTone = {
+  success:
+    "data-[state=on]:bg-tone-success data-[state=on]:text-tone-success-foreground",
+  info: "data-[state=on]:bg-tone-info data-[state=on]:text-tone-info-foreground",
+  highlight:
+    "data-[state=on]:bg-tone-highlight data-[state=on]:text-tone-highlight-foreground",
+  caution:
+    "data-[state=on]:bg-tone-caution data-[state=on]:text-tone-caution-foreground",
+  warning:
+    "data-[state=on]:bg-tone-warning data-[state=on]:text-tone-warning-foreground",
+  danger:
+    "data-[state=on]:bg-tone-danger data-[state=on]:text-tone-danger-foreground",
+  neutral:
+    "data-[state=on]:bg-tone-neutral data-[state=on]:text-tone-neutral-foreground",
+} satisfies Record<Tone, string>;
 
-/** Same palette as the pills, applied only to the selected segment. */
-const segmentStyles: Record<AttendanceStatus, string> = {
-  present: "data-[state=on]:bg-green-400/40 data-[state=on]:text-green-700",
-  late: "data-[state=on]:bg-yellow-400/40 data-[state=on]:text-yellow-700",
-  absent: "data-[state=on]:bg-red-400/40 data-[state=on]:text-red-700",
-};
+/** A soft full-width tint with its tone's text, for the lock banners. */
+const bannerTone = {
+  danger: "bg-tone-danger/30 text-tone-danger-foreground dark:bg-tone-danger",
+  caution:
+    "bg-tone-caution/30 text-tone-caution-foreground dark:bg-tone-caution",
+} satisfies Partial<Record<Tone, string>>;
 
 const statusOrder: AttendanceStatus[] = ["present", "late", "absent"];
 
@@ -69,19 +77,20 @@ export default function AttendanceRegisterPage() {
 
   return (
     <div className="space-y-4">
-      <div>
-        <div className="flex items-center gap-3">
-          <ClipboardCheck className="h-6 w-6 text-school-green" />
-          <h1 className="text-2xl font-bold text-gray-900">Daily register</h1>
-        </div>
-        <p className="ml-9 mt-1 text-sm text-gray-500">
-          {formatLongDate(date)}
-          {levelName && ` · ${levelName}`}
-          {campusName && ` · ${campusName}`}
-        </p>
-      </div>
+      <PageHeader
+        title="Daily register"
+        description={
+          <>
+            {formatLongDate(date)}
+            {levelName && ` · ${levelName}`}
+            {campusName && ` · ${campusName}`}
+          </>
+        }
+      />
 
-      <div className="rounded-lg border bg-white">
+      {/* No overflow-hidden here: clipping would make this Card the save
+          bar's scroll box and the bar would stop sticking to the page's. */}
+      <Card className="gap-0 py-0">
         {/* Toolbar on the card's top edge: class + campus + year, date stepper */}
         <div className="flex flex-col gap-2 border-b p-3 sm:flex-row sm:items-center sm:justify-between">
           <ClassPicker picker={picker} idPrefix="register" />
@@ -123,12 +132,12 @@ export default function AttendanceRegisterPage() {
           </ErrorBoundary>
         ) : (
           <EmptyState
-            icon={<Users className="h-10 w-10 text-gray-300" />}
+            icon={<Users className="h-10 w-10 text-muted-foreground/50" />}
             title="Choose a class"
             message="Pick a class and campus above to open its register."
           />
         )}
-      </div>
+      </Card>
     </div>
   );
 }
@@ -159,7 +168,7 @@ function Register({ classKey, date }: { classKey: ClassKey; date: string }) {
   if (register.students.length === 0) {
     return (
       <EmptyState
-        icon={<Users className="h-10 w-10 text-gray-300" />}
+        icon={<Users className="h-10 w-10 text-muted-foreground/50" />}
         title="No students in this class"
         message="Nobody is actively enrolled here for the selected year."
       />
@@ -195,7 +204,7 @@ function Register({ classKey, date }: { classKey: ClassKey; date: string }) {
   return (
     <div>
       {register.lockReason === "closed" && (
-        <Banner tone="red">
+        <Banner tone="danger">
           <Lock className="h-4 w-4 shrink-0" />
           School closed on this day
           {register.closure && `: ${register.closure.reason}`}. Attendance
@@ -203,7 +212,7 @@ function Register({ classKey, date }: { classKey: ClassKey; date: string }) {
         </Banner>
       )}
       {register.lockReason === "outside_window" && (
-        <Banner tone="amber">
+        <Banner tone="caution">
           <Lock className="h-4 w-4 shrink-0" />
           This day is more than {EDIT_WINDOW_DAYS} days ago and outside the
           correction window. You can read it but not change it — ask the office;
@@ -211,7 +220,7 @@ function Register({ classKey, date }: { classKey: ClassKey; date: string }) {
         </Banner>
       )}
       {register.lockReason === "future" && (
-        <Banner tone="amber">
+        <Banner tone="caution">
           <Lock className="h-4 w-4 shrink-0" />
           This day has not happened yet.
         </Banner>
@@ -221,24 +230,26 @@ function Register({ classKey, date }: { classKey: ClassKey; date: string }) {
       {reg.exceptions.length > 0 && (
         <ul
           aria-label="Marked exceptions"
-          className="flex flex-wrap gap-1.5 border-b bg-gray-50 p-3"
+          className="flex flex-wrap gap-1.5 border-b bg-muted/50 p-3"
         >
           {reg.exceptions.map((r) => (
             <li key={r.studentId}>
-              <button
-                type="button"
-                disabled={locked}
-                onClick={() => reg.setStatus(r.studentId, "present")}
-                aria-label={`${r.studentName} ${r.status} — tap to mark present`}
-                className={cn(
-                  "flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium disabled:opacity-70",
-                  pillStyles[r.status],
-                )}
+              <Badge
+                asChild
+                variant={ATTENDANCE_STATUS_TONE[r.status]}
+                className="px-2.5 py-1 disabled:opacity-70"
               >
-                {r.studentName}
-                <span className="opacity-70">· {r.status}</span>
-                {!locked && <X className="h-3 w-3" />}
-              </button>
+                <button
+                  type="button"
+                  disabled={locked}
+                  onClick={() => reg.setStatus(r.studentId, "present")}
+                  aria-label={`${r.studentName} ${r.status} — tap to mark present`}
+                >
+                  {r.studentName}
+                  <span className="opacity-70">· {r.status}</span>
+                  {!locked && <X className="h-3 w-3" />}
+                </button>
+              </Badge>
             </li>
           ))}
         </ul>
@@ -252,10 +263,10 @@ function Register({ classKey, date }: { classKey: ClassKey; date: string }) {
             className="flex items-center justify-between gap-3 p-3"
           >
             <span className="min-w-0">
-              <span className="block truncate text-sm font-medium text-gray-900">
+              <span className="block truncate text-sm font-medium text-foreground">
                 {r.studentName}
               </span>
-              <span className="block text-xs text-gray-500">
+              <span className="block text-xs text-muted-foreground">
                 {r.studentNumber}
               </span>
             </span>
@@ -271,24 +282,35 @@ function Register({ classKey, date }: { classKey: ClassKey; date: string }) {
 
       {/* Save bar — sticky to the bottom of the dashboard scroller, above the rows.
           -bottom-6 cancels the scroller's p-6, which insets the sticky area by 24px. */}
-      <div
-        className={cn(
-          "sticky -bottom-6 z-10 flex flex-col gap-2 border-t p-3 sm:flex-row sm:items-center sm:justify-between",
-          alreadyMarked ? "bg-amber-50" : "bg-white",
-        )}
-      >
-        <p className="text-xs text-gray-600">
-          {locked
-            ? "This register is read-only."
-            : alreadyMarked && register.markedAt != null
-              ? `Marked at ${formatDhakaTime(register.markedAt)} by ${register.markedBy?.name ?? "someone"}. Saving replaces it.`
-              : reg.touched
-                ? `${reg.exceptions.length} exception${reg.exceptions.length === 1 ? "" : "s"} marked.`
-                : "Nothing tapped yet — this day is not marked until you confirm."}
-        </p>
-        <Button onClick={handleSave} disabled={locked || saving}>
-          {reg.buttonLabel}
-        </Button>
+      {/* The outer box is opaque so rows do not show through the bar; the
+          already-marked tint is laid over it. */}
+      <div className="sticky -bottom-6 z-10 rounded-b-xl border-t bg-card">
+        <div
+          className={cn(
+            "flex flex-col gap-2 rounded-b-xl p-3 sm:flex-row sm:items-center sm:justify-between",
+            alreadyMarked && "bg-tone-caution/30 dark:bg-tone-caution",
+          )}
+        >
+          <p
+            className={cn(
+              "text-xs",
+              alreadyMarked
+                ? "text-tone-caution-foreground"
+                : "text-muted-foreground",
+            )}
+          >
+            {locked
+              ? "This register is read-only."
+              : alreadyMarked && register.markedAt != null
+                ? `Marked at ${formatDhakaTime(register.markedAt)} by ${register.markedBy?.name ?? "someone"}. Saving replaces it.`
+                : reg.touched
+                  ? `${reg.exceptions.length} exception${reg.exceptions.length === 1 ? "" : "s"} marked.`
+                  : "Nothing tapped yet — this day is not marked until you confirm."}
+          </p>
+          <Button onClick={handleSave} disabled={locked || saving}>
+            {reg.buttonLabel}
+          </Button>
+        </div>
       </div>
     </div>
   );
@@ -323,7 +345,10 @@ function StatusControl({
           key={s}
           value={s}
           aria-label={`Mark ${name} ${s}`}
-          className={cn("px-2.5 text-xs capitalize", segmentStyles[s])}
+          className={cn(
+            "px-2.5 text-xs capitalize",
+            segmentTone[ATTENDANCE_STATUS_TONE[s]],
+          )}
         >
           {s}
         </ToggleGroupItem>
@@ -336,16 +361,14 @@ function Banner({
   tone,
   children,
 }: {
-  tone: "red" | "amber";
+  tone: keyof typeof bannerTone;
   children: React.ReactNode;
 }) {
   return (
     <output
       className={cn(
         "flex items-start gap-2 border-b px-3 py-2 text-sm",
-        tone === "red"
-          ? "bg-red-50 text-red-700"
-          : "bg-amber-50 text-amber-800",
+        bannerTone[tone],
       )}
     >
       {children}
@@ -365,8 +388,8 @@ function EmptyState({
   return (
     <div className="flex flex-col items-center py-16 text-center">
       {icon}
-      <p className="mt-3 text-sm font-medium text-gray-900">{title}</p>
-      <p className="mt-1 text-sm text-gray-500">{message}</p>
+      <p className="mt-3 text-sm font-medium text-foreground">{title}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{message}</p>
     </div>
   );
 }

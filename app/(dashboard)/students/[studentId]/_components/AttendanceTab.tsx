@@ -23,7 +23,6 @@ import {
   rawCountLabel,
 } from "@/lib/attendanceView";
 import { ATTENDANCE_STATUS_TONE } from "@/lib/tones";
-import { cn } from "@/lib/utils";
 
 type Period = "year" | "1" | "2";
 
@@ -89,7 +88,7 @@ export function AttendanceTab({ studentId }: { studentId: Id<"students"> }) {
       </div>
 
       {!yearId && !loading ? (
-        <p className="rounded-md border border-dashed px-3 py-6 text-center text-sm text-gray-500">
+        <p className="rounded-md border border-dashed px-3 py-6 text-center text-sm text-muted-foreground">
           This student has no class and today is not inside exactly one academic
           year. Choose a year to see attendance.
         </p>
@@ -100,7 +99,7 @@ export function AttendanceTab({ studentId }: { studentId: Id<"students"> }) {
           <Skeleton className="h-8 w-full" />
         </div>
       ) : summary.periodStart === null ? (
-        <p className="flex items-start gap-2 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-800">
+        <p className="flex items-start gap-2 rounded-md bg-tone-caution/30 px-3 py-2 text-sm text-tone-caution-foreground dark:bg-tone-caution">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           This year has no semester-1 end date, so no semester figure can be
           computed. Choose "Whole year" or ask an admin to set it on the School
@@ -108,13 +107,13 @@ export function AttendanceTab({ studentId }: { studentId: Id<"students"> }) {
         </p>
       ) : (
         <>
-          <div className="flex items-center gap-4 rounded-lg border bg-gray-50 p-4">
+          <div className="flex items-center gap-4 rounded-lg border bg-muted/50 p-4">
             <CalendarCheck className="h-8 w-8 text-school-green" />
             <div>
-              <p className="text-3xl font-bold text-gray-900">
+              <p className="text-3xl font-bold text-foreground">
                 {percentLabel(summary)}
               </p>
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-muted-foreground">
                 {rawCountLabel(summary)} ·{" "}
                 {formatDisplayDate(summary.periodStart)} –{" "}
                 {formatDisplayDate(summary.periodEnd ?? "")}
@@ -122,7 +121,7 @@ export function AttendanceTab({ studentId }: { studentId: Id<"students"> }) {
               {appearanceNotes(summary).map((n) => (
                 <p
                   key={n}
-                  className="mt-1 flex items-start gap-1 text-xs text-amber-800"
+                  className="mt-1 flex items-start gap-1 text-xs text-tone-caution-foreground"
                 >
                   <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" />
                   {n}
@@ -132,11 +131,11 @@ export function AttendanceTab({ studentId }: { studentId: Id<"students"> }) {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-gray-900">
+            <h3 className="text-sm font-semibold text-foreground">
               Days missed ({summary.missedDays.length})
             </h3>
             {summary.missedDays.length === 0 ? (
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-sm text-muted-foreground">
                 No absences or late arrivals in this period.
               </p>
             ) : (
@@ -146,7 +145,7 @@ export function AttendanceTab({ studentId }: { studentId: Id<"students"> }) {
                     key={d.date}
                     className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 text-sm"
                   >
-                    <span className="w-44 text-gray-900">
+                    <span className="w-44 text-foreground">
                       {formatLongDate(d.date)}
                     </span>
                     <Badge
@@ -155,7 +154,7 @@ export function AttendanceTab({ studentId }: { studentId: Id<"students"> }) {
                     >
                       {d.status}
                     </Badge>
-                    <span className="text-gray-500">
+                    <span className="text-muted-foreground">
                       {d.note ?? "no reason recorded"}
                     </span>
                   </li>

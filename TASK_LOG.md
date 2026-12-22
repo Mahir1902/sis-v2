@@ -2,6 +2,37 @@
 
 ---
 
+## Current Feature: Attendance and shared screens on theme tokens (2026-12-22)
+**Status**: Implemented on branch `inf/move-sis-v2-attendance-and-shared-screens-to-6026` — awaiting review
+**Active Agent**: CODING AGENT
+
+Source: the shadcn survey, Phase 3, the attendance-and-shared part of five by-area parts. The
+register, call list, term report, the student page's Attendance tab, the dashboard, the invite
+page, `DataTable`, `RoleGate`, both error screens and the page frame still used fixed palette
+classes. They move to theme tokens and Badge tones, their page titles to `PageHeader` and their
+hand-made boxes to `Card`, with the looks picked in the foundation part.
+
+### Devil's Advocate Findings
+- Concern: present, late and absent end up the same colour → Mitigation: every pill and selected segment takes its tone from `ATTENDANCE_STATUS_TONE` (success, caution, danger); a browser check reads three different colours.
+- Concern: the register's save bar stops sticking once its box is a Card → Mitigation: the Card takes no `overflow-hidden`, which would make it the bar's scroll box; the bar keeps `sticky -bottom-6` and a browser check holds it on the scroller's bottom edge at 375px and 1280px.
+- Concern: rows show through the already-marked bar, whose tint is translucent → Mitigation: the bar is an opaque `bg-card` box with the tint laid over it.
+- Concern: `DataTable` is shared, so a change shows on every list → Mitigation: only its colours changed; the row hover now comes from `TableRow`'s own `hover:bg-muted/50`.
+- Concern: the page canvas darkens under every screen → Mitigation: the canvas is `bg-muted/50` on the inset alone, within a shade of the earlier `bg-gray-50`.
+
+### Sub-tasks
+- [x] 1. Screenshot harness: register states (unmarked, exceptions, locked), the table's empty result, the access gate, and the sign-in and invite pages with no session.
+- [x] 2. Attendance layout, register, call list and term report on tokens, tones, `PageHeader` and `Card`; the student page's Attendance tab on tokens.
+- [x] 3. Dashboard on `PageHeader` and `Card`, its stat icons on tones; the invite page on `Card` and `--primary`; the signed-out canvas on `bg-muted/50`.
+- [x] 4. `DataTable`, `RoleGate`, `ErrorBoundary`, `(dashboard)/error.tsx`, `DashboardShell`, `DashboardWrapper`, `Sidebar` and the shell fixture on tokens.
+- [x] 5. `scripts/colour-tokens/allowlist.mjs`: 16 files removed, 39 left.
+
+### Follow-ups (not built)
+- The three attendance page titles lose their green icon: `PageHeader` has no icon slot.
+- The Attendance tab's figure box stays a tinted bordered box inside the tab's Card.
+- The raw date inputs and the call list's raw checkbox are not fixed colours and were left.
+
+---
+
 ## Current Feature: Theme tones, PageHeader and Card; students area on theme tokens (2026-12-22)
 **Status**: Implemented on branch `inf/add-theme-tones-and-page-patterns-move-the-sis-c30b` — awaiting review
 **Active Agent**: CODING AGENT

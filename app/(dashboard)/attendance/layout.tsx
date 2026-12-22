@@ -23,7 +23,7 @@ export default function AttendanceLayout({
       <div className="space-y-4">
         <nav
           aria-label="Attendance sections"
-          className="flex gap-1 overflow-x-auto border-b border-gray-200"
+          className="flex gap-1 overflow-x-auto border-b"
         >
           {tabs.map((tab) => {
             const active = pathname === tab.href;
@@ -36,7 +36,7 @@ export default function AttendanceLayout({
                   "-mb-px whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors",
                   active
                     ? "border-school-green text-school-green"
-                    : "border-transparent text-gray-500 hover:text-gray-900",
+                    : "border-transparent text-muted-foreground hover:text-foreground",
                 )}
               >
                 {tab.label}

@@ -38,7 +38,7 @@ export function DashboardShell({
   return (
     <SidebarProvider
       defaultOpen={defaultOpen}
-      className="h-svh overflow-hidden bg-gray-50 print:h-auto print:overflow-visible"
+      className="h-svh overflow-hidden print:h-auto print:overflow-visible"
       style={
         {
           "--sidebar-width": "300px",
@@ -47,8 +47,8 @@ export function DashboardShell({
       }
     >
       <Sidebar caller={caller} email={email} />
-      <SidebarInset className="min-h-0 min-w-0 overflow-hidden bg-gray-50 print:overflow-visible">
-        <header className="flex h-14 shrink-0 items-center border-b bg-white px-4 print:hidden">
+      <SidebarInset className="min-h-0 min-w-0 overflow-hidden bg-muted/50 print:overflow-visible">
+        <header className="flex h-14 shrink-0 items-center border-b bg-background px-4 print:hidden">
           <SidebarTrigger className="size-9" />
         </header>
         {/* The page's only scroller: the attendance save bar and the mark

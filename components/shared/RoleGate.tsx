@@ -44,7 +44,7 @@ export function AccessDenied() {
   if (me && !me.isActive) {
     return (
       <GateMessage
-        icon={<UserX className="h-10 w-10 text-red-400 mb-3" />}
+        icon={<UserX className="h-10 w-10 text-destructive mb-3" />}
         title="Account Deactivated"
         message="Your account has been deactivated. Contact an administrator."
       />
@@ -52,7 +52,7 @@ export function AccessDenied() {
   }
   return (
     <GateMessage
-      icon={<ShieldAlert className="h-10 w-10 text-red-400 mb-3" />}
+      icon={<ShieldAlert className="h-10 w-10 text-destructive mb-3" />}
       title="Access Denied"
       message="You do not have permission to view this page."
     />
@@ -71,8 +71,8 @@ function GateMessage({
   return (
     <div className="flex flex-col items-center justify-center py-20 text-center">
       {icon}
-      <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
-      <p className="text-sm text-gray-500 mt-1">{message}</p>
+      <h2 className="text-lg font-semibold text-foreground">{title}</h2>
+      <p className="text-sm text-muted-foreground mt-1">{message}</p>
     </div>
   );
 }

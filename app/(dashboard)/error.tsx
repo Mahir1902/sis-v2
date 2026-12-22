@@ -113,7 +113,7 @@ export default function DashboardError({
   if (isUnauthorized) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-4">
-        <h2 className="text-xl font-semibold text-gray-900">Access denied</h2>
+        <h2 className="text-xl font-semibold text-foreground">Access denied</h2>
         <p className="text-muted-foreground max-w-sm text-center text-sm">
           Your account does not have permission to view this page. Contact an
           administrator if you believe this is a mistake.
