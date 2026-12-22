@@ -221,6 +221,11 @@ export function InviteUserDialog({
   );
 }
 
+// A link Button that sits inside a sentence: it wraps with the text and takes
+// the alert's colour instead of the button's own height, padding and green.
+const INLINE_LINK =
+  "inline h-auto p-0 font-medium whitespace-normal text-current underline";
+
 /**
  * The two server-detected guard cases, surfaced as a non-blocking alert above
  * the (still-filled) form. Action closes the dialog so the admin can act from
@@ -228,11 +233,6 @@ export function InviteUserDialog({
  * ponytail: deep-link into the Pending Invites tab lands with #53; closing here
  * is the honest action until that tab exists.
  */
-// A link Button that sits inside a sentence: it wraps with the text and takes
-// the alert's colour instead of the button's own height, padding and green.
-const INLINE_LINK =
-  "inline h-auto p-0 font-medium whitespace-normal text-current underline";
-
 function GuardAlert({
   guard,
   onAction,
