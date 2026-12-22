@@ -20,6 +20,7 @@ used fixed palette classes. They now use theme tokens, Badge tones, `PageHeader`
 ### Sub-tasks
 - [x] 1. `lib/tones.ts`: fee status, receipt status, session status, payment mode and fee type tone maps; their key types come from the schema and the fee type list; `getStatusBadgeStyle` is gone from `lib/transactionLogUtils.ts`.
 - [x] 2. Fee structures (`/fees`, `/fees/[levelId]`) and `/student-fees`: `PageHeader`, `Card`, tokens and tone Badges.
+- [x] 2a. `/fees` lists the levels as equal rows in one `Card` instead of a grid of boxes, so levels with fee type pills no longer make uneven heights.
 - [x] 3. Receipts list, filters and receipt page chrome; transaction log page, columns, filters and session sheet.
 - [x] 4. Student page: `FeesTab`, `FeeDetailDialog`, `CollectFeesDialog`, `AssignFeeDialog`.
 - [x] 5. 15 files removed from `scripts/colour-tokens/allowlist.mjs` (40 left).
