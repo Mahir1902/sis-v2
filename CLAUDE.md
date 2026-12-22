@@ -39,7 +39,7 @@ Read the relevant SKILL.md files before starting any task.
 npm run dev        # Next.js with Turbopack (built-in, no --turbopack flag needed)
 npx convex dev     # Convex backend — run in parallel with dev
 npm run build      # Must pass before any feature is marked complete
-npm run lint       # Must pass before any feature is marked complete
+npm run lint       # Biome, then the colour-token check; must pass before any feature is marked complete
 ```
 
 ---
@@ -79,7 +79,30 @@ Defined in `app/globals.css` inside `@theme {}` — **no tailwind.config.ts**.
 }
 ```
 Use as: `bg-school-green`, `text-school-yellow`, `border-school-green`, etc.
-White backgrounds throughout. Gray for secondary text.
+
+Use shadcn theme tokens for every colour: `bg-background` or `bg-card` for
+surfaces, `text-foreground` for text, `text-muted-foreground` for secondary
+text, `bg-muted` for tinted areas and the default `border`. A plain `Button` is
+school green through `--primary`; `school-green` and `school-yellow` stay for
+brand marks. Status, grade and attendance colours use the Badge tone variants.
+Never use fixed palette classes such as `text-gray-500`, `bg-white` or
+`text-red-700`; `components/receipts/ReceiptDocument.tsx` keeps its fixed print
+colours.
+
+**Tones** — seven named meaning colours, listed in `lib/tones.ts`: `success`,
+`info`, `highlight`, `caution`, `warning`, `danger`, `neutral`. Each is a pair
+of tokens in `app/globals.css` (`--tone-success` and
+`--tone-success-foreground`, set in `:root` and `.dark`) and a Badge variant:
+`<Badge variant="success">`. Outside a Badge use the utilities, e.g.
+`bg-tone-danger text-tone-danger-foreground`. Map a status, grade or mark to
+its tone with an exhaustive `Record` (`STUDENT_STATUS_TONE`,
+`ATTENDANCE_STATUS_TONE`, `LETTER_GRADE_TONE`), never with a class string.
+
+**The check** — `npm run lint` runs `scripts/colour-tokens/check.mjs`, which
+fails on a fixed palette class in `app/`, `components/` (not `components/ui/`),
+`hooks/` or `lib/`. `scripts/colour-tokens/allowlist.mjs` lists the receipt and
+the files not yet moved to tokens; remove a file from it when you move it, and
+never add one.
 
 ## Tailwind v4 Rules
 - **No `tailwind.config.ts`** — Tailwind v4 is CSS-first
@@ -205,7 +228,7 @@ Sub-tasks are only marked complete when the relevant review agent explicitly app
 - Forms use React Hook Form + Zod — never `useState` for form fields
 - No TypeScript `any` — use types from `convex/_generated/dataModel`
 - Mobile-first — design for mobile, then scale up
-- Colors use CSS variables from theme, never hardcoded hex values
+- Colors use theme tokens and Badge tones, never hardcoded hex values or fixed palette classes
 - No business logic in components — extract to custom hooks in `/hooks`
 - Toast notifications (Sonner) for all mutation success/error states
 - Read `frontend-design` SKILL.md before building any new UI
@@ -227,7 +250,7 @@ Sub-tasks are only marked complete when the relevant review agent explicitly app
 - [ ] Empty state with CTA when list/table is empty
 - [ ] Error state handled (not just `if (!data) return null`)
 - [ ] No TypeScript `any`
-- [ ] No hardcoded color values — Tailwind classes only
+- [ ] No hardcoded color values — theme tokens and Badge tones only
 - [ ] Interactive elements have aria labels
 - [ ] Renders correctly on mobile (375px width)
 - [ ] No business logic inside component bodies
@@ -421,7 +444,7 @@ The Frontend Review Agent will reject code that violates any of these:
 3. **Forms use React Hook Form + Zod** — never `useState` for form fields.
 4. **No TypeScript `any`** — use types from `convex/_generated/dataModel`.
 5. **Mobile-first** — design for 375px, then scale up.
-6. **Colors via Tailwind classes** — no hardcoded hex or rgba values.
+6. **Colors via theme tokens** — no hardcoded hex or rgba values and no fixed palette classes. `npm run lint` fails on them outside the listed exceptions.
 7. **Route + role protection** enforced at middleware AND within page components.
 8. **Toast notifications** (Sonner) for all mutation success and error outcomes.
 9. **No business logic in component bodies** — extract to hooks in `/hooks`.
@@ -510,15 +533,18 @@ Apply these corrections — they were bugs in v1:
 
 ## STATUS BADGE COLORS
 
+Each student status has a tone (`lib/tones.ts`), drawn by the Badge variant of
+the same name:
+
 ```ts
-const statusStyles = {
-  active:      "bg-green-400/40 text-green-700",
-  graduated:   "bg-purple-400/40 text-purple-700",
-  transferred: "bg-yellow-400/40 text-yellow-700",
-  withdrawn:   "bg-gray-400/40 text-gray-700",
-  suspended:   "bg-orange-400/40 text-orange-700",
-  expelled:    "bg-red-400/40 text-red-700",
-}
+export const STUDENT_STATUS_TONE: Record<StudentStatus, Tone> = {
+  active: "success",
+  graduated: "highlight",
+  transferred: "caution",
+  withdrawn: "neutral",
+  suspended: "warning",
+  expelled: "danger",
+};
 ```
 
 ---
@@ -602,7 +628,9 @@ under "Decisions Made" in `TASK_LOG.md`.
 | `convex/schema.ts` | All database table definitions |
 | `convex/lib/permissions.ts` | `requireCapability()` / `requireStudentAccess()` helpers |
 | `convex/seed.ts` | Seed data (academic years, levels, grade mapping) |
-| `lib/gradeUtils.ts` | `getLetterGradeBadgeColor`, `getTrendIndicator`, `formatPercentage` |
+| `lib/gradeUtils.ts` | `LETTER_GRADE_TONE`, `getLetterGradeTone`, `formatPercentage`, `calculateLetterGrade` |
+| `lib/tones.ts` | Tone names and the status and attendance tone maps |
+| `components/PageHeader.tsx` | Page title block: title, optional description, actions and back link |
 | `lib/validations/` | Zod schemas, one file per domain |
 | `components/ui/sidebar.tsx` | shadcn Sidebar block; `SidebarProvider` holds the open state (desktop state saved in the `sidebar_state` cookie, phones get a drawer via `hooks/use-mobile.ts`) |
 | `components/layout/DashboardShell.tsx` | Signed-in page frame: sidebar, header with `SidebarTrigger`, and the one `p-6` page scroller |

@@ -1,20 +1,24 @@
+import type { Tone } from "./tones";
+
+export type LetterGrade = "A+" | "A" | "B" | "C" | "D" | "F";
+
+export const LETTER_GRADE_TONE: Record<LetterGrade, Tone> = {
+  "A+": "success",
+  A: "success",
+  B: "info",
+  C: "caution",
+  D: "warning",
+  F: "danger",
+};
+
 /**
- * Returns Tailwind CSS classes for a letter grade badge.
+ * The Badge tone for a stored letter grade. Grades arrive as plain strings;
+ * anything that is not a known grade reads as a failing one.
  */
-export function getLetterGradeBadgeColor(grade: string): string {
-  switch (grade) {
-    case "A+":
-    case "A":
-      return "bg-green-100 text-green-700 border-green-300";
-    case "B":
-      return "bg-blue-100 text-blue-700 border-blue-300";
-    case "C":
-      return "bg-yellow-100 text-yellow-700 border-yellow-300";
-    case "D":
-      return "bg-orange-100 text-orange-700 border-orange-300";
-    default:
-      return "bg-red-100 text-red-700 border-red-300";
-  }
+export function getLetterGradeTone(grade: string): Tone {
+  return grade in LETTER_GRADE_TONE
+    ? LETTER_GRADE_TONE[grade as LetterGrade]
+    : "danger";
 }
 
 /**

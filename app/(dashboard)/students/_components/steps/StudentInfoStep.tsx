@@ -4,6 +4,7 @@ import { useQuery } from "convex/react";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { useFormContext } from "react-hook-form";
+import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   FormControl,
@@ -43,7 +44,7 @@ export function StudentInfoStep() {
   return (
     <div className="space-y-3">
       {/* Identity Card */}
-      <div className="border rounded-xl p-4">
+      <Card className="gap-0 p-4">
         <h4 className="text-xs font-semibold text-foreground mb-3">Identity</h4>
         <div className="flex gap-4">
           <div className="shrink-0">
@@ -137,10 +138,10 @@ export function StudentInfoStep() {
             />
           </div>
         </div>
-      </div>
+      </Card>
 
       {/* Personal Details Card */}
-      <div className="border rounded-xl p-4">
+      <Card className="gap-0 p-4">
         <h4 className="text-xs font-semibold text-foreground mb-3">
           Personal Details
         </h4>
@@ -237,10 +238,10 @@ export function StudentInfoStep() {
             )}
           />
         </div>
-      </div>
+      </Card>
 
       {/* Academic Placement Card */}
-      <div className="border rounded-xl p-4">
+      <Card className="gap-0 p-4">
         <h4 className="text-xs font-semibold text-foreground mb-3">
           Academic Placement
         </h4>
@@ -318,10 +319,10 @@ export function StudentInfoStep() {
             )}
           />
         </div>
-      </div>
+      </Card>
 
       {/* Address Card */}
-      <div className="border rounded-xl p-4">
+      <Card className="gap-0 p-4">
         <h4 className="text-xs font-semibold text-foreground mb-3">Address</h4>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <FormField
@@ -351,10 +352,10 @@ export function StudentInfoStep() {
             )}
           />
         </div>
-      </div>
+      </Card>
 
       {/* Previous School Card */}
-      <div className="border rounded-xl p-4">
+      <Card className="gap-0 p-4">
         <h4 className="text-xs font-semibold text-foreground mb-3">
           Previous School
         </h4>
@@ -386,10 +387,10 @@ export function StudentInfoStep() {
             )}
           />
         </div>
-      </div>
+      </Card>
 
       {/* Health Card */}
-      <div className="border rounded-xl p-4">
+      <Card className="gap-0 p-4">
         <h4 className="text-xs font-semibold text-foreground mb-3">Health</h4>
         <FormField
           control={form.control}
@@ -425,7 +426,7 @@ export function StudentInfoStep() {
             />
           </div>
         )}
-      </div>
+      </Card>
     </div>
   );
 }

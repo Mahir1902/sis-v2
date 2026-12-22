@@ -4,6 +4,7 @@ import { useQuery } from "convex/react";
 import { AlertTriangle, CalendarCheck } from "lucide-react";
 import { useState } from "react";
 import { AcademicYearSelect } from "@/components/shared/AcademicYearSelect";
+import { Badge } from "@/components/ui/badge";
 import {
   Select,
   SelectContent,
@@ -21,6 +22,7 @@ import {
   percentLabel,
   rawCountLabel,
 } from "@/lib/attendanceView";
+import { ATTENDANCE_STATUS_TONE } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 
 type Period = "year" | "1" | "2";
@@ -147,16 +149,12 @@ export function AttendanceTab({ studentId }: { studentId: Id<"students"> }) {
                     <span className="w-44 text-gray-900">
                       {formatLongDate(d.date)}
                     </span>
-                    <span
-                      className={cn(
-                        "rounded-full px-2 py-0.5 text-[11px] font-medium capitalize",
-                        d.status === "late"
-                          ? "bg-yellow-400/40 text-yellow-700"
-                          : "bg-red-400/40 text-red-700",
-                      )}
+                    <Badge
+                      variant={ATTENDANCE_STATUS_TONE[d.status]}
+                      className="text-[11px] capitalize"
                     >
                       {d.status}
-                    </span>
+                    </Badge>
                     <span className="text-gray-500">
                       {d.note ?? "no reason recorded"}
                     </span>

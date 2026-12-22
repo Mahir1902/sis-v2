@@ -2,6 +2,7 @@
 
 import { useQuery } from "convex/react";
 import { useFormContext } from "react-hook-form";
+import { Card } from "@/components/ui/card";
 import {
   FormControl,
   FormField,
@@ -34,7 +35,7 @@ export function FeesStep() {
   return (
     <div className="space-y-3">
       {/* Enrollment Details Card */}
-      <div className="border rounded-xl p-4">
+      <Card className="gap-0 p-4">
         <h4 className="text-xs font-semibold text-foreground mb-3">
           Enrollment Details
         </h4>
@@ -82,10 +83,10 @@ export function FeesStep() {
             )}
           />
         </div>
-      </div>
+      </Card>
 
       {/* Fee Assignment Card */}
-      <div className="border rounded-xl p-4">
+      <Card className="gap-0 p-4">
         <h4 className="text-xs font-semibold text-foreground mb-3">
           Fee Assignment
         </h4>
@@ -143,7 +144,7 @@ export function FeesStep() {
             })}
           </div>
         )}
-      </div>
+      </Card>
     </div>
   );
 }

@@ -14,6 +14,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Badge } from "@/components/ui/badge";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -24,25 +25,11 @@ import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { useCapabilities } from "@/hooks/use-capabilities";
 import { placementErrorMessage } from "@/lib/placementErrors";
+import { STUDENT_STATUS_TONE, type StudentStatus } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 import { ReadmitDialog } from "./ReadmitDialog";
 
-type Status =
-  | "active"
-  | "graduated"
-  | "transferred"
-  | "withdrawn"
-  | "suspended"
-  | "expelled";
-
-const statusStyles: Record<Status, string> = {
-  active: "bg-green-400/40 text-green-700",
-  graduated: "bg-purple-400/40 text-purple-700",
-  transferred: "bg-yellow-400/40 text-yellow-700",
-  withdrawn: "bg-gray-400/40 text-gray-700",
-  suspended: "bg-orange-400/40 text-orange-700",
-  expelled: "bg-red-400/40 text-red-700",
-};
+type Status = StudentStatus;
 
 const allStatuses: Status[] = [
   "active",
@@ -105,31 +92,32 @@ export function StatusBadge({
         );
   }
 
-  const badge = (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium capitalize",
-        status ? statusStyles[status] : "bg-gray-100 text-gray-600",
-      )}
-    >
+  const label = (
+    <>
       {status ?? "Unspecified"}
-      {!readonly && <ChevronDown className="h-3 w-3" />}
-    </span>
+      {!readonly && <ChevronDown />}
+    </>
   );
+  // A blank imported status has no tone of its own: a quiet grey pill.
+  const badgeProps = {
+    variant: status ? STUDENT_STATUS_TONE[status] : "secondary",
+    className: cn("px-2.5 capitalize", !status && "text-muted-foreground"),
+  } as const;
 
-  if (readonly) return badge;
+  if (readonly) return <Badge {...badgeProps}>{label}</Badge>;
 
   return (
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button
-            type="button"
-            aria-label={`Change status, currently ${status ?? "unspecified"}`}
-            className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-school-green"
-          >
-            {badge}
-          </button>
+          <Badge asChild {...badgeProps}>
+            <button
+              type="button"
+              aria-label={`Change status, currently ${status ?? "unspecified"}`}
+            >
+              {label}
+            </button>
+          </Badge>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start">
           {allStatuses.map((s) => (
@@ -167,10 +155,7 @@ export function StatusBadge({
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={handleConfirm}
-              className="bg-red-600 hover:bg-red-700 text-white"
-            >
+            <AlertDialogAction variant="destructive" onClick={handleConfirm}>
               Confirm
             </AlertDialogAction>
           </AlertDialogFooter>

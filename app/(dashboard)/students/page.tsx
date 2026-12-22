@@ -5,6 +5,7 @@ import { UserX } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { DataTable } from "@/components/DataTable";
+import { PageHeader } from "@/components/PageHeader";
 import { AccessDenied } from "@/components/shared/RoleGate";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/convex/_generated/api";
@@ -118,18 +119,15 @@ export default function StudentsPage() {
 
   return (
     <div className="flex flex-col gap-6 h-full min-h-0">
-      {/* Header */}
-      <div className="flex items-center justify-between shrink-0">
-        <div>
-          <h1 className="text-2xl font-bold text-foreground">All Students</h1>
-          <p className="text-sm text-muted-foreground mt-0.5">
-            {isLoading
-              ? "Loading…"
-              : `${students.length} student${students.length !== 1 ? "s" : ""}${hasActiveFilters ? " (filtered)" : ""}`}
-          </p>
-        </div>
-        {canAdmit && <AddStudentButton />}
-      </div>
+      <PageHeader
+        title="All Students"
+        description={
+          isLoading
+            ? "Loading…"
+            : `${students.length} student${students.length !== 1 ? "s" : ""}${hasActiveFilters ? " (filtered)" : ""}`
+        }
+        actions={canAdmit && <AddStudentButton />}
+      />
 
       {/* Table */}
       {isLoading ? (

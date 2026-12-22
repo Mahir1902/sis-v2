@@ -32,6 +32,20 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-tone-success: var(--tone-success);
+  --color-tone-success-foreground: var(--tone-success-foreground);
+  --color-tone-info: var(--tone-info);
+  --color-tone-info-foreground: var(--tone-info-foreground);
+  --color-tone-highlight: var(--tone-highlight);
+  --color-tone-highlight-foreground: var(--tone-highlight-foreground);
+  --color-tone-caution: var(--tone-caution);
+  --color-tone-caution-foreground: var(--tone-caution-foreground);
+  --color-tone-warning: var(--tone-warning);
+  --color-tone-warning-foreground: var(--tone-warning-foreground);
+  --color-tone-danger: var(--tone-danger);
+  --color-tone-danger-foreground: var(--tone-danger-foreground);
+  --color-tone-neutral: var(--tone-neutral);
+  --color-tone-neutral-foreground: var(--tone-neutral-foreground);
   --color-school-green: #018737;
   --color-school-yellow: #f88b0e;
   --font-sans: var(--font-geist-sans);
@@ -71,6 +85,22 @@
     --sidebar-accent-foreground: hsl(240 5.9% 10%);
     --sidebar-border: hsl(220 13% 91%);
     --sidebar-ring: hsl(217.2 91.2% 59.8%);
+    /* Tones: the meaning colours of status, grade and attendance pills.
+       Each pairs a soft fill with the text colour that sits on it. */
+    --tone-success: hsl(141.4 69.4% 83.3%);
+    --tone-success-foreground: hsl(142.4 71.8% 29.2%);
+    --tone-info: hsl(212.9 93.9% 87.1%);
+    --tone-info-foreground: hsl(224.3 76.3% 48%);
+    --tone-highlight: hsl(270 96% 90.2%);
+    --tone-highlight-foreground: hsl(272.1 71.7% 47.1%);
+    --tone-caution: hsl(48.3 95.8% 81.2%);
+    --tone-caution-foreground: hsl(35.5 91.7% 32.9%);
+    --tone-warning: hsl(26.8 95% 84.3%);
+    --tone-warning-foreground: hsl(17.5 88.3% 40.4%);
+    --tone-danger: hsl(0 90% 88.2%);
+    --tone-danger-foreground: hsl(0 73.7% 41.8%);
+    --tone-neutral: hsl(217.5 11.1% 85.9%);
+    --tone-neutral-foreground: hsl(216.9 19.1% 26.7%);
   }
 
   .dark {
@@ -100,6 +130,20 @@
     --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
     --sidebar-border: hsl(240 3.7% 15.9%);
     --sidebar-ring: hsl(217.2 91.2% 59.8%);
+    --tone-success: hsl(142 45% 16%);
+    --tone-success-foreground: hsl(142 65% 72%);
+    --tone-info: hsl(217 50% 20%);
+    --tone-info-foreground: hsl(213 90% 78%);
+    --tone-highlight: hsl(271 40% 22%);
+    --tone-highlight-foreground: hsl(270 90% 82%);
+    --tone-caution: hsl(45 55% 16%);
+    --tone-caution-foreground: hsl(48 90% 68%);
+    --tone-warning: hsl(22 55% 18%);
+    --tone-warning-foreground: hsl(27 90% 72%);
+    --tone-danger: hsl(0 50% 20%);
+    --tone-danger-foreground: hsl(0 85% 80%);
+    --tone-neutral: hsl(217 10% 22%);
+    --tone-neutral-foreground: hsl(217 12% 82%);
   }
 }
 

@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
@@ -290,7 +291,7 @@ export function EditStudentDialog({
             >
               <div className="overflow-y-auto flex-1 px-6 py-4 -mx-6 space-y-4">
                 {/* Student Information */}
-                <div className="border rounded-xl p-4">
+                <Card className="gap-0 p-4">
                   <h4 className="text-xs font-semibold text-foreground mb-3">
                     Student Information
                   </h4>
@@ -460,10 +461,10 @@ export function EditStudentDialog({
                       )}
                     />
                   </div>
-                </div>
+                </Card>
 
                 {/* Academic Placement */}
-                <div className="border rounded-xl p-4">
+                <Card className="gap-0 p-4">
                   <h4 className="text-xs font-semibold text-foreground mb-3">
                     Academic Placement
                   </h4>
@@ -539,10 +540,10 @@ export function EditStudentDialog({
                       badge to re-admit them into a class.
                     </p>
                   )}
-                </div>
+                </Card>
 
                 {/* Address */}
-                <div className="border rounded-xl p-4">
+                <Card className="gap-0 p-4">
                   <h4 className="text-xs font-semibold text-foreground mb-3">
                     Address
                   </h4>
@@ -574,10 +575,10 @@ export function EditStudentDialog({
                       )}
                     />
                   </div>
-                </div>
+                </Card>
 
                 {/* Previous School */}
-                <div className="border rounded-xl p-4">
+                <Card className="gap-0 p-4">
                   <h4 className="text-xs font-semibold text-foreground mb-3">
                     Previous School
                   </h4>
@@ -609,10 +610,10 @@ export function EditStudentDialog({
                       )}
                     />
                   </div>
-                </div>
+                </Card>
 
                 {/* Health */}
-                <div className="border rounded-xl p-4">
+                <Card className="gap-0 p-4">
                   <h4 className="text-xs font-semibold text-foreground mb-3">
                     Health
                   </h4>
@@ -657,10 +658,10 @@ export function EditStudentDialog({
                       />
                     </div>
                   )}
-                </div>
+                </Card>
 
                 {/* Father's Information */}
-                <div className="border rounded-xl p-4">
+                <Card className="gap-0 p-4">
                   <h4 className="text-xs font-semibold text-foreground mb-3">
                     Father&apos;s Information
                   </h4>
@@ -718,10 +719,10 @@ export function EditStudentDialog({
                       )}
                     />
                   </div>
-                </div>
+                </Card>
 
                 {/* Mother's Information */}
-                <div className="border rounded-xl p-4">
+                <Card className="gap-0 p-4">
                   <h4 className="text-xs font-semibold text-foreground mb-3">
                     Mother&apos;s Information
                   </h4>
@@ -779,10 +780,10 @@ export function EditStudentDialog({
                       )}
                     />
                   </div>
-                </div>
+                </Card>
 
                 {/* Guardian & Financial */}
-                <div className="border rounded-xl p-4">
+                <Card className="gap-0 p-4">
                   <h4 className="text-xs font-semibold text-foreground mb-3">
                     Guardian &amp; Financial
                   </h4>
@@ -873,7 +874,7 @@ export function EditStudentDialog({
                       />
                     </div>
                   </div>
-                </div>
+                </Card>
               </div>
 
               <DialogFooter className="pt-4">
