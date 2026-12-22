@@ -11,6 +11,12 @@
  * shot.
  */
 
+import {
+  firstImportFile,
+  secondImportFile,
+  wrongTypeFile,
+} from "./import-files.mjs";
+
 const VIEWPORTS = [
   { width: 375, height: 812 },
   { width: 1280, height: 800 },
@@ -84,6 +90,27 @@ async function openStatusMenu(page, status) {
     .first()
     .click();
   await page.getByRole("menu").waitFor();
+}
+
+/** Give the import page a file through its dropzone input. */
+async function uploadImportFile(page, file) {
+  await page.getByLabel("Choose the student data file").setInputFiles(file);
+}
+
+/** Upload the first made-up file and wait for its preview. */
+async function openImportPreview({ goto, ids, page }) {
+  await goto("/admin/import-students");
+  await uploadImportFile(page, await firstImportFile(ids.yearName));
+  await page.getByRole("button", { name: /^Import \d+ rows?$/ }).waitFor();
+}
+
+/** The promotions page with the seeded Grade 5 class listed. */
+async function openPromotionCandidates({ goto, ids, page }) {
+  await goto("/admin/promotions");
+  await choose(page, "Select source academic year", ids.yearName);
+  await choose(page, "Select grade level", "Grade 5");
+  await choose(page, "Select campus", "Campus 01");
+  await page.getByRole("button", { name: "Confirm promotion" }).waitFor();
 }
 
 const admin = (name, open) => ({ name, role: "admin", open });
@@ -255,14 +282,47 @@ export const views = [
     await choose(page, "Select academic year", ids.yearName);
   }),
   admin("subjects", ({ goto }) => goto("/admin/subjects")),
+  admin("subjects-create-dialog", async ({ goto, page }) => {
+    await goto("/admin/subjects");
+    await openDialog(page, "Add Subject");
+  }),
 
   // ── Admin: administration ─────────────────────────────────────────────────
   admin("import-students", ({ goto }) => goto("/admin/import-students")),
-  admin("promotions", async ({ goto, ids, page }) => {
+  admin("import-students-wrong-file", async ({ goto, page }) => {
+    await goto("/admin/import-students");
+    await uploadImportFile(page, wrongTypeFile);
+    await page.getByRole("button", { name: "Try another file" }).waitFor();
+  }),
+  admin("import-students-preview", openImportPreview),
+  admin("import-students-preview-rejected-row", async (ctx) => {
+    await openImportPreview(ctx);
+    await ctx.page.getByText("Imran Kabir").first().click();
+    await ctx.page.getByText("This row will not be written").waitFor();
+  }),
+  admin("promotions-empty", ({ goto }) => goto("/admin/promotions")),
+  admin("promotions", openPromotionCandidates),
+  admin("promotions-confirm-dialog", async (ctx) => {
+    await openPromotionCandidates(ctx);
+    const { page } = ctx;
+    await page
+      .getByRole("combobox", { name: "Select target academic year" })
+      .click();
+    await page.getByRole("option").first().click();
+    await page.getByRole("button", { name: "Confirm promotion" }).click();
+    await page.getByRole("alertdialog").waitFor();
+  }),
+  admin("promotions-create-year-dialog", async ({ goto, ids, page }) => {
     await goto("/admin/promotions");
     await choose(page, "Select source academic year", ids.yearName);
-    await choose(page, "Select grade level", "Grade 5");
-    await choose(page, "Select campus", "Campus 01");
+    await page
+      .getByRole("combobox", { name: "Select target academic year" })
+      .click();
+    // The entry acts on mouse-down so the open list cannot swallow the click.
+    await page
+      .getByRole("button", { name: "Create new academic year" })
+      .dispatchEvent("mousedown");
+    await page.getByRole("dialog").waitFor();
   }),
   admin("audit-log", ({ goto }) => goto("/admin/audit-log")),
   admin("calendar", ({ goto }) => goto("/admin/calendar")),
@@ -275,9 +335,25 @@ export const views = [
     await goto("/admin/settings");
     await openDialog(page, "Invite user");
   }),
+  admin("settings-invite-account-exists", async ({ goto, page }) => {
+    await goto("/admin/settings");
+    await openDialog(page, "Invite user");
+    await page.getByLabel("Invitee full name").fill("Mahfuz Alam");
+    await page.getByLabel("Invitee email").fill("teacher@harness.test");
+    await page.getByRole("button", { name: "Create invite" }).click();
+    await page.getByText(/An account already exists/).waitFor();
+  }),
   admin("settings-manage-access-sheet", async ({ goto, page }) => {
     await goto("/admin/settings");
     await openDialog(page, "Manage access for Mahfuz Alam");
+  }),
+  admin("settings-manage-access-student", async ({ goto, page }) => {
+    await goto("/admin/settings");
+    await openDialog(page, "Manage access for Student Account");
+  }),
+  admin("settings-deactivate-dialog", async ({ goto, page }) => {
+    await goto("/admin/settings");
+    await openDialog(page, "Deactivate Mahfuz Alam");
   }),
 
   // ── Admin: attendance ─────────────────────────────────────────────────────
@@ -380,6 +456,33 @@ export const views = [
       await page.getByRole("heading", { name: new RegExp(heading) }).waitFor();
     }),
   ),
+
+  // ── Views that write ──────────────────────────────────────────────────────
+  // Kept last so the students and invite they add appear in no earlier view.
+  // Each runs once per width against the same backend: the phone pass creates
+  // the records and the desktop pass meets them again.
+  admin("import-students-committed", async (ctx) => {
+    await openImportPreview(ctx);
+    const { page } = ctx;
+    await page.getByRole("button", { name: /^Import \d+ rows?$/ }).click();
+    await page.getByRole("button", { name: "Import another file" }).waitFor();
+  }),
+  admin("import-students-preview-updates", async ({ goto, ids, page }) => {
+    await goto("/admin/import-students");
+    await uploadImportFile(page, await secondImportFile(ids.yearName));
+    await page.getByRole("button", { name: /^Import \d+ rows?$/ }).waitFor();
+  }),
+  admin("settings-invite-created", async ({ goto, page }) => {
+    await goto("/admin/settings");
+    await openDialog(page, "Invite user");
+    const width = page.viewportSize()?.width;
+    await page.getByLabel("Invitee full name").fill("Farzana Haque");
+    await page
+      .getByLabel("Invitee email")
+      .fill(`farzana.haque.${width}@harness.test`);
+    await page.getByRole("button", { name: "Create invite" }).click();
+    await page.getByText("Invite ready").waitFor();
+  }),
 ];
 
 /** Shot under `emulateMedia({ media: "print" })`, at the desktop size only. */
