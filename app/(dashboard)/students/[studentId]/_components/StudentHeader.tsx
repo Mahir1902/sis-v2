@@ -54,7 +54,14 @@ interface StudentHeaderProps {
 }
 
 /** The square-cornered facts under the name: number, class, campus, year. */
-const chip = "rounded-md px-2.5";
+// Info chips sit quieter than status pills: the tone fill is thinned on the
+// light theme, where the full tint would compete with the status pill beside the name.
+const chip = {
+  neutral: "rounded-md bg-tone-neutral/40 px-2.5 dark:bg-tone-neutral",
+  success: "rounded-md bg-tone-success/30 px-2.5 dark:bg-tone-success",
+  info: "rounded-md bg-tone-info/30 px-2.5 dark:bg-tone-info",
+  highlight: "rounded-md bg-tone-highlight/30 px-2.5 dark:bg-tone-highlight",
+} as const;
 
 function getInitials(name: string | undefined) {
   if (!name) return "—";
@@ -155,21 +162,21 @@ export function StudentHeader({
 
               {/* Color-coded chips */}
               <div className="flex gap-1.5 mt-2 flex-wrap">
-                <Badge variant="neutral" className={chip}>
+                <Badge variant="neutral" className={chip.neutral}>
                   {student.studentNumber}
                 </Badge>
                 {levelWithSection && (
-                  <Badge variant="success" className={chip}>
+                  <Badge variant="success" className={chip.success}>
                     {levelWithSection}
                   </Badge>
                 )}
                 {student.campusDoc?.name && (
-                  <Badge variant="info" className={chip}>
+                  <Badge variant="info" className={chip.info}>
                     {student.campusDoc.name}
                   </Badge>
                 )}
                 {student.academicYearDoc?.name && (
-                  <Badge variant="highlight" className={chip}>
+                  <Badge variant="highlight" className={chip.highlight}>
                     {student.academicYearDoc.name}
                   </Badge>
                 )}

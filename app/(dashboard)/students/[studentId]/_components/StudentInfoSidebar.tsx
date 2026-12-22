@@ -327,7 +327,7 @@ export function StudentInfoSidebar({ studentId }: StudentInfoSidebarProps) {
                 {/* Mother */}
                 <div className="bg-muted rounded-md p-2.5">
                   <div className="flex items-center gap-2 mb-1.5">
-                    <div className="w-7 h-7 rounded-md bg-tone-highlight flex items-center justify-center text-[10px] font-semibold shrink-0">
+                    <div className="w-7 h-7 rounded-md bg-tone-highlight/50 dark:bg-tone-highlight flex items-center justify-center text-[10px] font-semibold shrink-0">
                       {getInitials(student.motherName)}
                     </div>
                     <div>
@@ -354,7 +354,7 @@ export function StudentInfoSidebar({ studentId }: StudentInfoSidebarProps) {
                 {/* Guardian */}
                 <div className="bg-muted rounded-md p-2.5">
                   <div className="flex items-center gap-2 mb-1.5">
-                    <div className="w-7 h-7 rounded-md bg-tone-info flex items-center justify-center text-[10px] font-semibold shrink-0">
+                    <div className="w-7 h-7 rounded-md bg-tone-info/50 dark:bg-tone-info flex items-center justify-center text-[10px] font-semibold shrink-0">
                       {getInitials(student.guardianName)}
                     </div>
                     <div>
