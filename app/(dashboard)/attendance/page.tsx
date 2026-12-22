@@ -30,7 +30,7 @@ import {
   formatLongDate,
 } from "@/lib/attendanceView";
 import { serverErrorMessage } from "@/lib/placementErrors";
-import { ATTENDANCE_STATUS_TONE, type Tone } from "@/lib/tones";
+import { ATTENDANCE_STATUS_TONE, SOFT_TONE_FILL, type Tone } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 import { ClassPicker } from "./_components/ClassPicker";
 
@@ -51,11 +51,10 @@ const segmentTone = {
     "data-[state=on]:bg-tone-neutral data-[state=on]:text-tone-neutral-foreground",
 } satisfies Record<Tone, string>;
 
-/** A soft full-width tint with its tone's text, for the lock banners. */
-const bannerTone = {
-  danger: "bg-tone-danger/30 text-tone-danger-foreground dark:bg-tone-danger",
-  caution:
-    "bg-tone-caution/30 text-tone-caution-foreground dark:bg-tone-caution",
+/** The text colour on a lock banner's soft fill. */
+const bannerText = {
+  danger: "text-tone-danger-foreground",
+  caution: "text-tone-caution-foreground",
 } satisfies Partial<Record<Tone, string>>;
 
 const statusOrder: AttendanceStatus[] = ["present", "late", "absent"];
@@ -288,7 +287,7 @@ function Register({ classKey, date }: { classKey: ClassKey; date: string }) {
         <div
           className={cn(
             "flex flex-col gap-2 rounded-b-xl p-3 sm:flex-row sm:items-center sm:justify-between",
-            alreadyMarked && "bg-tone-caution/30 dark:bg-tone-caution",
+            alreadyMarked && SOFT_TONE_FILL.caution,
           )}
         >
           <p
@@ -361,14 +360,15 @@ function Banner({
   tone,
   children,
 }: {
-  tone: keyof typeof bannerTone;
+  tone: keyof typeof bannerText;
   children: React.ReactNode;
 }) {
   return (
     <output
       className={cn(
         "flex items-start gap-2 border-b px-3 py-2 text-sm",
-        bannerTone[tone],
+        SOFT_TONE_FILL[tone],
+        bannerText[tone],
       )}
     >
       {children}

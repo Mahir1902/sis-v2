@@ -34,6 +34,8 @@ import {
   rawCountLabel,
   unmarkedDaysBanner,
 } from "@/lib/attendanceView";
+import { SOFT_TONE_FILL } from "@/lib/tones";
+import { cn } from "@/lib/utils";
 import { ClassPicker } from "../_components/ClassPicker";
 
 // ── Page ──────────────────────────────────────────────────────────────────────
@@ -117,7 +119,12 @@ function Report({
 
   if (report.periodStart === null) {
     return (
-      <div className="flex items-start gap-2 bg-tone-caution/30 px-4 py-3 text-sm text-tone-caution-foreground dark:bg-tone-caution">
+      <div
+        className={cn(
+          "flex items-start gap-2 px-4 py-3 text-sm text-tone-caution-foreground",
+          SOFT_TONE_FILL.caution,
+        )}
+      >
         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
         This academic year has no semester-1 end date, so no figure can be
         computed. An admin sets it on the School Calendar page.
@@ -147,7 +154,12 @@ function Report({
         {report.classMarkedDays} days
       </p>
       {banner && (
-        <output className="mx-4 mt-3 flex items-start gap-2 rounded-md border border-tone-caution bg-tone-caution/30 px-3 py-2 text-sm text-tone-caution-foreground dark:bg-tone-caution">
+        <output
+          className={cn(
+            "mx-4 mt-3 flex items-start gap-2 rounded-md border border-tone-caution px-3 py-2 text-sm text-tone-caution-foreground",
+            SOFT_TONE_FILL.caution,
+          )}
+        >
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           {banner}
         </output>

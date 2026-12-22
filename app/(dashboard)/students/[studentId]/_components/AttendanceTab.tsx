@@ -22,7 +22,8 @@ import {
   percentLabel,
   rawCountLabel,
 } from "@/lib/attendanceView";
-import { ATTENDANCE_STATUS_TONE } from "@/lib/tones";
+import { ATTENDANCE_STATUS_TONE, SOFT_TONE_FILL } from "@/lib/tones";
+import { cn } from "@/lib/utils";
 
 type Period = "year" | "1" | "2";
 
@@ -99,7 +100,12 @@ export function AttendanceTab({ studentId }: { studentId: Id<"students"> }) {
           <Skeleton className="h-8 w-full" />
         </div>
       ) : summary.periodStart === null ? (
-        <p className="flex items-start gap-2 rounded-md bg-tone-caution/30 px-3 py-2 text-sm text-tone-caution-foreground dark:bg-tone-caution">
+        <p
+          className={cn(
+            "flex items-start gap-2 rounded-md px-3 py-2 text-sm text-tone-caution-foreground",
+            SOFT_TONE_FILL.caution,
+          )}
+        >
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           This year has no semester-1 end date, so no semester figure can be
           computed. Choose "Whole year" or ask an admin to set it on the School

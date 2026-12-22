@@ -17,7 +17,7 @@ import { useAttendanceClass } from "@/hooks/use-attendance-class";
 import { useCapabilities } from "@/hooks/use-capabilities";
 import { dhakaDate, isDateLabel } from "@/lib/attendanceDate";
 import { formatLongDate, plural } from "@/lib/attendanceView";
-import { ATTENDANCE_STATUS_TONE } from "@/lib/tones";
+import { ATTENDANCE_STATUS_TONE, SOFT_TONE_FILL } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 
 // ── Page ──────────────────────────────────────────────────────────────────────
@@ -150,8 +150,7 @@ function CallList({
           <Card
             className={cn(
               "gap-0 py-0",
-              !g.marked &&
-                "border-tone-caution bg-tone-caution/30 dark:bg-tone-caution",
+              !g.marked && ["border-tone-caution", SOFT_TONE_FILL.caution],
             )}
           >
             <header className="flex items-center justify-between gap-2 px-4 py-2.5">
