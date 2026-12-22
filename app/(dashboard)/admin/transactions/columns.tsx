@@ -4,10 +4,14 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { Badge } from "@/components/ui/badge";
 import type { Id } from "@/convex/_generated/dataModel";
 import {
+  PAYMENT_MODE_TONE,
+  type PaymentMode,
+  SESSION_STATUS_TONE,
+  type SessionStatus,
+} from "@/lib/tones";
+import {
   formatCurrency,
   formatTransactionDate,
-  getPaymentModeTone,
-  getSessionStatusTone,
 } from "@/lib/transactionLogUtils";
 
 export type SessionRow = {
@@ -15,8 +19,8 @@ export type SessionRow = {
   transactionDate: number;
   campus: string | null;
   totalAmount: number;
-  paymentMode: string;
-  status: "completed" | "voided";
+  paymentMode: PaymentMode;
+  status: SessionStatus;
   feeCount: number;
   studentName: string;
   studentNumber: string;
@@ -66,7 +70,7 @@ export const columns: ColumnDef<SessionRow>[] = [
     accessorKey: "paymentMode",
     header: "Payment Mode",
     cell: ({ row }) => (
-      <Badge variant={getPaymentModeTone(row.original.paymentMode)}>
+      <Badge variant={PAYMENT_MODE_TONE[row.original.paymentMode]}>
         {row.original.paymentMode}
       </Badge>
     ),
@@ -82,7 +86,7 @@ export const columns: ColumnDef<SessionRow>[] = [
     accessorKey: "status",
     header: "Status",
     cell: ({ row }) => (
-      <Badge variant={getSessionStatusTone(row.original.status)}>
+      <Badge variant={SESSION_STATUS_TONE[row.original.status]}>
         {row.original.status === "completed" ? "Completed" : "Voided"}
       </Badge>
     ),

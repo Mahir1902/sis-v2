@@ -21,11 +21,11 @@ import {
 } from "@/components/ui/table";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
+import { SESSION_STATUS_TONE } from "@/lib/tones";
 import {
   formatCurrency,
   formatLineItem,
   formatTransactionDate,
-  getSessionStatusTone,
 } from "@/lib/transactionLogUtils";
 
 interface SessionDetailSheetProps {
@@ -93,7 +93,7 @@ function SessionDetailContent({
       <SheetHeader className="border-b px-6 pb-4">
         <div className="flex items-center gap-3">
           <SheetTitle className="text-lg">Fee Collection</SheetTitle>
-          <Badge variant={getSessionStatusTone(session.status)}>
+          <Badge variant={SESSION_STATUS_TONE[session.status]}>
             {session.status === "completed" ? "Completed" : "Voided"}
           </Badge>
         </div>
