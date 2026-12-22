@@ -86,6 +86,21 @@ async function openStatusMenu(page, status) {
   await page.getByRole("menu").waitFor();
 }
 
+/** Open the fee detail dialog from the first row of a student's Fees tab. */
+async function openFeeDetail(page) {
+  await page.getByRole("row").nth(1).getByRole("cell").nth(1).click();
+  await page.getByRole("dialog").waitFor();
+}
+
+/** Pick an item from the first fee type's row menu on a fee structure page. */
+async function openFeeTypeAction(page, itemName) {
+  await page
+    .getByRole("button", { name: /^Actions for/ })
+    .first()
+    .click();
+  await page.getByRole("menuitem", { name: itemName }).click();
+}
+
 const admin = (name, open) => ({ name, role: "admin", open });
 const teacher = (name, open) => ({ name, role: "teacher", open });
 const student = (name, open) => ({ name, role: "student", open });
@@ -190,6 +205,30 @@ export const views = [
     await page.getByRole("checkbox").nth(1).check();
     await openDialog(page, /collect selected fees/i);
   }),
+  admin("student-fee-detail-dialog", async ({ goto, ids, page }) => {
+    await goto(`/students/${ids.student}`);
+    await openTab(page, /fees/i);
+    await openFeeDetail(page);
+  }),
+  admin("student-apply-discount-dialog", async ({ goto, ids, page }) => {
+    await goto(`/students/${ids.unpaidStudent}`);
+    await openTab(page, /fees/i);
+    await openFeeDetail(page);
+    await page
+      .getByRole("button", { name: "Apply a discount to this fee" })
+      .click();
+    await page.getByRole("dialog", { name: "Apply Discount" }).waitFor();
+  }),
+  admin("student-delete-fee-dialog", async ({ goto, ids, page }) => {
+    await goto(`/students/${ids.unpaidStudent}`);
+    await openTab(page, /fees/i);
+    await page
+      .getByRole("button", { name: /^Actions for/ })
+      .first()
+      .click();
+    await page.getByRole("menuitem", { name: "Delete Fee" }).click();
+    await page.getByRole("alertdialog").waitFor();
+  }),
   admin("student-edit-dialog", async ({ goto, ids, page }) => {
     await goto(`/students/${ids.student}`);
     await openDialog(page, "Edit student");
@@ -211,6 +250,16 @@ export const views = [
     await goto(`/fees/${ids.level}`);
     await openDialog(page, "Add a new fee type");
   }),
+  admin("fee-structures-edit-dialog", async ({ goto, ids, page }) => {
+    await goto(`/fees/${ids.level}`);
+    await openFeeTypeAction(page, /^Edit /);
+    await page.getByRole("dialog").waitFor();
+  }),
+  admin("fee-structures-deactivate-dialog", async ({ goto, ids, page }) => {
+    await goto(`/fees/${ids.level}`);
+    await openFeeTypeAction(page, /^Deactivate /);
+    await page.getByRole("alertdialog").waitFor();
+  }),
   admin("receipts-list", ({ goto }) => goto("/receipts")),
   admin("receipt-detail", ({ goto, ids }) => goto(`/receipts/${ids.receipt}`)),
   admin("receipt-voided", ({ goto, ids }) =>
@@ -229,6 +278,11 @@ export const views = [
     await openDialog(page, "Edit", { exact: true });
   }),
   admin("transactions", ({ goto }) => goto("/admin/transactions")),
+  admin("transactions-session-sheet", async ({ goto, page }) => {
+    await goto("/admin/transactions");
+    await page.getByRole("row").nth(1).getByRole("cell").first().click();
+    await page.getByRole("dialog").waitFor();
+  }),
 
   // ── Admin: grades and assessments ─────────────────────────────────────────
   admin("assessments", async ({ goto, page }) => {

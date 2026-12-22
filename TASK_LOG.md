@@ -2,6 +2,35 @@
 
 ---
 
+## Current Feature: Fees, receipts and transactions on theme tokens (2026-12-22)
+**Status**: Implemented on branch `inf/move-sis-v2-fees-and-receipts-screens-to-theme-4ffd` — awaiting review
+**Active Agent**: CODING AGENT
+
+Source: the shadcn survey, Phase 3, second of five by-area parts. The fee structure pages, the
+student fees list, receipts, the transaction log and the student page's fee tab and dialogs still
+used fixed palette classes. They now use theme tokens, Badge tones, `PageHeader` and `Card`.
+`components/receipts/ReceiptDocument.tsx` is untouched.
+
+### Devil's Advocate Findings
+- Concern: two fee, receipt or session states end up the same colour → Mitigation: `FEE_STATUS_TONE`, `RECEIPT_STATUS_TONE` and `SESSION_STATUS_TONE` in `lib/tones.ts` are exhaustive `Record` maps; paid/unpaid, issued/voided and completed/voided each keep two different tones.
+- Concern: the printed receipt changes → Mitigation: the receipt document is not edited, and its print screenshot is compared pixel by pixel before and after.
+- Concern: there is no cyan tone for the Online payment mode and the computer fee type → Mitigation: both take `neutral`; every other mode and type keeps a tone of its old colour family.
+- Concern: red and green confirm buttons lose their meaning → Mitigation: destructive confirms use `variant="destructive"`; the reactivate confirm is the plain primary button, which is school green.
+
+### Sub-tasks
+- [x] 1. `lib/tones.ts`: fee status, receipt status, session status, payment mode and fee type tone maps; `lib/transactionLogUtils.ts` `getSessionStatusTone` and `getPaymentModeTone` replace `getStatusBadgeStyle`.
+- [x] 2. Fee structures (`/fees`, `/fees/[levelId]`) and `/student-fees`: `PageHeader`, `Card`, tokens and tone Badges.
+- [x] 3. Receipts list, filters and receipt page chrome; transaction log page, columns, filters and session sheet.
+- [x] 4. Student page: `FeesTab`, `FeeDetailDialog`, `CollectFeesDialog`, `AssignFeeDialog`.
+- [x] 5. 15 files removed from `scripts/colour-tokens/allowlist.mjs` (40 left).
+- [x] 6. Screenshot harness: six more views (fee detail, apply discount, delete fee, edit fee type, deactivate fee type, session sheet).
+
+### Follow-ups (not built)
+- The Transaction Log title no longer has its green receipt icon; `PageHeader` has no icon slot.
+- `components/DataTable.tsx` (receipts and transactions tables) moves with the shared part.
+
+---
+
 ## Current Feature: Attendance and shared screens on theme tokens (2026-12-22)
 **Status**: Implemented on branch `inf/move-sis-v2-attendance-and-shared-screens-to-6026` — awaiting review
 **Active Agent**: CODING AGENT

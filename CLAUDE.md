@@ -629,7 +629,7 @@ under "Decisions Made" in `TASK_LOG.md`.
 | `convex/lib/permissions.ts` | `requireCapability()` / `requireStudentAccess()` helpers |
 | `convex/seed.ts` | Seed data (academic years, levels, grade mapping) |
 | `lib/gradeUtils.ts` | `LETTER_GRADE_TONE`, `getLetterGradeTone`, `formatPercentage`, `calculateLetterGrade` |
-| `lib/tones.ts` | Tone names, the status and attendance tone maps, and `SOFT_TONE_FILL` for banners |
+| `lib/tones.ts` | Tone names, the status, fee, receipt, payment and attendance tone maps, and `SOFT_TONE_FILL` for banners |
 | `components/PageHeader.tsx` | Page title block: title, optional description, actions and back link |
 | `lib/validations/` | Zod schemas, one file per domain |
 | `components/ui/sidebar.tsx` | shadcn Sidebar block; `SidebarProvider` holds the open state (desktop state saved in the `sidebar_state` cookie, phones get a drawer via `hooks/use-mobile.ts`) |

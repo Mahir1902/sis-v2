@@ -1,4 +1,11 @@
 import { format } from "date-fns";
+import {
+  PAYMENT_MODE_TONE,
+  type PaymentMode,
+  SESSION_STATUS_TONE,
+  type SessionStatus,
+  type Tone,
+} from "@/lib/tones";
 
 /**
  * Formats an amount as BDT currency with the ৳ symbol.
@@ -22,18 +29,18 @@ export function formatTransactionDate(timestamp: number): string {
   return format(new Date(timestamp), "MMM d, yyyy");
 }
 
-/**
- * Returns Tailwind badge classes for a transaction session status.
- */
-export function getStatusBadgeStyle(status: string): string {
-  switch (status) {
-    case "completed":
-      return "bg-green-400/40 text-green-700";
-    case "voided":
-      return "bg-red-400/40 text-red-700";
-    default:
-      return "bg-gray-400/40 text-gray-700";
-  }
+/** The Badge tone for a transaction session status; neutral when unknown. */
+export function getSessionStatusTone(status: string): Tone {
+  return status in SESSION_STATUS_TONE
+    ? SESSION_STATUS_TONE[status as SessionStatus]
+    : "neutral";
+}
+
+/** The Badge tone for a payment mode; neutral when unknown. */
+export function getPaymentModeTone(mode: string): Tone {
+  return mode in PAYMENT_MODE_TONE
+    ? PAYMENT_MODE_TONE[mode as PaymentMode]
+    : "neutral";
 }
 
 // ── Line item formatting ────────────────────────────────────────────────────

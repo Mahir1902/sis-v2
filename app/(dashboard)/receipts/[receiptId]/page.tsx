@@ -15,6 +15,7 @@ import { useState } from "react";
 import { ReceiptDocument } from "@/components/receipts/ReceiptDocument";
 import { RoleGate } from "@/components/shared/RoleGate";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Tooltip,
@@ -65,7 +66,7 @@ function ReceiptDetailContent() {
           variant="ghost"
           size="sm"
           onClick={() => router.back()}
-          className="text-gray-600"
+          className="text-muted-foreground"
         >
           <ArrowLeft className="mr-1 h-4 w-4" />
           Back
@@ -262,7 +263,7 @@ function EmailReceiptButton({
 
 function ReceiptDetailSkeleton() {
   return (
-    <div className="mx-auto max-w-3xl space-y-4 rounded-lg border bg-white p-8 shadow-sm">
+    <Card className="mx-auto max-w-3xl gap-4 p-8">
       <div className="flex items-start justify-between">
         <div className="space-y-2">
           <Skeleton className="h-7 w-48" />
@@ -276,20 +277,20 @@ function ReceiptDetailSkeleton() {
       <Skeleton className="h-24 w-full" />
       <Skeleton className="h-40 w-full" />
       <Skeleton className="h-16 w-full" />
-    </div>
+    </Card>
   );
 }
 
 function ReceiptNotFound() {
   return (
-    <div className="mx-auto flex max-w-3xl flex-col items-center justify-center rounded-lg border bg-white py-16 text-center">
+    <Card className="mx-auto max-w-3xl items-center justify-center gap-0 py-16 text-center">
       <FileWarning className="h-12 w-12 text-muted-foreground/50" />
-      <h2 className="mt-4 text-lg font-semibold text-gray-900">
+      <h2 className="mt-4 text-lg font-semibold text-foreground">
         Receipt not found
       </h2>
-      <p className="mt-1 text-sm text-gray-500">
+      <p className="mt-1 text-sm text-muted-foreground">
         It may have been deleted, or the link is incorrect.
       </p>
-    </div>
+    </Card>
   );
 }

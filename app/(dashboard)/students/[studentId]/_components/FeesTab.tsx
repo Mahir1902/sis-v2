@@ -38,6 +38,7 @@ import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { useCapabilities } from "@/hooks/use-capabilities";
 import { formatBillingPeriod } from "@/lib/formatBillingPeriod";
+import { FEE_STATUS_TONE } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 import { AssignFeeDialog } from "./AssignFeeDialog";
 import { CollectFeesDialog } from "./CollectFeesDialog";
@@ -46,11 +47,6 @@ import { FeeDetailDialog } from "./FeeDetailDialog";
 interface FeesTabProps {
   studentId: Id<"students">;
 }
-
-const statusStyles: Record<string, string> = {
-  paid: "bg-green-100 text-green-700 border-green-200",
-  unpaid: "bg-red-100 text-red-700 border-red-200",
-};
 
 export function FeesTab({ studentId }: FeesTabProps) {
   const [selectedFeeIds, setSelectedFeeIds] = useState<Set<string>>(new Set());
@@ -152,9 +148,9 @@ export function FeesTab({ studentId }: FeesTabProps) {
   if (fees.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <DollarSign className="h-10 w-10 text-gray-300 mb-3" />
-        <p className="text-gray-500 font-medium">No fee records</p>
-        <p className="text-sm text-gray-400 mt-1">
+        <DollarSign className="mb-3 h-10 w-10 text-muted-foreground/50" />
+        <p className="font-medium text-muted-foreground">No fee records</p>
+        <p className="mt-1 text-sm text-muted-foreground">
           Fee records are created automatically during admission.
         </p>
       </div>
@@ -172,16 +168,23 @@ export function FeesTab({ studentId }: FeesTabProps) {
       {/* Summary cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {[
-          { label: "Total Fees", value: totalFees, color: "text-gray-900" },
-          { label: "Total Paid", value: totalPaid, color: "text-green-700" },
+          { label: "Total Fees", value: totalFees, color: "text-foreground" },
+          {
+            label: "Total Paid",
+            value: totalPaid,
+            color: "text-tone-success-foreground",
+          },
           {
             label: "Outstanding",
             value: totalBalance,
-            color: totalBalance > 0 ? "text-red-600" : "text-green-700",
+            color:
+              totalBalance > 0
+                ? "text-destructive"
+                : "text-tone-success-foreground",
           },
         ].map(({ label, value, color }) => (
-          <div key={label} className="bg-gray-50 rounded-lg p-3 border">
-            <p className="text-xs text-gray-500 font-medium">{label}</p>
+          <div key={label} className="rounded-lg border bg-muted p-3">
+            <p className="text-xs font-medium text-muted-foreground">{label}</p>
             <p className={`text-lg font-bold mt-0.5 ${color}`}>
               {value.toLocaleString("en-US", {
                 style: "currency",
@@ -212,7 +215,7 @@ export function FeesTab({ studentId }: FeesTabProps) {
       {/* Bulk action bar */}
       {someSelected && (
         <div className="flex items-center justify-between bg-school-green/5 border border-school-green/20 rounded-lg px-4 py-2.5">
-          <span className="text-sm text-gray-700">
+          <span className="text-sm text-foreground">
             <span className="font-medium">{selectedFeeIds.size}</span> fee(s)
             selected &middot; Total:{" "}
             <span className="font-bold text-school-green">
@@ -243,7 +246,7 @@ export function FeesTab({ studentId }: FeesTabProps) {
       <div className="rounded-lg border overflow-x-auto">
         <Table>
           <TableHeader>
-            <TableRow className="bg-gray-50">
+            <TableRow className="bg-muted hover:bg-muted">
               {canManage && (
                 <TableHead className="w-10">
                   <Checkbox
@@ -274,8 +277,8 @@ export function FeesTab({ studentId }: FeesTabProps) {
                   key={fee._id}
                   className={cn(
                     "transition-colors",
-                    canManage && "cursor-pointer hover:bg-gray-50",
-                    fee.status === "unpaid" && "bg-red-50/50",
+                    canManage && "cursor-pointer",
+                    fee.status === "unpaid" && "bg-tone-danger/20",
                     isSelected && "bg-school-green/5",
                   )}
                   onClick={
@@ -296,35 +299,32 @@ export function FeesTab({ studentId }: FeesTabProps) {
                   <TableCell className="font-medium capitalize">
                     {fee.feeStructureDoc?.feeType ?? "—"}
                   </TableCell>
-                  <TableCell className="text-sm text-gray-600">
+                  <TableCell className="text-sm text-muted-foreground">
                     {fee.academicYearDoc?.name ?? "—"}
                   </TableCell>
-                  <TableCell className="text-sm text-gray-500">
+                  <TableCell className="text-sm text-muted-foreground">
                     {formatBillingPeriod(fee.billingPeriod)}
                   </TableCell>
                   <TableCell className="text-right text-sm">
                     ৳{fee.originalAmount.toLocaleString()}
                   </TableCell>
-                  <TableCell className="text-right text-sm text-green-700">
+                  <TableCell className="text-right text-sm text-tone-success-foreground">
                     ৳{fee.paidAmount.toLocaleString()}
                   </TableCell>
                   <TableCell
                     className={cn(
                       "text-right text-sm font-medium",
-                      fee.balance > 0 && "text-red-600",
+                      fee.balance > 0 && "text-destructive",
                     )}
                   >
                     ৳{fee.balance.toLocaleString()}
                   </TableCell>
                   <TableCell>
-                    <Badge
-                      variant="outline"
-                      className={statusStyles[fee.status]}
-                    >
+                    <Badge variant={FEE_STATUS_TONE[fee.status]}>
                       {fee.status}
                     </Badge>
                   </TableCell>
-                  <TableCell className="text-sm text-gray-500">
+                  <TableCell className="text-sm text-muted-foreground">
                     {format(new Date(fee.dueDate), "dd/MM/yyyy")}
                   </TableCell>
                   {canManage && (
@@ -359,7 +359,7 @@ export function FeesTab({ studentId }: FeesTabProps) {
                                     e.stopPropagation();
                                     setDeleteFeeId(fee._id);
                                   }}
-                                  className="text-red-600 focus:text-red-600"
+                                  variant="destructive"
                                 >
                                   Delete Fee
                                 </DropdownMenuItem>
@@ -437,10 +437,7 @@ export function FeesTab({ studentId }: FeesTabProps) {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={handleDeleteFee}
-              className="bg-red-600 hover:bg-red-700 text-white"
-            >
+            <AlertDialogAction variant="destructive" onClick={handleDeleteFee}>
               Delete
             </AlertDialogAction>
           </AlertDialogFooter>

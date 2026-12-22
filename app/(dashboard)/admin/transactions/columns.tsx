@@ -6,7 +6,8 @@ import type { Id } from "@/convex/_generated/dataModel";
 import {
   formatCurrency,
   formatTransactionDate,
-  getStatusBadgeStyle,
+  getPaymentModeTone,
+  getSessionStatusTone,
 } from "@/lib/transactionLogUtils";
 
 export type SessionRow = {
@@ -20,14 +21,6 @@ export type SessionRow = {
   studentName: string;
   studentNumber: string;
   collectedByName: string;
-};
-
-const PAYMENT_MODE_STYLES: Record<string, string> = {
-  Cash: "bg-emerald-400/40 text-emerald-700",
-  "Bank Transfer": "bg-blue-400/40 text-blue-700",
-  Cheque: "bg-amber-400/40 text-amber-700",
-  UPI: "bg-violet-400/40 text-violet-700",
-  Online: "bg-cyan-400/40 text-cyan-700",
 };
 
 export const columns: ColumnDef<SessionRow>[] = [
@@ -72,19 +65,11 @@ export const columns: ColumnDef<SessionRow>[] = [
   {
     accessorKey: "paymentMode",
     header: "Payment Mode",
-    cell: ({ row }) => {
-      const mode = row.original.paymentMode;
-      return (
-        <Badge
-          variant="secondary"
-          className={
-            PAYMENT_MODE_STYLES[mode] ?? "bg-gray-400/40 text-gray-700"
-          }
-        >
-          {mode}
-        </Badge>
-      );
-    },
+    cell: ({ row }) => (
+      <Badge variant={getPaymentModeTone(row.original.paymentMode)}>
+        {row.original.paymentMode}
+      </Badge>
+    ),
   },
   {
     accessorKey: "collectedByName",
@@ -97,10 +82,7 @@ export const columns: ColumnDef<SessionRow>[] = [
     accessorKey: "status",
     header: "Status",
     cell: ({ row }) => (
-      <Badge
-        variant="secondary"
-        className={getStatusBadgeStyle(row.original.status)}
-      >
+      <Badge variant={getSessionStatusTone(row.original.status)}>
         {row.original.status === "completed" ? "Completed" : "Voided"}
       </Badge>
     ),

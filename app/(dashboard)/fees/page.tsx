@@ -5,9 +5,11 @@ import { format } from "date-fns";
 import { ChevronRight, Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { PageHeader } from "@/components/PageHeader";
 import { RoleGate } from "@/components/shared/RoleGate";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
@@ -44,20 +46,22 @@ function FeesPageContent() {
   if (levels.length === 0) {
     return (
       <div className="space-y-6">
-        <h1 className="text-2xl font-bold text-gray-900">Fee Structures</h1>
-        <div className="flex flex-col items-center justify-center py-20 text-center bg-white rounded-lg border">
-          <p className="text-gray-500 font-medium">No standard levels found</p>
-          <p className="text-sm text-gray-400 mt-1">
+        <PageHeader title="Fee Structures" />
+        <Card className="items-center justify-center gap-0 py-20 text-center">
+          <p className="font-medium text-muted-foreground">
+            No standard levels found
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
             Add standard levels before managing fee structures.
           </p>
-        </div>
+        </Card>
       </div>
     );
   }
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Fee Structures</h1>
+      <PageHeader title="Fee Structures" />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-5 gap-4">
         {levels.map((level) => {
@@ -76,9 +80,9 @@ function FeesPageContent() {
               className="block"
               aria-label={`View fee structure for ${level.name}`}
             >
-              <div className="bg-white border rounded-lg p-4 space-y-3 hover:border-gray-300 hover:shadow-sm transition-all cursor-pointer group">
+              <Card className="group cursor-pointer gap-3 p-4 transition-all hover:border-muted-foreground/40 hover:shadow-md">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-semibold text-sm text-gray-900">
+                  <h3 className="font-semibold text-sm text-foreground">
                     {level.name}
                   </h3>
                   <div className="flex items-center gap-1.5">
@@ -87,15 +91,15 @@ function FeesPageContent() {
                         {levelFees.length}
                       </span>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-gray-400 group-hover:text-gray-600 transition-colors" />
+                    <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-foreground transition-colors" />
                   </div>
                 </div>
                 <div className="space-y-0.5">
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-muted-foreground">
                     Total Fee Types: {levelFees.length}
                   </p>
                   {lastUpdated && (
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-muted-foreground">
                       Last updated:{" "}
                       {format(new Date(lastUpdated), "dd MMM yyyy")}
                     </p>
@@ -128,7 +132,7 @@ function FeesPageContent() {
                   <Plus className="h-3.5 w-3.5 mr-1" />
                   Add Fee Type
                 </Button>
-              </div>
+              </Card>
             </Link>
           );
         })}

@@ -341,14 +341,14 @@ export function CollectFeesDialog({
               const isExpanded = expandedGroups.has(group.key);
 
               return (
-                <div key={group.key} className="bg-gray-50 border rounded-lg">
+                <div key={group.key} className="rounded-lg border bg-muted">
                   {/* Compact summary row */}
                   <div className="flex items-center gap-2 p-3">
                     {isMulti && (
                       <button
                         type="button"
                         onClick={() => toggleGroupExpanded(group.key)}
-                        className="text-gray-400 hover:text-gray-600 shrink-0"
+                        className="shrink-0 text-muted-foreground hover:text-foreground"
                         aria-label={
                           isExpanded
                             ? `Collapse ${group.structureName} details`
@@ -374,14 +374,14 @@ export function CollectFeesDialog({
                           </Badge>
                         )}
                         {group.dateRange && (
-                          <span className="text-xs text-gray-400 truncate">
+                          <span className="truncate text-xs text-muted-foreground">
                             {group.dateRange}
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <span className="text-sm font-semibold text-gray-900 shrink-0">
+                    <span className="text-sm font-semibold text-foreground shrink-0">
                       ৳{group.totalBalance.toLocaleString()}
                     </span>
 
@@ -409,10 +409,10 @@ export function CollectFeesDialog({
                           key={fee._id}
                           className="flex items-center justify-between text-xs py-1"
                         >
-                          <span className="text-gray-500">
+                          <span className="text-muted-foreground">
                             {formatBillingPeriod(fee.billingPeriod)}
                           </span>
-                          <span className="text-gray-700">
+                          <span className="text-foreground">
                             ৳{fee.balance.toLocaleString()}
                           </span>
                         </div>
@@ -450,7 +450,7 @@ export function CollectFeesDialog({
           {/* Grand total */}
           <div className="bg-school-green/5 border border-school-green/20 rounded-lg p-3">
             <div className="flex justify-between items-center">
-              <span className="text-sm font-medium text-gray-700">
+              <span className="text-sm font-medium text-foreground">
                 Grand Total
               </span>
               <span className="text-xl font-bold text-school-green">
@@ -464,7 +464,7 @@ export function CollectFeesDialog({
             <div className="space-y-1">
               <label
                 htmlFor="payment-mode-select"
-                className="text-xs font-medium text-gray-500"
+                className="text-xs font-medium text-muted-foreground"
               >
                 Payment Mode
               </label>
@@ -490,7 +490,7 @@ export function CollectFeesDialog({
             <div className="space-y-1">
               <label
                 htmlFor="collection-remarks"
-                className="text-xs font-medium text-gray-500"
+                className="text-xs font-medium text-muted-foreground"
               >
                 Remarks (optional)
               </label>
@@ -614,7 +614,7 @@ function PerStructureFutureMonths({
   return (
     <div className="border rounded-lg p-3 space-y-3">
       <div className="flex items-center justify-between">
-        <h4 className="text-sm font-medium text-gray-700 capitalize">
+        <h4 className="text-sm font-medium text-foreground capitalize">
           Future Months — {group.structureName}
         </h4>
         <Button
@@ -629,7 +629,7 @@ function PerStructureFutureMonths({
       </div>
 
       {futureMonths === undefined ? (
-        <div className="text-sm text-gray-400 text-center py-2">
+        <div className="py-2 text-center text-sm text-muted-foreground">
           Loading available months...
         </div>
       ) : (
@@ -642,7 +642,7 @@ function PerStructureFutureMonths({
               className={`text-xs p-2 rounded-lg border transition-colors ${
                 selected.has(m.billingPeriod)
                   ? "bg-school-green/10 border-school-green text-school-green font-medium"
-                  : "bg-white border-gray-200 text-gray-600 hover:border-gray-300"
+                  : "border-border bg-background text-muted-foreground hover:border-muted-foreground/40"
               }`}
               aria-label={`Select ${formatBillingPeriod(m.billingPeriod)} for ${group.structureName}`}
               aria-pressed={selected.has(m.billingPeriod)}

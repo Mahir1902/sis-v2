@@ -4,6 +4,7 @@ import { useQuery } from "convex/react";
 import { Check, ChevronsUpDown, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import {
   Command,
   CommandEmpty,
@@ -60,9 +61,12 @@ export function ReceiptsFilters({
   onReset,
 }: ReceiptsFiltersProps) {
   return (
-    <div className="flex flex-wrap items-end gap-3 rounded-md border bg-white p-3">
+    <Card className="flex-row flex-wrap items-end gap-3 p-3">
       <div className="flex flex-col gap-1">
-        <Label htmlFor="receipts-from" className="text-xs text-gray-500">
+        <Label
+          htmlFor="receipts-from"
+          className="text-xs text-muted-foreground"
+        >
           From
         </Label>
         <Input
@@ -75,7 +79,7 @@ export function ReceiptsFilters({
         />
       </div>
       <div className="flex flex-col gap-1">
-        <Label htmlFor="receipts-to" className="text-xs text-gray-500">
+        <Label htmlFor="receipts-to" className="text-xs text-muted-foreground">
           To
         </Label>
         <Input
@@ -88,7 +92,7 @@ export function ReceiptsFilters({
         />
       </div>
       <div className="flex flex-col gap-1">
-        <Label className="text-xs text-gray-500">Student</Label>
+        <Label className="text-xs text-muted-foreground">Student</Label>
         <StudentPicker
           selectedId={studentId}
           selectedLabel={studentLabel}
@@ -96,7 +100,10 @@ export function ReceiptsFilters({
         />
       </div>
       <div className="flex flex-col gap-1">
-        <Label htmlFor="receipts-status" className="text-xs text-gray-500">
+        <Label
+          htmlFor="receipts-status"
+          className="text-xs text-muted-foreground"
+        >
           Status
         </Label>
         <Select
@@ -123,13 +130,13 @@ export function ReceiptsFilters({
         variant="ghost"
         size="sm"
         onClick={onReset}
-        className="text-gray-600"
+        className="text-muted-foreground"
         aria-label="Reset receipt filters"
       >
         <X className="mr-1 h-4 w-4" aria-hidden />
         Reset
       </Button>
-    </div>
+    </Card>
   );
 }
 
@@ -158,7 +165,7 @@ function StudentPicker({
           aria-label="Select student to filter receipts"
           className={cn(
             "w-[220px] justify-between font-normal",
-            !selectedId && "text-gray-500",
+            !selectedId && "text-muted-foreground",
           )}
         >
           <span className="truncate">
@@ -218,7 +225,7 @@ function StudentPicker({
                     />
                     <div className="flex flex-col">
                       <span className="text-sm">{s.studentFullName}</span>
-                      <span className="text-xs text-gray-500">
+                      <span className="text-xs text-muted-foreground">
                         {s.studentNumber}
                       </span>
                     </div>

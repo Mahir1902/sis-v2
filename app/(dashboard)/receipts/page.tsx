@@ -4,7 +4,9 @@ import { useQuery } from "convex/react";
 import { Receipt as ReceiptIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { DataTable } from "@/components/DataTable";
+import { PageHeader } from "@/components/PageHeader";
 import { RoleGate } from "@/components/shared/RoleGate";
+import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/convex/_generated/api";
 import { useReceiptsFilters } from "@/hooks/use-receipts-filters";
@@ -26,12 +28,10 @@ function ReceiptsPageContent() {
 
   return (
     <div className="flex flex-col gap-5 pb-10">
-      <header className="space-y-1">
-        <h1 className="text-2xl font-bold text-gray-900">Receipts</h1>
-        <p className="text-sm text-gray-500">
-          Browse, filter, and open Money Receipts issued by the school.
-        </p>
-      </header>
+      <PageHeader
+        title="Receipts"
+        description="Browse, filter, and open Money Receipts issued by the school."
+      />
 
       <ReceiptsFilters
         dateFrom={filters.dateFrom}
@@ -78,15 +78,15 @@ function ReceiptsTableSkeleton() {
 
 function EmptyState() {
   return (
-    <div className="mx-auto flex max-w-2xl flex-col items-center justify-center rounded-lg border bg-white py-16 text-center">
+    <Card className="mx-auto max-w-2xl items-center justify-center gap-0 py-16 text-center">
       <ReceiptIcon className="h-12 w-12 text-muted-foreground/50" aria-hidden />
-      <h2 className="mt-4 text-lg font-semibold text-gray-900">
+      <h2 className="mt-4 text-lg font-semibold text-foreground">
         No receipts in this range
       </h2>
-      <p className="mt-1 max-w-md text-sm text-gray-500">
+      <p className="mt-1 max-w-md text-sm text-muted-foreground">
         Adjust the date range, clear the student filter, or collect a payment
         from a student detail page to issue your first Money Receipt.
       </p>
-    </div>
+    </Card>
   );
 }

@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { formatCurrency } from "@/lib/currency";
 import { fmtDayMonthYear } from "@/lib/dateFormat";
 import type { ReceiptListRow } from "@/lib/receiptsListFilter";
+import { RECEIPT_STATUS_TONE } from "@/lib/tones";
 
 export type ReceiptRow = ReceiptListRow;
 
@@ -18,8 +19,7 @@ export const columns: ColumnDef<ReceiptRow>[] = [
         <span className="font-mono text-sm">{row.original.receiptNumber}</span>
         {row.original.supersededBy && (
           <Badge
-            variant="outline"
-            className="border-red-200 bg-red-50 text-red-700"
+            variant="danger"
             aria-label="This receipt was superseded by a re-issued receipt"
           >
             <Repeat className="mr-1 h-3 w-3" aria-hidden />
@@ -28,8 +28,7 @@ export const columns: ColumnDef<ReceiptRow>[] = [
         )}
         {row.original.supersedes && (
           <Badge
-            variant="outline"
-            className="border-amber-200 bg-amber-50 text-amber-800"
+            variant="caution"
             aria-label="This receipt was re-issued to replace an earlier receipt"
           >
             <Repeat className="mr-1 h-3 w-3" aria-hidden />
@@ -43,7 +42,7 @@ export const columns: ColumnDef<ReceiptRow>[] = [
     accessorKey: "paymentDate",
     header: "Payment Date",
     cell: ({ row }) => (
-      <span className="text-sm text-gray-700">
+      <span className="text-sm text-foreground">
         {fmtDayMonthYear(row.original.paymentDate)}
       </span>
     ),
@@ -53,10 +52,10 @@ export const columns: ColumnDef<ReceiptRow>[] = [
     header: "Student",
     cell: ({ row }) => (
       <div className="flex flex-col">
-        <span className="text-sm font-medium text-gray-900">
+        <span className="text-sm font-medium text-foreground">
           {row.original.studentNameSnapshot}
         </span>
-        <span className="text-xs text-gray-500">
+        <span className="text-xs text-muted-foreground">
           {row.original.studentNumberSnapshot}
         </span>
       </div>
@@ -66,14 +65,14 @@ export const columns: ColumnDef<ReceiptRow>[] = [
     accessorKey: "payerName",
     header: "Payer",
     cell: ({ row }) => (
-      <span className="text-sm text-gray-700">{row.original.payerName}</span>
+      <span className="text-sm text-foreground">{row.original.payerName}</span>
     ),
   },
   {
     accessorKey: "paymentMethod",
     header: "Method",
     cell: ({ row }) => (
-      <span className="text-sm text-gray-700">
+      <span className="text-sm text-foreground">
         {row.original.paymentMethod}
       </span>
     ),
@@ -82,7 +81,7 @@ export const columns: ColumnDef<ReceiptRow>[] = [
     accessorKey: "totalAmount",
     header: () => <div className="text-right">Amount</div>,
     cell: ({ row }) => (
-      <div className="text-right text-sm font-medium text-gray-900">
+      <div className="text-right text-sm font-medium text-foreground">
         {formatCurrency(row.original.totalAmount)}
       </div>
     ),
@@ -92,12 +91,11 @@ export const columns: ColumnDef<ReceiptRow>[] = [
     header: "Status",
     cell: ({ row }) => {
       const status = row.original.status;
-      const className =
-        status === "issued"
-          ? "bg-green-100 text-green-800 hover:bg-green-100"
-          : "bg-gray-200 text-gray-700 hover:bg-gray-200";
       return (
-        <Badge className={className} aria-label={`Status: ${status}`}>
+        <Badge
+          variant={RECEIPT_STATUS_TONE[status]}
+          aria-label={`Status: ${status}`}
+        >
           {status === "issued" ? "Issued" : "Voided"}
         </Badge>
       );

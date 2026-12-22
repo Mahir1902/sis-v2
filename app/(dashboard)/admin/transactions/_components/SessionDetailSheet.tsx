@@ -25,7 +25,7 @@ import {
   formatCurrency,
   formatLineItem,
   formatTransactionDate,
-  getStatusBadgeStyle,
+  getSessionStatusTone,
 } from "@/lib/transactionLogUtils";
 
 interface SessionDetailSheetProps {
@@ -93,10 +93,7 @@ function SessionDetailContent({
       <SheetHeader className="border-b px-6 pb-4">
         <div className="flex items-center gap-3">
           <SheetTitle className="text-lg">Fee Collection</SheetTitle>
-          <Badge
-            variant="secondary"
-            className={getStatusBadgeStyle(session.status)}
-          >
+          <Badge variant={getSessionStatusTone(session.status)}>
             {session.status === "completed" ? "Completed" : "Voided"}
           </Badge>
         </div>

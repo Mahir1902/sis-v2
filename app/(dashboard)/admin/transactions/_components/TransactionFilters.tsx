@@ -5,6 +5,7 @@ import { RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import {
   Command,
   CommandEmpty,
@@ -137,7 +138,7 @@ export function TransactionFilters({
   return (
     <section aria-label="Transaction filters">
       {/* Desktop layout */}
-      <div className="hidden sm:block rounded-lg border bg-white p-4 space-y-3">
+      <Card className="hidden gap-0 space-y-3 p-4 sm:block">
         {/* Primary row */}
         <div className="flex flex-wrap items-end gap-3">
           {/* Academic Year */}
@@ -330,7 +331,7 @@ export function TransactionFilters({
             </div>
           </div>
         </div>
-      </div>
+      </Card>
 
       {/* Mobile layout */}
       <div className="block sm:hidden">
@@ -639,7 +640,7 @@ function StudentSearch({
                           className={cn(
                             "mr-2 size-4 rounded border flex items-center justify-center text-xs",
                             isSelected
-                              ? "bg-school-green border-school-green text-white"
+                              ? "border-primary bg-primary text-primary-foreground"
                               : "border-muted-foreground/30",
                           )}
                         >

@@ -3,7 +3,8 @@ import {
   formatCurrency,
   formatLineItem,
   formatTransactionDate,
-  getStatusBadgeStyle,
+  getPaymentModeTone,
+  getSessionStatusTone,
 } from "./transactionLogUtils";
 
 describe("formatCurrency", () => {
@@ -49,20 +50,29 @@ describe("formatTransactionDate", () => {
   });
 });
 
-describe("getStatusBadgeStyle", () => {
-  it("returns green style for completed status", () => {
-    const style = getStatusBadgeStyle("completed");
-    expect(style).toContain("green");
+// Intent: completed and voided sessions stay distinct through the Badge tones.
+describe("getSessionStatusTone", () => {
+  it("gives a completed session the success tone", () => {
+    expect(getSessionStatusTone("completed")).toBe("success");
   });
 
-  it("returns red style for voided status", () => {
-    const style = getStatusBadgeStyle("voided");
-    expect(style).toContain("red");
+  it("gives a voided session the danger tone", () => {
+    expect(getSessionStatusTone("voided")).toBe("danger");
   });
 
-  it("returns gray style for unknown status", () => {
-    const style = getStatusBadgeStyle("unknown");
-    expect(style).toContain("gray");
+  it("falls back to neutral for a status it does not know", () => {
+    expect(getSessionStatusTone("unknown")).toBe("neutral");
+  });
+});
+
+describe("getPaymentModeTone", () => {
+  it("gives cash and bank transfer different tones", () => {
+    expect(getPaymentModeTone("Cash")).toBe("success");
+    expect(getPaymentModeTone("Bank Transfer")).toBe("info");
+  });
+
+  it("falls back to neutral for a mode it does not know", () => {
+    expect(getPaymentModeTone("Barter")).toBe("neutral");
   });
 });
 

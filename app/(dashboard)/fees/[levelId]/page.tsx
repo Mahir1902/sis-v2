@@ -2,7 +2,6 @@
 
 import { useMutation, useQuery } from "convex/react";
 import {
-  ArrowLeft,
   DollarSign,
   MoreHorizontal,
   Pencil,
@@ -12,9 +11,9 @@ import {
   Receipt,
   Users,
 } from "lucide-react";
-import Link from "next/link";
 import { use, useState } from "react";
 import { toast } from "sonner";
+import { PageBackLink, PageHeader } from "@/components/PageHeader";
 import { RoleGate } from "@/components/shared/RoleGate";
 import {
   AlertDialog,
@@ -47,19 +46,9 @@ import {
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { useFeeLevelSummary } from "@/hooks/use-fee-level-summary";
+import { FEE_TYPE_TONE, type FeeType } from "@/lib/tones";
 import { CreateFeeDialog } from "../_components/CreateFeeDialog";
 import { EditFeeDialog } from "../_components/EditFeeDialog";
-
-// ── Fee type badge colors ─────────────────────────────────────────────────────
-
-const feeTypeBadgeStyles: Record<string, string> = {
-  admission: "bg-green-100 text-green-700",
-  tuition: "bg-blue-100 text-blue-700",
-  registration: "bg-yellow-100 text-yellow-700",
-  library: "bg-purple-100 text-purple-700",
-  sports: "bg-orange-100 text-orange-700",
-  computer: "bg-cyan-100 text-cyan-700",
-};
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -67,13 +56,7 @@ interface FeeWithCount {
   _id: Id<"feeStructure">;
   _creationTime: number;
   name: string;
-  feeType:
-    | "admission"
-    | "tuition"
-    | "registration"
-    | "library"
-    | "sports"
-    | "computer";
+  feeType: FeeType;
   baseAmount: number;
   frequency: "one-time" | "monthly" | "yearly";
   standardLevel: Id<"standardLevels">;
@@ -173,21 +156,16 @@ function FeeDetailContent({ levelId }: { levelId: Id<"standardLevels"> }) {
   if (!level) {
     return (
       <div className="space-y-6">
-        <Link
-          href="/fees"
-          className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 transition-colors"
-          aria-label="Back to fee structures"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Fee Structures
-        </Link>
-        <div className="flex flex-col items-center justify-center py-20 text-center bg-white rounded-lg border">
-          <Receipt className="h-10 w-10 text-gray-300 mb-3" />
-          <p className="text-gray-500 font-medium">Standard level not found</p>
-          <p className="text-sm text-gray-400 mt-1">
+        <PageBackLink href="/fees" label="Fee Structures" />
+        <Card className="items-center justify-center gap-0 py-20 text-center">
+          <Receipt className="mb-3 h-10 w-10 text-muted-foreground/50" />
+          <p className="font-medium text-muted-foreground">
+            Standard level not found
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
             This standard level may have been removed.
           </p>
-        </div>
+        </Card>
       </div>
     );
   }
@@ -197,33 +175,17 @@ function FeeDetailContent({ levelId }: { levelId: Id<"standardLevels"> }) {
   if (fees.length === 0) {
     return (
       <div className="space-y-6">
-        {/* Back link */}
-        <Link
-          href="/fees"
-          className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 transition-colors"
-          aria-label="Back to fee structures"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Fee Structures
-        </Link>
-
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900">
-              {level.name} — Fee Structure
-            </h1>
-            <p className="text-sm text-gray-500 mt-1">
-              Manage fee types assigned to this standard level
-            </p>
-          </div>
-        </div>
+        <PageHeader
+          back={{ href: "/fees", label: "Fee Structures" }}
+          title={`${level.name} — Fee Structure`}
+          description="Manage fee types assigned to this standard level"
+        />
 
         {/* Empty state */}
-        <div className="flex flex-col items-center justify-center py-20 text-center bg-white rounded-lg border">
-          <Receipt className="h-10 w-10 text-gray-300 mb-3" />
-          <p className="text-gray-500 font-medium">No fee types yet</p>
-          <p className="text-sm text-gray-400 mt-1">
+        <Card className="items-center justify-center gap-0 py-20 text-center">
+          <Receipt className="mb-3 h-10 w-10 text-muted-foreground/50" />
+          <p className="font-medium text-muted-foreground">No fee types yet</p>
+          <p className="mt-1 text-sm text-muted-foreground">
             Add your first fee type to this standard level
           </p>
           <Button
@@ -234,7 +196,7 @@ function FeeDetailContent({ levelId }: { levelId: Id<"standardLevels"> }) {
             <Plus className="h-4 w-4 mr-1.5" />
             Add Fee Type
           </Button>
-        </div>
+        </Card>
 
         <CreateFeeDialog
           open={createDialogOpen}
@@ -249,46 +211,32 @@ function FeeDetailContent({ levelId }: { levelId: Id<"standardLevels"> }) {
 
   return (
     <div className="space-y-6">
-      {/* Back link */}
-      <Link
-        href="/fees"
-        className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 transition-colors"
-        aria-label="Back to fee structures"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Fee Structures
-      </Link>
-
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">
-            {level.name} — Fee Structure
-          </h1>
-          <p className="text-sm text-gray-500 mt-1">
-            Manage fee types assigned to this standard level
-          </p>
-        </div>
-        <Button
-          onClick={() => setCreateDialogOpen(true)}
-          aria-label="Add a new fee type"
-        >
-          <Plus className="h-4 w-4 mr-1.5" />
-          Add Fee Type
-        </Button>
-      </div>
+      <PageHeader
+        back={{ href: "/fees", label: "Fee Structures" }}
+        title={`${level.name} — Fee Structure`}
+        description="Manage fee types assigned to this standard level"
+        actions={
+          <Button
+            onClick={() => setCreateDialogOpen(true)}
+            aria-label="Add a new fee type"
+          >
+            <Plus className="h-4 w-4 mr-1.5" />
+            Add Fee Type
+          </Button>
+        }
+      />
 
       {/* Summary cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-green-100 flex items-center justify-center">
-                <Receipt className="h-5 w-5 text-green-700" />
+              <div className="h-10 w-10 rounded-full bg-tone-success flex items-center justify-center">
+                <Receipt className="h-5 w-5 text-tone-success-foreground" />
               </div>
               <div>
-                <p className="text-sm text-gray-500">Active Fees</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm text-muted-foreground">Active Fees</p>
+                <p className="text-2xl font-bold text-foreground">
                   {summaryStats.activeFees}
                 </p>
               </div>
@@ -299,12 +247,14 @@ function FeeDetailContent({ levelId }: { levelId: Id<"standardLevels"> }) {
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
-                <DollarSign className="h-5 w-5 text-blue-700" />
+              <div className="h-10 w-10 rounded-full bg-tone-info flex items-center justify-center">
+                <DollarSign className="h-5 w-5 text-tone-info-foreground" />
               </div>
               <div>
-                <p className="text-sm text-gray-500">Total Annual Cost</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm text-muted-foreground">
+                  Total Annual Cost
+                </p>
+                <p className="text-2xl font-bold text-foreground">
                   ৳{summaryStats.totalAnnualCost.toLocaleString()}
                 </p>
               </div>
@@ -315,12 +265,12 @@ function FeeDetailContent({ levelId }: { levelId: Id<"standardLevels"> }) {
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center">
-                <Users className="h-5 w-5 text-purple-700" />
+              <div className="h-10 w-10 rounded-full bg-tone-highlight flex items-center justify-center">
+                <Users className="h-5 w-5 text-tone-highlight-foreground" />
               </div>
               <div>
-                <p className="text-sm text-gray-500">Students</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm text-muted-foreground">Students</p>
+                <p className="text-2xl font-bold text-foreground">
                   {summaryStats.students}
                 </p>
               </div>
@@ -330,7 +280,7 @@ function FeeDetailContent({ levelId }: { levelId: Id<"standardLevels"> }) {
       </div>
 
       {/* Fee table */}
-      <div className="bg-white rounded-lg border overflow-x-auto">
+      <Card className="gap-0 overflow-x-auto py-0">
         <Table>
           <TableHeader>
             <TableRow>
@@ -352,12 +302,7 @@ function FeeDetailContent({ levelId }: { levelId: Id<"standardLevels"> }) {
               >
                 <TableCell className="font-medium">{fee.name}</TableCell>
                 <TableCell>
-                  <Badge
-                    className={
-                      feeTypeBadgeStyles[fee.feeType] ??
-                      "bg-gray-100 text-gray-700"
-                    }
-                  >
+                  <Badge variant={FEE_TYPE_TONE[fee.feeType]}>
                     <span className="capitalize">{fee.feeType}</span>
                   </Badge>
                 </TableCell>
@@ -372,13 +317,7 @@ function FeeDetailContent({ levelId }: { levelId: Id<"standardLevels"> }) {
                 </TableCell>
                 <TableCell className="text-right">{fee.studentCount}</TableCell>
                 <TableCell>
-                  <Badge
-                    className={
-                      fee.isActive
-                        ? "bg-green-100 text-green-700"
-                        : "bg-gray-100 text-gray-500"
-                    }
-                  >
+                  <Badge variant={fee.isActive ? "success" : "neutral"}>
                     {fee.isActive ? "Active" : "Inactive"}
                   </Badge>
                 </TableCell>
@@ -404,7 +343,7 @@ function FeeDetailContent({ levelId }: { levelId: Id<"standardLevels"> }) {
                       {fee.isActive ? (
                         <DropdownMenuItem
                           onClick={() => setDeactivateId(fee._id)}
-                          className="text-red-600 focus:text-red-600"
+                          variant="destructive"
                           aria-label={`Deactivate ${fee.name}`}
                         >
                           <PowerOff className="h-4 w-4 mr-2" />
@@ -413,7 +352,7 @@ function FeeDetailContent({ levelId }: { levelId: Id<"standardLevels"> }) {
                       ) : (
                         <DropdownMenuItem
                           onClick={() => setReactivateId(fee._id)}
-                          className="text-green-600 focus:text-green-600"
+                          className="text-tone-success-foreground focus:text-tone-success-foreground"
                           aria-label={`Reactivate ${fee.name}`}
                         >
                           <Power className="h-4 w-4 mr-2" />
@@ -427,7 +366,7 @@ function FeeDetailContent({ levelId }: { levelId: Id<"standardLevels"> }) {
             ))}
           </TableBody>
         </Table>
-      </div>
+      </Card>
 
       {/* Create Fee Dialog */}
       <CreateFeeDialog
@@ -472,7 +411,7 @@ function FeeDetailContent({ levelId }: { levelId: Id<"standardLevels"> }) {
           <AlertDialogFooter>
             <AlertDialogCancel disabled={isToggling}>Cancel</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-red-600 hover:bg-red-700 text-white"
+              variant="destructive"
               disabled={isToggling}
               onClick={async (e) => {
                 e.preventDefault();
@@ -504,7 +443,6 @@ function FeeDetailContent({ levelId }: { levelId: Id<"standardLevels"> }) {
           <AlertDialogFooter>
             <AlertDialogCancel disabled={isToggling}>Cancel</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-green-600 hover:bg-green-700 text-white"
               disabled={isToggling}
               onClick={async (e) => {
                 e.preventDefault();

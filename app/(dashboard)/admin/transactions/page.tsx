@@ -4,8 +4,10 @@ import { usePaginatedQuery, useQuery } from "convex/react";
 import { Receipt } from "lucide-react";
 import { useState } from "react";
 import { DataTable } from "@/components/DataTable";
+import { PageHeader } from "@/components/PageHeader";
 import { RoleGate } from "@/components/shared/RoleGate";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
@@ -60,30 +62,22 @@ function TransactionLogContent() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
-          <Receipt className="h-7 w-7 text-school-green" />
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">
-              Transaction Log
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              View and filter all fee collection sessions
-            </p>
-          </div>
-        </div>
-        <ExportButton
-          queryArgs={filters.queryArgs === "skip" ? null : filters.queryArgs}
-          yearName={
-            academicYears?.find((y) => y._id === filters.effectiveYearId)
-              ?.name ?? ""
-          }
-          levelName={totals?.standardLevelName ?? undefined}
-          dateRangeLabel={filters.dateRangeLabel || undefined}
-          disabled={aggregates === undefined || aggregates.sessionCount === 0}
-        />
-      </div>
+      <PageHeader
+        title="Transaction Log"
+        description="View and filter all fee collection sessions"
+        actions={
+          <ExportButton
+            queryArgs={filters.queryArgs === "skip" ? null : filters.queryArgs}
+            yearName={
+              academicYears?.find((y) => y._id === filters.effectiveYearId)
+                ?.name ?? ""
+            }
+            levelName={totals?.standardLevelName ?? undefined}
+            dateRangeLabel={filters.dateRangeLabel || undefined}
+            disabled={aggregates === undefined || aggregates.sessionCount === 0}
+          />
+        }
+      />
 
       {/* Filter Bar */}
       {academicYears && academicYears.length > 0 && (
@@ -176,7 +170,7 @@ function TransactionLogContent() {
 
 export function TransactionLogSkeleton() {
   return (
-    <div className="rounded-lg border bg-white">
+    <Card className="gap-0 py-0">
       <div className="overflow-x-auto">
         <Table>
           <TableHeader>
@@ -227,13 +221,13 @@ export function TransactionLogSkeleton() {
           </TableBody>
         </Table>
       </div>
-    </div>
+    </Card>
   );
 }
 
 function TransactionLogEmpty() {
   return (
-    <div className="flex flex-col items-center justify-center rounded-lg border bg-white py-16">
+    <Card className="items-center justify-center gap-0 py-16">
       <Receipt className="mx-auto h-12 w-12 text-muted-foreground/50" />
       <h3 className="mt-4 text-lg font-semibold">
         No transactions recorded yet
@@ -241,6 +235,6 @@ function TransactionLogEmpty() {
       <p className="mt-1 text-sm text-muted-foreground">
         Fee collection sessions will appear here once payments are recorded.
       </p>
-    </div>
+    </Card>
   );
 }
