@@ -47,6 +47,6 @@ As of 2026-07 there is no middleware/proxy role check keeping a `student` role o
 ---
 
 **CLAUDE.md "KEY FILES" references `getTrendIndicator` in lib/gradeUtils.ts — it does NOT exist there.**
-gradeUtils.ts exports only getLetterGradeBadgeColor, formatPercentage, calculateLetterGrade. The Improving/Declining trend logic (getTrend/TrendIcon) lives LOCALLY inside AcademicHistoryTab.tsx, not in gradeUtils, and has no external consumers. Deleting it (ADR-0005 Phase C.5) is safe cross-file, but breaks the local SubjectStats "Overall Trend" cell if not removed together.
+gradeUtils.ts exports only getLetterGradeTone, formatPercentage, calculateLetterGrade. The Improving/Declining trend logic (getTrend/TrendIcon) lives LOCALLY inside AcademicHistoryTab.tsx, not in gradeUtils, and has no external consumers. Deleting it (ADR-0005 Phase C.5) is safe cross-file, but breaks the local SubjectStats "Overall Trend" cell if not removed together.
 
 **How to apply:** Don't trust the CLAUDE.md KEY FILES table as authoritative for gradeUtils exports — grep the file. When asked whether trend logic is safe to delete, the answer is yes (isolated to the one component).
