@@ -22,10 +22,7 @@ import {
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { useCapabilities } from "@/hooks/use-capabilities";
-import {
-  calculateLetterGrade,
-  getLetterGradeBadgeColor,
-} from "@/lib/gradeUtils";
+import { calculateLetterGrade, getLetterGradeTone } from "@/lib/gradeUtils";
 import { AssessmentDetailDialog } from "./AssessmentDetailDialog";
 
 interface GradesTabProps {
@@ -152,7 +149,7 @@ export function GradesTab({ studentId }: GradesTabProps) {
             {averagePercentage.toFixed(1)}%
           </span>
           <Badge
-            className={getLetterGradeBadgeColor(
+            variant={getLetterGradeTone(
               calculateLetterGrade(averagePercentage),
             )}
           >
@@ -262,7 +259,7 @@ export function GradesTab({ studentId }: GradesTabProps) {
                     {g.weightedAverage.toFixed(1)}%
                   </TableCell>
                   <TableCell className="text-center">
-                    <Badge className={getLetterGradeBadgeColor(g.letterGrade)}>
+                    <Badge variant={getLetterGradeTone(g.letterGrade)}>
                       {g.letterGrade}
                     </Badge>
                   </TableCell>

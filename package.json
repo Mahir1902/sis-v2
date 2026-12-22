@@ -6,7 +6,7 @@
     "dev": "NODE_OPTIONS=--no-network-family-autoselection next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "biome check",
+    "lint": "biome check && node scripts/colour-tokens/check.mjs",
     "format": "biome format --write",
     "test": "vitest run",
     "test:watch": "vitest",

@@ -10,7 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import type { NeedsHelpRow, NeedsHelpStudent } from "@/lib/cohortView";
-import { formatPercentage, getLetterGradeBadgeColor } from "@/lib/gradeUtils";
+import { formatPercentage, getLetterGradeTone } from "@/lib/gradeUtils";
 
 /**
  * Two shapes, discriminated by `mode` (DA #5):
@@ -36,12 +36,7 @@ function GradePill({
       <span className="tabular-nums text-sm font-medium text-gray-900">
         {formatPercentage(weightedAverage)}
       </span>
-      <Badge
-        variant="outline"
-        className={`${getLetterGradeBadgeColor(letterGrade)} text-xs`}
-      >
-        {letterGrade}
-      </Badge>
+      <Badge variant={getLetterGradeTone(letterGrade)}>{letterGrade}</Badge>
     </span>
   );
 }

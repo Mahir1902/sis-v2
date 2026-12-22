@@ -59,16 +59,22 @@ A sub-task is only complete when the **FRONTEND REVIEW AGENT** approves it.
 - `school-yellow`: `#F88B0E` → use as `bg-school-yellow`, `text-school-yellow`
 - These are defined in `app/globals.css` inside `@theme {}` — never hardcode hex values in components
 
+### Theme tokens and tones
+- Every colour comes from a theme token (`bg-card`, `text-foreground`, `text-muted-foreground`, `bg-muted`, `border`, `text-primary-foreground`, `text-destructive`); see BRAND / DESIGN TOKENS in `CLAUDE.md`
+- Never use fixed palette classes such as `text-gray-500`, `bg-white` or `bg-green-400/40`; `npm run lint` fails on them
+
 ### Status Badge Colors (exact — do not deviate)
+Each student status has a tone in `lib/tones.ts`, drawn by the Badge variant of the same name:
 ```ts
-const statusStyles = {
-  active:      "bg-green-400/40 text-green-700",
-  graduated:   "bg-purple-400/40 text-purple-700",
-  transferred: "bg-yellow-400/40 text-yellow-700",
-  withdrawn:   "bg-gray-400/40 text-gray-700",
-  suspended:   "bg-orange-400/40 text-orange-700",
-  expelled:    "bg-red-400/40 text-red-700",
-}
+export const STUDENT_STATUS_TONE: Record<StudentStatus, Tone> = {
+  active: "success",
+  graduated: "highlight",
+  transferred: "caution",
+  withdrawn: "neutral",
+  suspended: "warning",
+  expelled: "danger",
+};
+// <Badge variant={STUDENT_STATUS_TONE[status]}>…</Badge>
 ```
 
 ### shadcn/ui — New York Style
@@ -187,7 +193,7 @@ app/
 ### Styling
 - **No inline styles** — Tailwind classes only
 - **No `tailwind.config.ts`** — Tailwind v4 is CSS-first
-- Never hardcode colors as hex — always use Tailwind utilities or CSS variables
+- Never hardcode colors as hex or as fixed palette classes — always use theme tokens and Badge tones
 - Use responsive prefixes (`sm:`, `md:`, `lg:`) for responsive layouts
 
 ### Architecture

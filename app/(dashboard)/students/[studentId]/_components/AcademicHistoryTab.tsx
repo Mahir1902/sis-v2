@@ -24,10 +24,7 @@ import {
   buildPerCaChartData,
   buildSubjectRowSeeds,
 } from "@/lib/academicHistoryView";
-import {
-  calculateLetterGrade,
-  getLetterGradeBadgeColor,
-} from "@/lib/gradeUtils";
+import { calculateLetterGrade, getLetterGradeTone } from "@/lib/gradeUtils";
 import { ClassComparisonCard } from "./ClassComparisonCard";
 import { OverallPositionHeadline } from "./OverallPositionHeadline";
 import { PerCaClassChart } from "./PerCaClassChart";
@@ -383,7 +380,7 @@ function AcademicHistoryContent({
                     )}
                     {overallAvg !== null && (
                       <Badge
-                        className={getLetterGradeBadgeColor(
+                        variant={getLetterGradeTone(
                           calculateLetterGrade(overallAvg),
                         )}
                       >
@@ -475,11 +472,7 @@ function EnrollmentPerformanceCard({
         </p>
         <div className="flex flex-wrap gap-1.5">
           {Object.entries(distribution).map(([grade, count]) => (
-            <Badge
-              key={grade}
-              variant="outline"
-              className={getLetterGradeBadgeColor(grade)}
-            >
+            <Badge key={grade} variant={getLetterGradeTone(grade)}>
               {grade}: {count}
             </Badge>
           ))}

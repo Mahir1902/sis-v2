@@ -17,20 +17,15 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { useCapabilities } from "@/hooks/use-capabilities";
+import type { StudentStatus } from "@/lib/tones";
 import { StatusBadge } from "../../_components/StatusBadge";
 import { EditStudentDialog } from "./EditStudentDialog";
-
-type Status =
-  | "active"
-  | "graduated"
-  | "transferred"
-  | "withdrawn"
-  | "suspended"
-  | "expelled";
 
 // Every field below `studentNumber` is optional because the `students` table
 // was widened for the Excel import (#93) — a sheet with no column for a field
@@ -41,7 +36,7 @@ interface StudentHeaderProps {
   student: {
     studentFullName?: string;
     studentNumber: string;
-    status?: Status;
+    status?: StudentStatus;
     studentPhotoUrl?: string | null;
     fatherName?: string;
     fatherPhoneNumber?: string;
@@ -57,6 +52,18 @@ interface StudentHeaderProps {
     section?: string;
   } | null;
 }
+
+/**
+ * The square-cornered facts under the name: number, class, campus, year.
+ * Their tone fill is thinned on the light theme, where the full tint would
+ * compete with the status pill beside the name.
+ */
+const chip = {
+  neutral: "rounded-md bg-tone-neutral/40 px-2.5 dark:bg-tone-neutral",
+  success: "rounded-md bg-tone-success/30 px-2.5 dark:bg-tone-success",
+  info: "rounded-md bg-tone-info/30 px-2.5 dark:bg-tone-info",
+  highlight: "rounded-md bg-tone-highlight/30 px-2.5 dark:bg-tone-highlight",
+} as const;
 
 function getInitials(name: string | undefined) {
   if (!name) return "—";
@@ -87,7 +94,7 @@ function ContactChip({
   return (
     <a
       href={`tel:${phone}`}
-      className="inline-flex items-center gap-1.5 bg-green-50 border border-green-200 text-green-700 rounded-lg px-2.5 py-1 text-xs font-medium hover:bg-green-100 transition-colors"
+      className="inline-flex items-center gap-1.5 rounded-lg border border-primary/20 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:bg-primary/15"
       aria-label={name ? `Call ${relation} ${name}` : `Call ${relation}`}
     >
       <Phone className="h-3 w-3" />
@@ -115,161 +122,162 @@ export function StudentHeader({
     .join(" · ");
 
   return (
-    <div className="bg-white rounded-lg border p-4 md:p-5">
-      <div className="flex flex-col gap-4 md:flex-row md:items-start">
-        {/* Avatar + Info */}
-        <div className="flex items-start gap-3.5 flex-1 min-w-0">
-          <div className="relative shrink-0">
-            <Avatar className="h-12 w-12 rounded-xl shadow-md">
-              <AvatarImage
-                src={
-                  typeof student.studentPhotoUrl === "string"
-                    ? student.studentPhotoUrl
-                    : undefined
-                }
-                alt={student.studentFullName ?? student.studentNumber}
-              />
-              <AvatarFallback className="rounded-xl bg-gradient-to-br from-school-green to-school-green/80 text-white text-base font-bold">
-                {getInitials(student.studentFullName)}
-              </AvatarFallback>
-            </Avatar>
-            {student.status === "active" && (
-              <span
-                role="img"
-                className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-green-500 border-2 border-white"
-                aria-label="Active status"
-              />
+    <Card>
+      <CardContent>
+        <div className="flex flex-col gap-4 md:flex-row md:items-start">
+          {/* Avatar + Info */}
+          <div className="flex items-start gap-3.5 flex-1 min-w-0">
+            <div className="relative shrink-0">
+              <Avatar className="h-12 w-12 rounded-xl shadow-md">
+                <AvatarImage
+                  src={
+                    typeof student.studentPhotoUrl === "string"
+                      ? student.studentPhotoUrl
+                      : undefined
+                  }
+                  alt={student.studentFullName ?? student.studentNumber}
+                />
+                <AvatarFallback className="rounded-xl bg-gradient-to-br from-school-green to-school-green/80 text-primary-foreground text-base font-bold">
+                  {getInitials(student.studentFullName)}
+                </AvatarFallback>
+              </Avatar>
+              {student.status === "active" && (
+                <span
+                  role="img"
+                  className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-card bg-tone-success-foreground"
+                  aria-label="Active status"
+                />
+              )}
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h1 className="text-lg font-bold text-foreground truncate">
+                  {student.studentFullName ?? (
+                    <span className="italic font-medium text-muted-foreground">
+                      Name not recorded
+                    </span>
+                  )}
+                </h1>
+                <StatusBadge studentId={studentId} status={student.status} />
+              </div>
+
+              {/* Color-coded chips */}
+              <div className="flex gap-1.5 mt-2 flex-wrap">
+                <Badge variant="neutral" className={chip.neutral}>
+                  {student.studentNumber}
+                </Badge>
+                {levelWithSection && (
+                  <Badge variant="success" className={chip.success}>
+                    {levelWithSection}
+                  </Badge>
+                )}
+                {student.campusDoc?.name && (
+                  <Badge variant="info" className={chip.info}>
+                    {student.campusDoc.name}
+                  </Badge>
+                )}
+                {student.academicYearDoc?.name && (
+                  <Badge variant="highlight" className={chip.highlight}>
+                    {student.academicYearDoc.name}
+                  </Badge>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Quick contacts + Edit */}
+          <div className="flex items-center gap-1.5 flex-wrap shrink-0">
+            <ContactChip
+              label="Father"
+              relation="father"
+              name={student.fatherName}
+              phone={student.fatherPhoneNumber}
+            />
+            <ContactChip
+              label="Mother"
+              relation="mother"
+              name={student.motherName}
+              phone={student.motherPhoneNumber}
+            />
+            <ContactChip
+              label="Guardian"
+              relation="guardian"
+              name={student.guardianName}
+              phone={student.guardianPhoneNumber}
+            />
+
+            {canManage && (
+              <>
+                <div className="w-px h-5 bg-border mx-1 hidden md:block" />
+
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="text-xs h-7"
+                  onClick={() => setEditOpen(true)}
+                  aria-label="Edit student"
+                >
+                  Edit
+                </Button>
+
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="h-7 border-destructive/30 text-xs text-destructive hover:bg-destructive/10 hover:text-destructive"
+                      aria-label="Delete student"
+                    >
+                      <Trash2 className="h-3 w-3 mr-1" />
+                      Delete
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Delete Student</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        This will permanently delete{" "}
+                        {student.studentFullName ??
+                          `student ${student.studentNumber}`}{" "}
+                        and all associated records (enrollments, fees, grades,
+                        report cards). This action cannot be undone.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogAction
+                        variant="destructive"
+                        disabled={isDeleting}
+                        onClick={async () => {
+                          setIsDeleting(true);
+                          try {
+                            await deleteStudent({ studentId });
+                            toast.success("Student deleted successfully");
+                            router.push("/students");
+                          } catch (err: unknown) {
+                            // The server refuses students with payment records;
+                            // surface its reason instead of a generic failure.
+                            toast.error(
+                              err instanceof Error &&
+                                err.message.includes("payment records")
+                                ? "This student has payment records and cannot be deleted. Mark them as withdrawn instead."
+                                : "Failed to delete student",
+                            );
+                            setIsDeleting(false);
+                          }
+                        }}
+                      >
+                        {isDeleting ? "Deleting\u2026" : "Delete"}
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              </>
             )}
           </div>
-
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-lg font-bold text-gray-900 truncate">
-                {student.studentFullName ?? (
-                  <span className="italic font-medium text-gray-400">
-                    Name not recorded
-                  </span>
-                )}
-              </h1>
-              <StatusBadge studentId={studentId} status={student.status} />
-            </div>
-
-            {/* Color-coded chips */}
-            <div className="flex gap-1.5 mt-2 flex-wrap">
-              <span className="bg-slate-100 text-slate-600 rounded-md px-2.5 py-0.5 text-xs font-medium">
-                {student.studentNumber}
-              </span>
-              {levelWithSection && (
-                <span className="bg-green-50 text-green-700 rounded-md px-2.5 py-0.5 text-xs font-medium">
-                  {levelWithSection}
-                </span>
-              )}
-              {student.campusDoc?.name && (
-                <span className="bg-blue-50 text-blue-700 rounded-md px-2.5 py-0.5 text-xs font-medium">
-                  {student.campusDoc.name}
-                </span>
-              )}
-              {student.academicYearDoc?.name && (
-                <span className="bg-purple-50 text-purple-700 rounded-md px-2.5 py-0.5 text-xs font-medium">
-                  {student.academicYearDoc.name}
-                </span>
-              )}
-            </div>
-          </div>
         </div>
-
-        {/* Quick contacts + Edit */}
-        <div className="flex items-center gap-1.5 flex-wrap shrink-0">
-          <ContactChip
-            label="Father"
-            relation="father"
-            name={student.fatherName}
-            phone={student.fatherPhoneNumber}
-          />
-          <ContactChip
-            label="Mother"
-            relation="mother"
-            name={student.motherName}
-            phone={student.motherPhoneNumber}
-          />
-          <ContactChip
-            label="Guardian"
-            relation="guardian"
-            name={student.guardianName}
-            phone={student.guardianPhoneNumber}
-          />
-
-          {canManage && (
-            <>
-              <div className="w-px h-5 bg-gray-200 mx-1 hidden md:block" />
-
-              <Button
-                variant="outline"
-                size="sm"
-                className="text-xs h-7"
-                onClick={() => setEditOpen(true)}
-                aria-label="Edit student"
-              >
-                Edit
-              </Button>
-
-              <AlertDialog>
-                <AlertDialogTrigger asChild>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="text-xs h-7 text-red-600 border-red-200 hover:bg-red-50"
-                    aria-label="Delete student"
-                  >
-                    <Trash2 className="h-3 w-3 mr-1" />
-                    Delete
-                  </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>Delete Student</AlertDialogTitle>
-                    <AlertDialogDescription>
-                      This will permanently delete{" "}
-                      {student.studentFullName ??
-                        `student ${student.studentNumber}`}{" "}
-                      and all associated records (enrollments, fees, grades,
-                      report cards). This action cannot be undone.
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction
-                      className="bg-red-600 hover:bg-red-700"
-                      disabled={isDeleting}
-                      onClick={async () => {
-                        setIsDeleting(true);
-                        try {
-                          await deleteStudent({ studentId });
-                          toast.success("Student deleted successfully");
-                          router.push("/students");
-                        } catch (err: unknown) {
-                          // The server refuses students with payment records;
-                          // surface its reason instead of a generic failure.
-                          toast.error(
-                            err instanceof Error &&
-                              err.message.includes("payment records")
-                              ? "This student has payment records and cannot be deleted. Mark them as withdrawn instead."
-                              : "Failed to delete student",
-                          );
-                          setIsDeleting(false);
-                        }
-                      }}
-                    >
-                      {isDeleting ? "Deleting\u2026" : "Delete"}
-                    </AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
-            </>
-          )}
-        </div>
-      </div>
-
+      </CardContent>
       {canManage && (
         <EditStudentDialog
           open={editOpen}
@@ -277,6 +285,6 @@ export function StudentHeader({
           studentId={studentId}
         />
       )}
-    </div>
+    </Card>
   );
 }

@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
@@ -280,7 +281,7 @@ export function EditStudentDialog({
           </div>
         ) : !student ? (
           <div className="flex items-center justify-center py-12">
-            <p className="text-sm text-red-600">Student not found.</p>
+            <p className="text-sm text-destructive">Student not found.</p>
           </div>
         ) : (
           <Form {...form}>
@@ -290,8 +291,8 @@ export function EditStudentDialog({
             >
               <div className="overflow-y-auto flex-1 px-6 py-4 -mx-6 space-y-4">
                 {/* Student Information */}
-                <div className="border rounded-xl p-4">
-                  <h4 className="text-xs font-semibold text-slate-700 mb-3">
+                <Card className="gap-0 p-4">
+                  <h4 className="text-xs font-semibold text-foreground mb-3">
                     Student Information
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -460,11 +461,11 @@ export function EditStudentDialog({
                       )}
                     />
                   </div>
-                </div>
+                </Card>
 
                 {/* Academic Placement */}
-                <div className="border rounded-xl p-4">
-                  <h4 className="text-xs font-semibold text-slate-700 mb-3">
+                <Card className="gap-0 p-4">
+                  <h4 className="text-xs font-semibold text-foreground mb-3">
                     Academic Placement
                   </h4>
                   {student?.placement ? (
@@ -498,10 +499,10 @@ export function EditStudentDialog({
                       />
                       <div className="space-y-2">
                         <p className="text-sm font-medium">Academic Year</p>
-                        <p className="text-sm text-gray-700">
+                        <p className="text-sm text-foreground">
                           {student?.academicYearDoc?.name ?? "—"}
                         </p>
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-muted-foreground">
                           Changes by promotion, not here.
                         </p>
                       </div>
@@ -534,16 +535,16 @@ export function EditStudentDialog({
                       />
                     </div>
                   ) : (
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-muted-foreground">
                       Not in a class — this student has left. Use the status
                       badge to re-admit them into a class.
                     </p>
                   )}
-                </div>
+                </Card>
 
                 {/* Address */}
-                <div className="border rounded-xl p-4">
-                  <h4 className="text-xs font-semibold text-slate-700 mb-3">
+                <Card className="gap-0 p-4">
+                  <h4 className="text-xs font-semibold text-foreground mb-3">
                     Address
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -574,11 +575,11 @@ export function EditStudentDialog({
                       )}
                     />
                   </div>
-                </div>
+                </Card>
 
                 {/* Previous School */}
-                <div className="border rounded-xl p-4">
-                  <h4 className="text-xs font-semibold text-slate-700 mb-3">
+                <Card className="gap-0 p-4">
+                  <h4 className="text-xs font-semibold text-foreground mb-3">
                     Previous School
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -609,11 +610,11 @@ export function EditStudentDialog({
                       )}
                     />
                   </div>
-                </div>
+                </Card>
 
                 {/* Health */}
-                <div className="border rounded-xl p-4">
-                  <h4 className="text-xs font-semibold text-slate-700 mb-3">
+                <Card className="gap-0 p-4">
+                  <h4 className="text-xs font-semibold text-foreground mb-3">
                     Health
                   </h4>
                   <FormField
@@ -657,11 +658,11 @@ export function EditStudentDialog({
                       />
                     </div>
                   )}
-                </div>
+                </Card>
 
                 {/* Father's Information */}
-                <div className="border rounded-xl p-4">
-                  <h4 className="text-xs font-semibold text-slate-700 mb-3">
+                <Card className="gap-0 p-4">
+                  <h4 className="text-xs font-semibold text-foreground mb-3">
                     Father&apos;s Information
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -718,11 +719,11 @@ export function EditStudentDialog({
                       )}
                     />
                   </div>
-                </div>
+                </Card>
 
                 {/* Mother's Information */}
-                <div className="border rounded-xl p-4">
-                  <h4 className="text-xs font-semibold text-slate-700 mb-3">
+                <Card className="gap-0 p-4">
+                  <h4 className="text-xs font-semibold text-foreground mb-3">
                     Mother&apos;s Information
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -779,11 +780,11 @@ export function EditStudentDialog({
                       )}
                     />
                   </div>
-                </div>
+                </Card>
 
                 {/* Guardian & Financial */}
-                <div className="border rounded-xl p-4">
-                  <h4 className="text-xs font-semibold text-slate-700 mb-3">
+                <Card className="gap-0 p-4">
+                  <h4 className="text-xs font-semibold text-foreground mb-3">
                     Guardian &amp; Financial
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -873,7 +874,7 @@ export function EditStudentDialog({
                       />
                     </div>
                   </div>
-                </div>
+                </Card>
               </div>
 
               <DialogFooter className="pt-4">

@@ -5,6 +5,7 @@ import { UserX } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { DataTable } from "@/components/DataTable";
+import { PageHeader } from "@/components/PageHeader";
 import { AccessDenied } from "@/components/shared/RoleGate";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/convex/_generated/api";
@@ -21,7 +22,7 @@ function StudentsTableSkeleton() {
   return (
     <div className="space-y-3">
       <Skeleton className="h-10 w-64" />
-      <div className="rounded-md border bg-white">
+      <div className="rounded-md border bg-card">
         {Array.from({ length: 5 }).map((_, i) => (
           <div
             // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton elements never reorder
@@ -48,11 +49,11 @@ function StudentsTableSkeleton() {
 function NoStudentRecord() {
   return (
     <div className="flex flex-col items-center justify-center py-20 text-center">
-      <UserX className="h-10 w-10 text-gray-300 mb-3" />
-      <h2 className="text-lg font-semibold text-gray-900">
+      <UserX className="h-10 w-10 text-muted-foreground/50 mb-3" />
+      <h2 className="text-lg font-semibold text-foreground">
         No student record linked
       </h2>
-      <p className="text-sm text-gray-500 mt-1 max-w-sm">
+      <p className="text-sm text-muted-foreground mt-1 max-w-sm">
         Your account is not linked to a student record yet. Please contact the
         school office.
       </p>
@@ -118,28 +119,25 @@ export default function StudentsPage() {
 
   return (
     <div className="flex flex-col gap-6 h-full min-h-0">
-      {/* Header */}
-      <div className="flex items-center justify-between shrink-0">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">All Students</h1>
-          <p className="text-sm text-gray-500 mt-0.5">
-            {isLoading
-              ? "Loading…"
-              : `${students.length} student${students.length !== 1 ? "s" : ""}${hasActiveFilters ? " (filtered)" : ""}`}
-          </p>
-        </div>
-        {canAdmit && <AddStudentButton />}
-      </div>
+      <PageHeader
+        title="All Students"
+        description={
+          isLoading
+            ? "Loading…"
+            : `${students.length} student${students.length !== 1 ? "s" : ""}${hasActiveFilters ? " (filtered)" : ""}`
+        }
+        actions={canAdmit && <AddStudentButton />}
+      />
 
       {/* Table */}
       {isLoading ? (
         <StudentsTableSkeleton />
       ) : students.length === 0 && !hasActiveFilters ? (
         <div className="flex flex-col items-center justify-center py-20 text-center">
-          <p className="text-lg font-medium text-gray-900">No students yet</p>
+          <p className="text-lg font-medium text-foreground">No students yet</p>
           {canAdmit && (
             <>
-              <p className="text-sm text-gray-500 mt-1 mb-6">
+              <p className="text-sm text-muted-foreground mt-1 mb-6">
                 Add your first student to get started.
               </p>
               <AddStudentButton />

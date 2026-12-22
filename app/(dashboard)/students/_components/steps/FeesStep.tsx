@@ -2,6 +2,7 @@
 
 import { useQuery } from "convex/react";
 import { useFormContext } from "react-hook-form";
+import { Card } from "@/components/ui/card";
 import {
   FormControl,
   FormField,
@@ -34,8 +35,8 @@ export function FeesStep() {
   return (
     <div className="space-y-3">
       {/* Enrollment Details Card */}
-      <div className="border rounded-xl p-4">
-        <h4 className="text-xs font-semibold text-slate-700 mb-3">
+      <Card className="gap-0 p-4">
+        <h4 className="text-xs font-semibold text-foreground mb-3">
           Enrollment Details
         </h4>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -43,7 +44,7 @@ export function FeesStep() {
             <p className="text-sm font-medium text-muted-foreground mb-1">
               Student Number
             </p>
-            <p className="text-sm font-medium bg-slate-50 rounded-md px-3 py-2">
+            <p className="text-sm font-medium bg-muted rounded-md px-3 py-2">
               {form.watch("studentNumber") || "—"}
             </p>
           </div>
@@ -51,7 +52,7 @@ export function FeesStep() {
             <p className="text-sm font-medium text-muted-foreground mb-1">
               Academic Year
             </p>
-            <p className="text-sm font-medium bg-slate-50 rounded-md px-3 py-2">
+            <p className="text-sm font-medium bg-muted rounded-md px-3 py-2">
               {years?.find((y) => y._id === academicYear)?.name || "—"}
             </p>
           </div>
@@ -82,11 +83,11 @@ export function FeesStep() {
             )}
           />
         </div>
-      </div>
+      </Card>
 
       {/* Fee Assignment Card */}
-      <div className="border rounded-xl p-4">
-        <h4 className="text-xs font-semibold text-slate-700 mb-3">
+      <Card className="gap-0 p-4">
+        <h4 className="text-xs font-semibold text-foreground mb-3">
           Fee Assignment
         </h4>
         {isLoading ? (
@@ -143,7 +144,7 @@ export function FeesStep() {
             })}
           </div>
         )}
-      </div>
+      </Card>
     </div>
   );
 }

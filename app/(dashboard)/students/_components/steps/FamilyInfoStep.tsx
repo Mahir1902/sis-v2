@@ -1,6 +1,7 @@
 "use client";
 
 import { useFormContext } from "react-hook-form";
+import { Card } from "@/components/ui/card";
 import {
   FormControl,
   FormField,
@@ -13,8 +14,8 @@ import { Input } from "@/components/ui/input";
 function ParentCard({ prefix, label }: { prefix: string; label: string }) {
   const form = useFormContext();
   return (
-    <div className="border rounded-xl p-4">
-      <h4 className="text-xs font-semibold text-slate-700 mb-3">{label}</h4>
+    <Card className="gap-0 p-4">
+      <h4 className="text-xs font-semibold text-foreground mb-3">{label}</h4>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <FormField
           control={form.control}
@@ -69,7 +70,7 @@ function ParentCard({ prefix, label }: { prefix: string; label: string }) {
           )}
         />
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -81,8 +82,8 @@ export function FamilyInfoStep() {
       <ParentCard prefix="mother" label="Mother's Information" />
 
       {/* Guardian & Financial Card */}
-      <div className="border rounded-xl p-4">
-        <h4 className="text-xs font-semibold text-slate-700 mb-3">
+      <Card className="gap-0 p-4">
+        <h4 className="text-xs font-semibold text-foreground mb-3">
           Guardian & Financial
         </h4>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -154,7 +155,7 @@ export function FamilyInfoStep() {
             />
           </div>
         </div>
-      </div>
+      </Card>
     </div>
   );
 }

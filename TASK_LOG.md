@@ -2,6 +2,42 @@
 
 ---
 
+## Current Feature: Theme tones, PageHeader and Card; students area on theme tokens (2026-12-22)
+**Status**: Implemented on branch `inf/add-theme-tones-and-page-patterns-move-the-sis-c30b` — awaiting review
+**Active Agent**: CODING AGENT
+
+Source: the shadcn survey, Phase 3, first of five by-area parts. Screens used fixed palette classes
+(`text-gray-500`, `bg-white`, `bg-green-400/40`), so no theme could restyle them, and Tailwind's
+default `dark:` followed the device setting although the app has no dark theme switch. Three pill
+looks, three page headers and two card styles were shown first; soft-tint pills on seven tones, the
+bold-title header with a back link above, and the shadcn Card as shipped were picked.
+
+### Devil's Advocate Findings
+- Concern: two statuses, grades or attendance values end up the same colour → Mitigation: `STUDENT_STATUS_TONE`, `LETTER_GRADE_TONE` and `ATTENDANCE_STATUS_TONE` are exhaustive `Record` maps; only A+ and A share a tone, as they did before.
+- Concern: the status pill loses its dropdown, confirm or readmit flow when rebuilt on Badge → Mitigation: only the pill markup changed; the flow was run in a browser against a local backend.
+- Concern: the fixed classes creep back → Mitigation: `npm run lint` runs `scripts/colour-tokens/check.mjs`, which fails on a fixed palette class outside the allow-list.
+- Concern: the allow-list hides files that are already clean, or names files that are gone → Mitigation: the check fails on a listed file with no fixed class and on a listed file that does not exist.
+- Concern: the receipt must print the same on every theme → Mitigation: `components/receipts/ReceiptDocument.tsx` is the one permanent exception.
+- Concern: device dark mode half-restyles shadcn controls → Mitigation: `@custom-variant dark (&:is(.dark *))` ties `dark:` to the `.dark` class; screenshots with device dark emulated match the light ones.
+- Concern: the shipped Card's 24px padding wastes room in dense boxes → Mitigation: stat boxes, accordion sections and form sections pass their own tighter padding; the profile box and the tab panel take the shipped padding.
+
+### Sub-tasks
+- [x] 1. `app/globals.css`: seven tone pairs in `:root` and `.dark`, mapped in `@theme inline`; class-based `dark` variant.
+- [x] 2. `lib/tones.ts` (tone names, student-status and attendance maps); `lib/gradeUtils.ts` `getLetterGradeTone` replaces `getLetterGradeBadgeColor`; Badge gets one variant per tone.
+- [x] 3. `components/PageHeader.tsx` (`PageHeader`, `PageBackLink`), used by the students list and the student page.
+- [x] 4. `StatusBadge.tsx` on Badge; students list, student page, profile box, info sidebar, admission steps and edit dialog on theme tokens and Card.
+- [x] 5. `scripts/colour-tokens/` check chained into `npm run lint`, with its allow-list of 55 files not yet moved.
+- [x] 6. `CLAUDE.md`: token rule, tone names, the check, Frontend rule 6 and the review checklist colour item.
+- [x] 7. Tests: `scripts/colour-tokens/check.test.ts` (6). Screenshot harness: four more students views (family and fees steps, status confirm, readmit).
+
+### Follow-ups (not built)
+- 55 files in the other four areas still use fixed classes; each later part removes its files from the allow-list.
+- The soft-tint pills keep today's colours, and several are under 4.5:1 text contrast.
+- The fees table's Status column is cut off at 1280px on the student page (it was before; the wider Card padding cuts about 4px more).
+- A status picked from the students list navigates to the student page without confirming (open defect, not part of this change).
+
+---
+
 ## Current Feature: shadcn Sidebar block replaces the custom sidebar (2026-12-20)
 **Status**: Implemented on branch `inf/replace-the-sis-v2-sidebar-with-the-shadcn-2f7a` — awaiting review
 **Active Agent**: CODING AGENT

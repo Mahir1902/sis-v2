@@ -38,6 +38,54 @@ async function chooseClass(page) {
   await choose(page, "Select campus", "Campus 01");
 }
 
+/** Fill a text field of the open form by its label. */
+async function fill(page, label, value) {
+  await page.getByLabel(label, { exact: true }).fill(value);
+}
+
+/** A Select inside a form, found by its field label instead of an aria-label. */
+async function chooseField(page, label, optionName) {
+  await page.getByLabel(label, { exact: true }).click();
+  await page.getByRole("option", { name: optionName }).first().click();
+}
+
+/** Step 1 of the admission form, filled so Next is accepted. */
+async function fillAdmissionStepOne(page, ids) {
+  await fill(page, "Student Number *", "HS-05-99");
+  await fill(page, "Full Name *", "Nusrat Rahman");
+  await chooseField(page, "Gender *", "Female");
+  await fill(page, "Date of Birth *", "2015-03-14");
+  await fill(page, "Place of Birth *", "Dhaka, Bangladesh");
+  await fill(page, "Citizenship *", "Bangladeshi");
+  await fill(page, "Religion *", "Islam");
+  await chooseField(page, "Blood Group *", "O+");
+  await fill(page, "Birth Certificate No. *", "20150314000199");
+  await chooseField(page, "Standard Level *", "Grade 5");
+  await chooseField(page, "Academic Year *", ids.yearName);
+  await chooseField(page, "Campus *", "Campus 01");
+  await fill(page, "Present Address *", "House 12, Road 5, Dhanmondi, Dhaka");
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+}
+
+/** Step 2 of the admission form: every field is required text. */
+async function fillAdmissionStepTwo(page) {
+  const dialog = page.getByRole("dialog");
+  await dialog.getByText("Father", { exact: false }).first().waitFor();
+  for (const input of await dialog.locator("input:not([type=file])").all()) {
+    await input.fill("01700001234");
+  }
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+}
+
+/** Open the status menu of the first listed student with this status. */
+async function openStatusMenu(page, status) {
+  await page
+    .getByRole("button", { name: `Change status, currently ${status}` })
+    .first()
+    .click();
+  await page.getByRole("menu").waitFor();
+}
+
 const admin = (name, open) => ({ name, role: "admin", open });
 const teacher = (name, open) => ({ name, role: "teacher", open });
 const student = (name, open) => ({ name, role: "student", open });
@@ -53,6 +101,41 @@ export const views = [
   admin("students-add-dialog", async ({ goto, page }) => {
     await goto("/students");
     await openDialog(page, /add student/i);
+  }),
+  admin("students-add-step-family", async ({ goto, ids, page }) => {
+    await goto("/students");
+    await openDialog(page, /add student/i);
+    await fillAdmissionStepOne(page, ids);
+    await page.getByRole("button", { name: "Back", exact: true }).waitFor();
+  }),
+  admin("students-add-step-fees", async ({ goto, ids, page }) => {
+    await goto("/students");
+    await openDialog(page, /add student/i);
+    await fillAdmissionStepOne(page, ids);
+    await fillAdmissionStepTwo(page);
+    await page.getByRole("button", { name: "Complete Admission" }).waitFor();
+  }),
+  // Both dialogs are opened from the student page: its status pill carries
+  // the same menu as the list's.
+  admin("student-status-confirm-dialog", async ({ goto, ids, page }) => {
+    await goto(`/students/${ids.student}`);
+    await openStatusMenu(page, "active");
+    await page.getByRole("menuitem", { name: "suspended" }).click();
+    await page.getByRole("alertdialog").waitFor();
+  }),
+  admin("student-readmit-dialog", async ({ goto, page }) => {
+    await goto("/students");
+    await page
+      .getByRole("row")
+      .filter({ hasText: "Withdrawn" })
+      .first()
+      .getByRole("cell")
+      .first()
+      .click();
+    await page.waitForURL(/\/students\/.+/);
+    await openStatusMenu(page, "withdrawn");
+    await page.getByRole("menuitem", { name: /re-admit/i }).click();
+    await page.getByRole("dialog").waitFor();
   }),
   admin("student-tab-fees", ({ goto, ids }) =>
     goto(`/students/${ids.student}`),

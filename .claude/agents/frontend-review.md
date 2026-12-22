@@ -50,8 +50,8 @@ Run through every item below for every review. Do not skip any category.
 - [ ] Status values use lowercase strings matching DB conventions (e.g., `"active"`, not `"Active"`)
 - [ ] `feeType` values are lowercase (`"admission"`, not `"Admission"`)
 - [ ] Level codes match exact standard codes: PG, NUR, KG1, KG2, 01–12
-- [ ] Colors use brand tokens (`bg-school-green`, `text-school-yellow`) not raw hex values
-- [ ] Status badge colors follow the defined statusStyles map exactly
+- [ ] Colors use theme tokens, Badge tones and the brand tokens (`bg-school-green`, `text-school-yellow`), not raw hex values or fixed palette classes (`text-gray-500`, `bg-white`)
+- [ ] Status badges use `STUDENT_STATUS_TONE` from `lib/tones.ts` with the Badge variant of that tone
 - [ ] No magic numbers without named constants or comments
 - [ ] API endpoints, URLs, and Convex function names are not duplicated inline
 
