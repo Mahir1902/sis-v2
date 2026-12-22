@@ -53,9 +53,11 @@ interface StudentHeaderProps {
   } | null;
 }
 
-/** The square-cornered facts under the name: number, class, campus, year. */
-// Info chips sit quieter than status pills: the tone fill is thinned on the
-// light theme, where the full tint would compete with the status pill beside the name.
+/**
+ * The square-cornered facts under the name: number, class, campus, year.
+ * Their tone fill is thinned on the light theme, where the full tint would
+ * compete with the status pill beside the name.
+ */
 const chip = {
   neutral: "rounded-md bg-tone-neutral/40 px-2.5 dark:bg-tone-neutral",
   success: "rounded-md bg-tone-success/30 px-2.5 dark:bg-tone-success",
