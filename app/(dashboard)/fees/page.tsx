@@ -63,7 +63,7 @@ function FeesPageContent() {
     <div className="space-y-6">
       <PageHeader title="Fee Structures" />
 
-      <Card className="gap-0 divide-y py-0">
+      <Card className="gap-0 divide-y overflow-hidden py-0">
         {levels.map((level) => {
           const levelFees = allFees.filter(
             (f) => f.standardLevel === level._id,
@@ -80,10 +80,10 @@ function FeesPageContent() {
             >
               <Link
                 href={`/fees/${level._id}`}
-                className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4"
+                className="flex min-w-0 flex-1 flex-col gap-1.5 xl:flex-row xl:items-center xl:gap-4"
                 aria-label={`View fee structure for ${level.name}`}
               >
-                <span className="flex shrink-0 items-baseline gap-2 sm:w-52">
+                <span className="flex shrink-0 items-baseline gap-2 xl:w-52">
                   <span className="text-sm font-semibold text-foreground">
                     {level.name}
                   </span>
