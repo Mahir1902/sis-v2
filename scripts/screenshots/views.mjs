@@ -290,8 +290,14 @@ export const views = [
   admin("attendance-register-exceptions", async ({ goto, page }) => {
     await goto("/attendance");
     await chooseUnmarkedClass(page);
-    await page.getByRole("radio", { name: /^Mark .+ late$/ }).nth(0).click();
-    await page.getByRole("radio", { name: /^Mark .+ absent$/ }).nth(1).click();
+    await page
+      .getByRole("radio", { name: /^Mark .+ late$/ })
+      .nth(0)
+      .click();
+    await page
+      .getByRole("radio", { name: /^Mark .+ absent$/ })
+      .nth(1)
+      .click();
     await page.getByRole("list", { name: "Marked exceptions" }).waitFor();
   }),
   admin("attendance-today", ({ goto }) => goto("/attendance/today")),
