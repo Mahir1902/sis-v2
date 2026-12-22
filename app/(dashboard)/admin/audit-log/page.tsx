@@ -3,8 +3,11 @@
 import { useQuery } from "convex/react";
 import { format } from "date-fns";
 import { ClipboardList } from "lucide-react";
+import { PageHeader } from "@/components/PageHeader";
 import { RoleGate } from "@/components/shared/RoleGate";
 import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -24,6 +27,7 @@ import {
 import { api } from "@/convex/_generated/api";
 import type { Doc } from "@/convex/_generated/dataModel";
 import { useAuditLogFilters } from "@/hooks/use-audit-log-filters";
+import type { Tone } from "@/lib/tones";
 
 // ── Constants ────────────────────────────────────────────────────────────────
 
@@ -43,18 +47,18 @@ const ACTION_OPTIONS: { value: AuditAction; label: string }[] = [
   { value: "void", label: "Void" },
 ];
 
-const ACTION_BADGE_STYLES: Record<AuditAction, string> = {
-  create: "bg-green-400/40 text-green-700",
-  update: "bg-blue-400/40 text-blue-700",
-  delete: "bg-red-400/40 text-red-700",
-  status_change: "bg-yellow-400/40 text-yellow-700",
-  collect_payment: "bg-green-400/40 text-green-700",
-  collect_fees: "bg-emerald-400/40 text-emerald-700",
-  apply_discount: "bg-purple-400/40 text-purple-700",
-  upload: "bg-blue-400/40 text-blue-700",
-  promote: "bg-purple-400/40 text-purple-700",
-  role_change: "bg-orange-400/40 text-orange-700",
-  void: "bg-gray-400/40 text-gray-700",
+const AUDIT_ACTION_TONE: Record<AuditAction, Tone> = {
+  create: "success",
+  update: "info",
+  delete: "danger",
+  status_change: "caution",
+  collect_payment: "success",
+  collect_fees: "success",
+  apply_discount: "highlight",
+  upload: "info",
+  promote: "highlight",
+  role_change: "warning",
+  void: "neutral",
 };
 
 function formatActionLabel(action: AuditAction): string {
@@ -90,27 +94,17 @@ function AuditLogPageContent() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div>
-        <div className="flex items-center gap-3">
-          <ClipboardList className="h-6 w-6 text-school-green" />
-          <h1 className="text-2xl font-bold text-gray-900">Audit Log</h1>
-        </div>
-        <p className="text-sm text-gray-500 mt-1 ml-9">
-          Track all system activity
-        </p>
-      </div>
+      <PageHeader
+        icon={ClipboardList}
+        title="Audit Log"
+        description="Track all system activity"
+      />
 
       {/* Filters */}
-      <div className="bg-white rounded-lg border p-4">
+      <Card className="gap-0 p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="flex-1 space-y-1.5">
-            <label
-              className="text-sm font-medium text-gray-700"
-              htmlFor="action-filter"
-            >
-              Action Type
-            </label>
+            <Label htmlFor="action-filter">Action Type</Label>
             <Select value={actionFilter} onValueChange={setActionFilter}>
               <SelectTrigger
                 id="action-filter"
@@ -130,12 +124,7 @@ function AuditLogPageContent() {
           </div>
 
           <div className="flex-1 space-y-1.5">
-            <label
-              className="text-sm font-medium text-gray-700"
-              htmlFor="entity-filter"
-            >
-              Entity Type
-            </label>
+            <Label htmlFor="entity-filter">Entity Type</Label>
             <Select
               value={entityTypeFilter}
               onValueChange={setEntityTypeFilter}
@@ -157,35 +146,37 @@ function AuditLogPageContent() {
             </Select>
           </div>
         </div>
-      </div>
+      </Card>
 
       {/* Table */}
       {logs === undefined ? (
         <AuditLogSkeleton />
       ) : logs.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20 text-center bg-white rounded-lg border">
-          <ClipboardList className="h-10 w-10 text-gray-300 mb-3" />
-          <p className="text-gray-500 font-medium">No activity recorded yet</p>
-          <p className="text-sm text-gray-400 mt-1">
+        <Card className="items-center justify-center gap-0 py-20 text-center">
+          <ClipboardList className="h-10 w-10 text-muted-foreground/50 mb-3" />
+          <p className="text-muted-foreground font-medium">
+            No activity recorded yet
+          </p>
+          <p className="text-sm text-muted-foreground mt-1">
             Actions will appear here as users interact with the system
           </p>
-        </div>
+        </Card>
       ) : filteredLogs.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20 text-center bg-white rounded-lg border">
-          <ClipboardList className="h-10 w-10 text-gray-300 mb-3" />
-          <p className="text-gray-500 font-medium">
+        <Card className="items-center justify-center gap-0 py-20 text-center">
+          <ClipboardList className="h-10 w-10 text-muted-foreground/50 mb-3" />
+          <p className="text-muted-foreground font-medium">
             No logs match the selected filters
           </p>
-          <p className="text-sm text-gray-400 mt-1">
+          <p className="text-sm text-muted-foreground mt-1">
             Try adjusting your filters to see more results
           </p>
-        </div>
+        </Card>
       ) : (
-        <div className="bg-white rounded-lg border">
+        <Card className="gap-0 overflow-hidden py-0">
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
-                <TableRow className="bg-gray-50">
+                <TableRow className="bg-muted/50">
                   <TableHead className="min-w-[160px]">Timestamp</TableHead>
                   <TableHead className="min-w-[120px]">User</TableHead>
                   <TableHead className="min-w-[120px]">Action</TableHead>
@@ -196,29 +187,24 @@ function AuditLogPageContent() {
               <TableBody>
                 {filteredLogs.map((log) => (
                   <TableRow key={log._id}>
-                    <TableCell className="text-sm text-gray-600 whitespace-nowrap">
+                    <TableCell className="text-sm text-muted-foreground whitespace-nowrap">
                       {format(
                         new Date(log.timestamp),
                         "MMM dd, yyyy 'at' h:mm a",
                       )}
                     </TableCell>
-                    <TableCell className="text-sm font-medium text-gray-900">
+                    <TableCell className="text-sm font-medium text-foreground">
                       {log.userName}
                     </TableCell>
                     <TableCell>
-                      <Badge
-                        className={
-                          ACTION_BADGE_STYLES[log.action] ??
-                          "bg-gray-400/40 text-gray-700"
-                        }
-                      >
+                      <Badge variant={AUDIT_ACTION_TONE[log.action]}>
                         {formatActionLabel(log.action)}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-sm text-gray-700">
+                    <TableCell className="text-sm text-foreground">
                       {log.entityType}
                     </TableCell>
-                    <TableCell className="text-sm text-gray-600">
+                    <TableCell className="text-sm text-muted-foreground">
                       {log.description}
                     </TableCell>
                   </TableRow>
@@ -229,11 +215,11 @@ function AuditLogPageContent() {
 
           {/* Result count */}
           <div className="border-t px-4 py-2">
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-muted-foreground">
               Showing {filteredLogs.length} of {logs.length} entries
             </p>
           </div>
-        </div>
+        </Card>
       )}
     </div>
   );
@@ -243,11 +229,11 @@ function AuditLogPageContent() {
 
 function AuditLogSkeleton() {
   return (
-    <div className="bg-white rounded-lg border">
+    <Card className="gap-0 overflow-hidden py-0">
       <div className="overflow-x-auto">
         <Table>
           <TableHeader>
-            <TableRow className="bg-gray-50">
+            <TableRow className="bg-muted/50">
               <TableHead className="min-w-[160px]">Timestamp</TableHead>
               <TableHead className="min-w-[120px]">User</TableHead>
               <TableHead className="min-w-[120px]">Action</TableHead>
@@ -278,6 +264,6 @@ function AuditLogSkeleton() {
           </TableBody>
         </Table>
       </div>
-    </div>
+    </Card>
   );
 }

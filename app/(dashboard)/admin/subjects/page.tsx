@@ -7,9 +7,11 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
+import { PageHeader } from "@/components/PageHeader";
 import { RoleGate } from "@/components/shared/RoleGate";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -70,18 +72,19 @@ function SubjectsPageContent() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-900">Subjects</h1>
-        <Button onClick={() => setCreateOpen(true)}>
-          <Plus className="h-4 w-4 mr-1.5" />
-          Add Subject
-        </Button>
-      </div>
+      <PageHeader
+        title="Subjects"
+        actions={
+          <Button onClick={() => setCreateOpen(true)}>
+            <Plus className="h-4 w-4 mr-1.5" />
+            Add Subject
+          </Button>
+        }
+      />
 
       {/* Subject list */}
       {subjects === undefined ? (
-        <div className="bg-white rounded-lg border divide-y">
+        <Card className="gap-0 divide-y py-0">
           {Array.from({ length: 6 }, (_, i) => `sk-${i}`).map((key) => (
             <div key={key} className="flex items-center gap-4 p-4">
               <Skeleton className="h-5 w-48" />
@@ -89,26 +92,26 @@ function SubjectsPageContent() {
               <Skeleton className="h-6 w-10" />
             </div>
           ))}
-        </div>
+        </Card>
       ) : subjects.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20 text-center bg-white rounded-lg border">
-          <BookOpen className="h-10 w-10 text-gray-300 mb-3" />
-          <p className="text-gray-500 font-medium">No subjects yet</p>
-          <p className="text-sm text-gray-400 mt-1">
+        <Card className="items-center justify-center gap-0 py-20 text-center">
+          <BookOpen className="h-10 w-10 text-muted-foreground/50 mb-3" />
+          <p className="text-muted-foreground font-medium">No subjects yet</p>
+          <p className="text-sm text-muted-foreground mt-1">
             Add subjects to get started with the assessment system.
           </p>
           <Button onClick={() => setCreateOpen(true)} className="mt-4">
             <Plus className="h-4 w-4 mr-1.5" />
             Add Subject
           </Button>
-        </div>
+        </Card>
       ) : (
-        <div className="bg-white rounded-lg border divide-y">
+        <Card className="gap-0 divide-y py-0">
           {subjects.map((subject) => (
             <div key={subject._id} className="flex items-center gap-4 p-4">
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="font-medium text-sm text-gray-900">
+                  <span className="font-medium text-sm text-foreground">
                     {subject.name}
                   </span>
                   <Badge variant="outline" className="text-xs font-mono">
@@ -116,19 +119,13 @@ function SubjectsPageContent() {
                   </Badge>
                 </div>
                 {subject.displayOrder !== undefined && (
-                  <p className="text-xs text-gray-400 mt-0.5">
+                  <p className="text-xs text-muted-foreground mt-0.5">
                     Display order: {subject.displayOrder}
                   </p>
                 )}
               </div>
 
-              <Badge
-                className={
-                  subject.isActive
-                    ? "bg-green-100 text-green-700 border-green-200"
-                    : "bg-gray-100 text-gray-500"
-                }
-              >
+              <Badge variant={subject.isActive ? "success" : "neutral"}>
                 {subject.isActive ? "Active" : "Inactive"}
               </Badge>
 
@@ -141,12 +138,12 @@ function SubjectsPageContent() {
               />
             </div>
           ))}
-        </div>
+        </Card>
       )}
 
       {/* Summary footer */}
       {subjects && subjects.length > 0 && (
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-muted-foreground">
           {subjects.filter((s) => s.isActive).length} of {subjects.length}{" "}
           subjects active
         </p>

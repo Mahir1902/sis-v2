@@ -5,6 +5,7 @@ import { Shield, UserCheck, UserPlus, UserX } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { PageHeader } from "@/components/PageHeader";
 import { RoleGate } from "@/components/shared/RoleGate";
 import {
   AlertDialog,
@@ -18,6 +19,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
@@ -95,14 +97,10 @@ function AdminSettingsPageContent() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center gap-3">
-        <Shield className="h-6 w-6 text-school-green" />
-        <h1 className="text-2xl font-bold text-gray-900">Admin Settings</h1>
-      </div>
+      <PageHeader icon={Shield} title="Admin Settings" />
 
       {/* User management */}
-      <div className="bg-white rounded-lg border">
+      <Card className="gap-0 overflow-hidden py-0">
         <Tabs defaultValue="users">
           {/* Segmented toggle: Users ↔ Pending Invites (spec #60) */}
           <div className="px-4 py-3 border-b flex items-center justify-between gap-3">
@@ -139,14 +137,16 @@ function AdminSettingsPageContent() {
               </div>
             ) : users.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-16 text-center">
-                <Shield className="h-10 w-10 text-gray-300 mb-3" />
-                <p className="text-gray-500 font-medium">No users found</p>
+                <Shield className="h-10 w-10 text-muted-foreground/50 mb-3" />
+                <p className="text-muted-foreground font-medium">
+                  No users found
+                </p>
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <Table>
                   <TableHeader>
-                    <TableRow className="bg-gray-50">
+                    <TableRow className="bg-muted/50">
                       <TableHead>User</TableHead>
                       <TableHead>Access</TableHead>
                       <TableHead className="text-right">Actions</TableHead>
@@ -158,16 +158,16 @@ function AdminSettingsPageContent() {
                         key={user._id}
                         className={
                           user._id === accessAccount?._id
-                            ? "bg-green-50/50"
+                            ? "bg-primary/5"
                             : undefined
                         }
                       >
                         <TableCell>
                           <div>
-                            <p className="font-medium text-sm text-gray-900">
+                            <p className="font-medium text-sm text-foreground">
                               {user.name}
                             </p>
-                            <p className="text-xs text-gray-500">
+                            <p className="text-xs text-muted-foreground">
                               {user.email}
                             </p>
                           </div>
@@ -191,7 +191,7 @@ function AdminSettingsPageContent() {
                                 size="sm"
                                 variant="outline"
                                 aria-label={`Deactivate ${user.name}`}
-                                className="text-red-500 hover:bg-red-50 hover:text-red-600 border-red-200 h-8"
+                                className="h-8 border-destructive/30 text-destructive hover:bg-destructive/10 hover:text-destructive"
                                 onClick={() => setDeactivateId(user._id)}
                               >
                                 <UserX className="h-3.5 w-3.5 mr-1" />
@@ -202,7 +202,7 @@ function AdminSettingsPageContent() {
                                 size="sm"
                                 variant="outline"
                                 aria-label={`Reactivate ${user.name}`}
-                                className="text-green-600 hover:bg-green-50 border-green-200 h-8"
+                                className="h-8 border-tone-success text-tone-success-foreground hover:bg-tone-success/30 hover:text-tone-success-foreground"
                                 onClick={() => handleReactivate(user._id)}
                               >
                                 <UserCheck className="h-3.5 w-3.5 mr-1" />
@@ -223,7 +223,7 @@ function AdminSettingsPageContent() {
             <PendingInvitesTable invites={invites} />
           </TabsContent>
         </Tabs>
-      </div>
+      </Card>
 
       <ManageAccessSheet
         account={accessAccount}
@@ -248,10 +248,7 @@ function AdminSettingsPageContent() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={handleDeactivate}
-              className="bg-red-500 hover:bg-red-600 text-white"
-            >
+            <AlertDialogAction variant="destructive" onClick={handleDeactivate}>
               Deactivate
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -271,20 +268,20 @@ function AccessSummary({ user }: { user: AccessAccount }) {
         {user.role}
       </Badge>
       {user.role === "teacher" && extras > 0 && (
-        <span className="text-xs text-gray-600">+ {extras} extra</span>
+        <span className="text-xs text-muted-foreground">+ {extras} extra</span>
       )}
       {user.role === "student" &&
         (user.linkedStudent ? (
-          <span className="text-xs text-gray-600">
+          <span className="text-xs text-muted-foreground">
             {user.linkedStudent.studentFullName} ·{" "}
             {user.linkedStudent.studentNumber}
           </span>
         ) : (
-          <span className="text-xs text-amber-700">Needs a student</span>
+          <span className="text-xs text-tone-caution-foreground">
+            Needs a student
+          </span>
         ))}
-      {!user.isActive && (
-        <Badge className="bg-gray-100 text-gray-500">Inactive</Badge>
-      )}
+      {!user.isActive && <Badge variant="neutral">Inactive</Badge>}
     </div>
   );
 }

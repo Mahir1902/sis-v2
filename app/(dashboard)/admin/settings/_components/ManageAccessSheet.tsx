@@ -108,7 +108,7 @@ function AccessForm({
 
         <div className="flex-1 space-y-5 overflow-y-auto px-4 pb-4">
           {!account.isActive && (
-            <p className="rounded-md border bg-gray-50 p-3 text-xs text-gray-600">
+            <p className="rounded-md border bg-muted p-3 text-xs text-muted-foreground">
               This account is deactivated, so nothing here applies until it is
               reactivated. A teacher&apos;s extra features are kept and come
               back with the account.
@@ -162,7 +162,7 @@ function AccessForm({
                   <FormLabel>Linked student</FormLabel>
                   <ErrorBoundary
                     fallback={
-                      <p role="alert" className="text-sm text-red-600">
+                      <p role="alert" className="text-sm text-destructive">
                         Couldn&apos;t load the student list. Close this sheet
                         and try again.
                       </p>
@@ -192,7 +192,7 @@ function AccessForm({
                     <p id={extrasHeadingId} className="text-sm font-medium">
                       Extra features
                     </p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-muted-foreground">
                       On top of the teacher role. Each one appears in their
                       sidebar.
                     </p>
@@ -219,7 +219,7 @@ function AccessForm({
                             </Label>
                             <p
                               id={`grant-${capability}-about`}
-                              className="text-xs text-gray-500"
+                              className="text-xs text-muted-foreground"
                             >
                               {feature.description}
                             </p>
@@ -251,7 +251,7 @@ function AccessForm({
           {changedElsewhere && (
             <div
               role="alert"
-              className="flex items-center gap-3 rounded-md border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900"
+              className="flex items-center gap-3 rounded-md border border-tone-caution bg-tone-caution/30 p-3 text-xs text-tone-caution-foreground"
             >
               <p className="flex-1">
                 Someone else changed this account while it was open here. Reload
@@ -271,7 +271,7 @@ function AccessForm({
           {droppedGrantCount > 0 && (
             <div
               role="alert"
-              className="flex gap-2 rounded-md border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900"
+              className="flex gap-2 rounded-md border border-tone-caution bg-tone-caution/30 p-3 text-xs text-tone-caution-foreground"
             >
               <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" />
               <p>

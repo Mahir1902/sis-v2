@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
+import { PageHeader } from "@/components/PageHeader";
 import { RoleGate } from "@/components/shared/RoleGate";
 import {
   AlertDialog,
@@ -20,6 +21,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
@@ -36,10 +38,12 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
   SelectItem,
+  SelectSeparator,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
@@ -238,30 +242,18 @@ function PromotionsPageContent() {
   // ── Render ──────────────────────────────────────────────────────────────
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div>
-        <div className="flex items-center gap-3">
-          <ArrowUpCircle className="h-6 w-6 text-school-green" />
-          <h1 className="text-2xl font-bold text-gray-900">
-            Student Promotion
-          </h1>
-        </div>
-        <p className="text-sm text-gray-500 mt-1 ml-9">
-          Promote students to the next grade level
-        </p>
-      </div>
+      <PageHeader
+        icon={ArrowUpCircle}
+        title="Student Promotion"
+        description="Promote students to the next grade level"
+      />
 
       {/* Filter Bar */}
-      <div className="bg-white rounded-lg border p-4">
+      <Card className="gap-0 p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
           {/* Source Academic Year */}
           <div className="flex-1 space-y-1.5">
-            <label
-              className="text-sm font-medium text-gray-700"
-              htmlFor="source-year"
-            >
-              Source Academic Year
-            </label>
+            <Label htmlFor="source-year">Source Academic Year</Label>
             <Select
               value={selectedSourceYearId}
               onValueChange={(v) => {
@@ -288,12 +280,7 @@ function PromotionsPageContent() {
 
           {/* Target Academic Year */}
           <div className="flex-1 space-y-1.5">
-            <label
-              className="text-sm font-medium text-gray-700"
-              htmlFor="target-year"
-            >
-              Target Academic Year
-            </label>
+            <Label htmlFor="target-year">Target Academic Year</Label>
             <Select
               value={selectedTargetYearId}
               onValueChange={setSelectedTargetYearId}
@@ -315,10 +302,12 @@ function PromotionsPageContent() {
                   ))}
                 {canCreateYear && (
                   <>
-                    <div className="border-t my-1" />
-                    <button
+                    <SelectSeparator />
+                    <Button
                       type="button"
-                      className="flex w-full items-center gap-2 px-2 py-1.5 text-sm cursor-pointer rounded-sm hover:bg-gray-100 text-school-green"
+                      variant="ghost"
+                      size="sm"
+                      className="w-full justify-start rounded-sm px-2 font-normal text-school-green hover:text-school-green"
                       onMouseDown={(e) => {
                         e.preventDefault();
                         setCreateYearOpen(true);
@@ -327,7 +316,7 @@ function PromotionsPageContent() {
                     >
                       <Plus className="h-4 w-4" />
                       New Academic Year
-                    </button>
+                    </Button>
                   </>
                 )}
               </SelectContent>
@@ -336,12 +325,7 @@ function PromotionsPageContent() {
 
           {/* Grade Level */}
           <div className="flex-1 space-y-1.5">
-            <label
-              className="text-sm font-medium text-gray-700"
-              htmlFor="grade-level"
-            >
-              Grade Level
-            </label>
+            <Label htmlFor="grade-level">Grade Level</Label>
             <Select value={selectedLevelId} onValueChange={setSelectedLevelId}>
               <SelectTrigger id="grade-level" aria-label="Select grade level">
                 <SelectValue placeholder="Select grade level" />
@@ -358,12 +342,7 @@ function PromotionsPageContent() {
 
           {/* Campus */}
           <div className="flex-1 space-y-1.5">
-            <label
-              className="text-sm font-medium text-gray-700"
-              htmlFor="promotion-campus"
-            >
-              Campus
-            </label>
+            <Label htmlFor="promotion-campus">Campus</Label>
             <Select
               value={selectedCampusId}
               onValueChange={setSelectedCampusId}
@@ -381,13 +360,13 @@ function PromotionsPageContent() {
             </Select>
           </div>
         </div>
-      </div>
+      </Card>
 
       {/* No target year warning */}
       {years &&
         years.filter((y) => y._id !== selectedSourceYearId).length === 0 &&
         selectedSourceYearId && (
-          <div className="flex items-center gap-2 bg-yellow-50 border border-yellow-200 rounded-lg p-3 text-sm text-yellow-800">
+          <div className="flex items-center gap-2 rounded-lg border border-tone-caution bg-tone-caution/30 p-3 text-sm text-tone-caution-foreground">
             <AlertTriangle className="h-4 w-4 flex-shrink-0" />
             <span>No target year available.</span>
             {canCreateYear && (
@@ -405,18 +384,18 @@ function PromotionsPageContent() {
 
       {/* Content Area */}
       {!filtersSelected ? (
-        <div className="flex flex-col items-center justify-center py-20 text-center bg-white rounded-lg border">
-          <ArrowUpCircle className="h-10 w-10 text-gray-300 mb-3" />
-          <p className="text-gray-500 font-medium">
+        <Card className="items-center justify-center gap-0 px-4 py-20 text-center">
+          <ArrowUpCircle className="h-10 w-10 text-muted-foreground/50 mb-3" />
+          <p className="text-muted-foreground font-medium">
             Select a source year, grade level and campus to view students
           </p>
-        </div>
+        </Card>
       ) : candidates === undefined ? (
-        <div className="bg-white rounded-lg border">
+        <Card className="gap-0 overflow-hidden py-0">
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
-                <TableRow className="bg-gray-50">
+                <TableRow className="bg-muted/50">
                   <TableHead className="w-12">#</TableHead>
                   <TableHead>Student</TableHead>
                   <TableHead>Current Level</TableHead>
@@ -450,23 +429,23 @@ function PromotionsPageContent() {
               </TableBody>
             </Table>
           </div>
-        </div>
+        </Card>
       ) : candidates.filter(isNonNull).length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20 text-center bg-white rounded-lg border">
-          <Users className="h-10 w-10 text-gray-300 mb-3" />
-          <p className="text-gray-500 font-medium">
+        <Card className="items-center justify-center gap-0 px-4 py-20 text-center">
+          <Users className="h-10 w-10 text-muted-foreground/50 mb-3" />
+          <p className="text-muted-foreground font-medium">
             No active students in {getLevelName(selectedLevelId)} for{" "}
             {getYearName(selectedSourceYearId)}
           </p>
-        </div>
+        </Card>
       ) : (
         <>
           {/* Data Table */}
-          <div className="bg-white rounded-lg border">
+          <Card className="gap-0 overflow-hidden py-0">
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
-                  <TableRow className="bg-gray-50">
+                  <TableRow className="bg-muted/50">
                     <TableHead className="w-12">#</TableHead>
                     <TableHead>Student</TableHead>
                     <TableHead>Current Level</TableHead>
@@ -477,25 +456,25 @@ function PromotionsPageContent() {
                 <TableBody>
                   {candidates.filter(isNonNull).map((candidate, index) => (
                     <TableRow key={candidate.enrollmentId}>
-                      <TableCell className="text-sm text-gray-500">
+                      <TableCell className="text-sm text-muted-foreground">
                         {index + 1}
                       </TableCell>
                       <TableCell>
                         <div>
-                          <p className="font-medium text-sm text-gray-900">
+                          <p className="font-medium text-sm text-foreground">
                             {candidate.studentName}
                           </p>
-                          <p className="text-xs text-gray-500">
+                          <p className="text-xs text-muted-foreground">
                             {candidate.studentNumber}
                           </p>
                         </div>
                       </TableCell>
-                      <TableCell className="text-sm text-gray-700">
+                      <TableCell className="text-sm text-foreground">
                         {candidate.currentLevelName}
                       </TableCell>
-                      <TableCell className="text-sm text-gray-700">
+                      <TableCell className="text-sm text-foreground">
                         {candidate.isGraduationCandidate ? (
-                          <span className="text-gray-400">
+                          <span className="text-muted-foreground">
                             N/A (Graduation)
                           </span>
                         ) : (
@@ -544,20 +523,14 @@ function PromotionsPageContent() {
                 </TableBody>
               </Table>
             </div>
-          </div>
+          </Card>
 
           {/* Summary Bar */}
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-white rounded-lg border p-4">
+          <Card className="gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge className="bg-green-400/40 text-green-700">
-                {summary.promote} promote
-              </Badge>
-              <Badge className="bg-yellow-400/40 text-yellow-700">
-                {summary.holdBack} hold back
-              </Badge>
-              <Badge className="bg-purple-400/40 text-purple-700">
-                {summary.graduate} graduate
-              </Badge>
+              <Badge variant="success">{summary.promote} promote</Badge>
+              <Badge variant="caution">{summary.holdBack} hold back</Badge>
+              <Badge variant="highlight">{summary.graduate} graduate</Badge>
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -570,12 +543,12 @@ function PromotionsPageContent() {
                   }
                   aria-label="Auto-assign fees for new academic year"
                 />
-                <label
+                <Label
                   htmlFor="auto-fees"
-                  className="text-sm text-gray-700 cursor-pointer select-none"
+                  className="cursor-pointer font-normal"
                 >
                   Auto-assign fees for new academic year
-                </label>
+                </Label>
               </div>
 
               <Button
@@ -592,7 +565,7 @@ function PromotionsPageContent() {
                 Confirm Promotion
               </Button>
             </div>
-          </div>
+          </Card>
         </>
       )}
 
@@ -601,7 +574,7 @@ function PromotionsPageContent() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle className="flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5 text-yellow-500" />
+              <AlertTriangle className="h-5 w-5 text-tone-caution-foreground" />
               Confirm Student Promotion
             </AlertDialogTitle>
             <AlertDialogDescription asChild>
@@ -612,7 +585,7 @@ function PromotionsPageContent() {
                   {summary.graduate} graduated.
                 </p>
                 {autoAssignFees && (
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-muted-foreground">
                     Fee structures will be automatically assigned for the target
                     academic year.
                   </p>

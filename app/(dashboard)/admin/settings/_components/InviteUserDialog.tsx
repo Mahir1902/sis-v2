@@ -228,6 +228,11 @@ export function InviteUserDialog({
  * ponytail: deep-link into the Pending Invites tab lands with #53; closing here
  * is the honest action until that tab exists.
  */
+// A link Button that sits inside a sentence: it wraps with the text and takes
+// the alert's colour instead of the button's own height, padding and green.
+const INLINE_LINK =
+  "inline h-auto p-0 font-medium whitespace-normal text-current underline";
+
 function GuardAlert({
   guard,
   onAction,
@@ -237,41 +242,43 @@ function GuardAlert({
 }) {
   if (guard.code === "ACCOUNT_EXISTS") {
     return (
-      <div className="flex gap-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+      <div className="flex gap-3 rounded-lg border border-tone-caution bg-tone-caution/30 p-3 text-sm text-tone-caution-foreground">
         <TriangleAlert className="h-4 w-4 mt-0.5 shrink-0" />
         <div>
           <p className="font-medium">
             An account already exists for {guard.email}
           </p>
-          <p className="text-amber-800">
+          <p>
             Active or deactivated — inviting again would create a duplicate.{" "}
-            <button
+            <Button
               type="button"
+              variant="link"
               onClick={onAction}
-              className="underline font-medium"
+              className={INLINE_LINK}
             >
               Reactivate them from the Users list →
-            </button>
+            </Button>
           </p>
         </div>
       </div>
     );
   }
   return (
-    <div className="flex gap-3 rounded-lg border border-blue-300 bg-blue-50 p-3 text-sm text-blue-900">
+    <div className="flex gap-3 rounded-lg border border-tone-info bg-tone-info/30 p-3 text-sm text-tone-info-foreground">
       <Mail className="h-4 w-4 mt-0.5 shrink-0" />
       <div>
         <p className="font-medium">
           A pending invite already exists for {guard.email}
         </p>
-        <p className="text-blue-800">
-          <button
+        <p>
+          <Button
             type="button"
+            variant="link"
             onClick={onAction}
-            className="underline font-medium"
+            className={INLINE_LINK}
           >
             Manage it in Pending Invites →
-          </button>{" "}
+          </Button>{" "}
           to copy the link again, regenerate, or revoke it.
         </p>
       </div>
@@ -311,7 +318,7 @@ function InviteReveal({
         </DialogDescription>
       </DialogHeader>
 
-      <div className="flex items-center gap-2 text-green-700">
+      <div className="flex items-center gap-2 text-tone-success-foreground">
         <Check className="h-4 w-4" />
         <span className="text-sm font-medium">Invite created</span>
       </div>
@@ -337,7 +344,7 @@ function InviteReveal({
           {copied ? "Copied" : "Copy"}
         </Button>
       </div>
-      <p className="text-xs text-gray-500">
+      <p className="text-xs text-muted-foreground">
         No email is sent — deliver this link yourself (WhatsApp, SMS, in
         person).
       </p>

@@ -89,7 +89,7 @@ export function PendingInvitesTable({
     <div className="overflow-x-auto">
       <Table>
         <TableHeader>
-          <TableRow className="bg-gray-50">
+          <TableRow className="bg-muted/50">
             <TableHead>Invitee</TableHead>
             <TableHead>Role</TableHead>
             <TableHead>Invited by</TableHead>
@@ -106,15 +106,17 @@ export function PendingInvitesTable({
                 className={revoked ? "opacity-60" : ""}
               >
                 <TableCell>
-                  <p className="font-medium text-sm text-gray-900">
+                  <p className="font-medium text-sm text-foreground">
                     {invite.name}
                   </p>
-                  <p className="text-xs text-gray-500">{invite.email}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {invite.email}
+                  </p>
                 </TableCell>
-                <TableCell className="text-sm text-gray-700 capitalize">
+                <TableCell className="text-sm text-foreground capitalize">
                   {invite.role}
                 </TableCell>
-                <TableCell className="text-sm text-gray-500">
+                <TableCell className="text-sm text-muted-foreground">
                   {invite.invitedByName}
                 </TableCell>
                 <TableCell>
@@ -153,31 +155,19 @@ function inviteErrorMessage(err: unknown): string {
 
 function StatusBadge({ invite }: { invite: InviteRow }) {
   if (invite.displayStatus === "revoked") {
-    return (
-      <Badge className="bg-gray-100 text-gray-500 border-gray-200">
-        Revoked
-      </Badge>
-    );
+    return <Badge variant="neutral">Revoked</Badge>;
   }
   if (invite.displayStatus === "expired") {
-    return (
-      <Badge className="bg-red-100 text-red-700 border-red-200">Expired</Badge>
-    );
+    return <Badge variant="danger">Expired</Badge>;
   }
-  // valid — green, or amber under 48h left
+  // valid — success, or caution under 48h left
   const soon = isExpiringSoon(invite.expiresAt, Date.now());
   return (
     <div className="flex flex-col gap-0.5">
-      <Badge
-        className={
-          soon
-            ? "bg-amber-100 text-amber-700 border-amber-200 w-fit"
-            : "bg-green-100 text-green-700 border-green-200 w-fit"
-        }
+      <Badge variant={soon ? "caution" : "success"}>Pending</Badge>
+      <span
+        className={`text-xs ${soon ? "text-tone-caution-foreground" : "text-muted-foreground"}`}
       >
-        Pending
-      </Badge>
-      <span className={`text-xs ${soon ? "text-amber-600" : "text-gray-400"}`}>
         expires {formatInviteCountdown(invite.expiresAt, Date.now())}
       </span>
     </div>
@@ -200,7 +190,9 @@ function InviteActions({
   onRevoke: () => void;
 }) {
   if (invite.displayStatus === "revoked") {
-    return <span className="text-xs text-gray-400 italic">No actions</span>;
+    return (
+      <span className="text-xs text-muted-foreground italic">No actions</span>
+    );
   }
 
   // Copy is hidden when expired — the link is dead; regenerate first.
@@ -234,7 +226,7 @@ function InviteActions({
       <Button
         size="sm"
         variant="outline"
-        className="h-8 text-red-500 hover:bg-red-50 hover:text-red-600 border-red-200"
+        className="h-8 border-destructive/30 text-destructive hover:bg-destructive/10 hover:text-destructive"
         disabled={busy}
         aria-label={`Revoke invite for ${invite.name}`}
         onClick={onRevoke}
@@ -266,9 +258,9 @@ function InvitesLoading() {
 function InvitesEmpty() {
   return (
     <div className="flex flex-col items-center justify-center py-14 text-center">
-      <Inbox className="h-10 w-10 text-gray-300 mb-3" />
-      <p className="text-gray-500 font-medium">No pending invites</p>
-      <p className="text-sm text-gray-400 mt-1 max-w-sm">
+      <Inbox className="h-10 w-10 text-muted-foreground/50 mb-3" />
+      <p className="text-muted-foreground font-medium">No pending invites</p>
+      <p className="text-sm text-muted-foreground mt-1 max-w-sm">
         Invited staff appear here until they accept. Use “Invite user” to create
         one.
       </p>

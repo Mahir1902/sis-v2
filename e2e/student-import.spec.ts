@@ -63,9 +63,12 @@ async function signIn(page: Page, email: string, password: string) {
   await expect(page).toHaveURL(/\/students/, { timeout: 20000 });
 }
 
-/** A filter chip renders `${label} ${count}` — the preview's counts on screen. */
+/**
+ * A filter chip renders `${label} ${count}` — the preview's counts on screen.
+ * The chips are a single-select group, so each one is a radio.
+ */
 const chip = (page: Page, label: string, count: number) =>
-  page.getByRole("button", { name: `${label} ${count}`, exact: true });
+  page.getByRole("radio", { name: `${label} ${count}`, exact: true });
 
 test.describe("Excel student import (end-to-end)", () => {
   test("admin uploads the sample file, downloads the issues CSV, and commits it", async ({
