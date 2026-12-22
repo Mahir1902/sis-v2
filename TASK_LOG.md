@@ -23,12 +23,11 @@ used fixed palette classes. They now use theme tokens, Badge tones, `PageHeader`
 - [x] 2a. `/fees` lists the levels as equal rows in one `Card` instead of a grid of boxes, so levels with fee type pills no longer make uneven heights.
 - [x] 3. Receipts list, filters and receipt page chrome; transaction log page, columns, filters and session sheet.
 - [x] 4. Student page: `FeesTab`, `FeeDetailDialog`, `CollectFeesDialog`, `AssignFeeDialog`.
-- [x] 5. 15 files removed from `scripts/colour-tokens/allowlist.mjs` (40 left).
+- [x] 5. 15 files removed from `scripts/colour-tokens/allowlist.mjs` (24 left once the attendance and shared part's 16 are out too).
 - [x] 6. Screenshot harness: six more views (fee detail, apply discount, delete fee, edit fee type, deactivate fee type, session sheet).
 
 ### Follow-ups (not built)
 - The Transaction Log title no longer has its green receipt icon; `PageHeader` has no icon slot.
-- `components/DataTable.tsx` (receipts and transactions tables) moves with the shared part.
 
 ---
 
