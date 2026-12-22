@@ -103,7 +103,7 @@ function AdminSettingsPageContent() {
       <Card className="gap-0 overflow-hidden py-0">
         <Tabs defaultValue="users">
           {/* Segmented toggle: Users ↔ Pending Invites (spec #60) */}
-          <div className="px-4 py-3 border-b flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
             <TabsList>
               <TabsTrigger value="users">Users</TabsTrigger>
               <TabsTrigger value="invites" className="gap-1.5">
