@@ -89,6 +89,22 @@ async function openStatusMenu(page, status) {
 const admin = (name, open) => ({ name, role: "admin", open });
 const teacher = (name, open) => ({ name, role: "teacher", open });
 const student = (name, open) => ({ name, role: "student", open });
+/** No session: the public pages a person sees before signing in. */
+const signedOut = (name, open) => ({ name, role: "signedOut", open });
+
+const DAY_MS = 86_400_000;
+/** The school's calendar day (Dhaka, UTC+6) shifted by whole days. */
+function schoolDay(daysFromToday) {
+  return new Date(Date.now() + 6 * 3_600_000 + daysFromToday * DAY_MS)
+    .toISOString()
+    .slice(0, 10);
+}
+
+/** The seed leaves Grade 8's register for today unmarked. */
+async function chooseUnmarkedClass(page) {
+  await choose(page, "Select class", /Grade 8/);
+  await choose(page, "Select campus", "Campus 01");
+}
 
 export const views = [
   // ── Admin: overview and students ──────────────────────────────────────────
@@ -98,6 +114,11 @@ export const views = [
     await page.goto("/dashboard");
   }),
   admin("students-list", ({ goto }) => goto("/students")),
+  admin("students-list-no-results", async ({ goto, page }) => {
+    await goto("/students");
+    await page.getByPlaceholder("Search students…").fill("zzzz");
+    await page.getByText("No results found").waitFor();
+  }),
   admin("students-add-dialog", async ({ goto, page }) => {
     await goto("/students");
     await openDialog(page, /add student/i);
@@ -262,6 +283,17 @@ export const views = [
     await goto("/attendance");
     await chooseClass(page);
   }),
+  admin("attendance-register-unmarked", async ({ goto, page }) => {
+    await goto("/attendance");
+    await chooseUnmarkedClass(page);
+  }),
+  admin("attendance-register-exceptions", async ({ goto, page }) => {
+    await goto("/attendance");
+    await chooseUnmarkedClass(page);
+    await page.getByRole("radio", { name: /^Mark .+ late$/ }).nth(0).click();
+    await page.getByRole("radio", { name: /^Mark .+ absent$/ }).nth(1).click();
+    await page.getByRole("list", { name: "Marked exceptions" }).waitFor();
+  }),
   admin("attendance-today", ({ goto }) => goto("/attendance/today")),
   admin("attendance-report", async ({ goto, page }) => {
     await goto("/attendance/report");
@@ -277,7 +309,18 @@ export const views = [
     await goto("/attendance");
     await chooseClass(page);
   }),
+  // A teacher may correct the last 14 days only; an older day opens locked.
+  teacher("teacher-attendance-register-locked", async ({ goto, page }) => {
+    await goto("/attendance");
+    await chooseClass(page);
+    await page.getByLabel("Attendance date").fill(schoolDay(-30));
+    await page.getByText(/outside the\s+correction window/).waitFor();
+  }),
   teacher("teacher-attendance-today", ({ goto }) => goto("/attendance/today")),
+  teacher("teacher-access-denied", async ({ goto, page }) => {
+    await goto("/admin/settings");
+    await page.getByRole("heading", { name: "Access Denied" }).waitFor();
+  }),
 
   // ── Student account ───────────────────────────────────────────────────────
   student("student-own-fees", ({ goto, ids }) =>
@@ -287,6 +330,24 @@ export const views = [
     await goto(`/students/${ids.student}`);
     await openTab(page, /^grades/i);
   }),
+
+  // ── Signed out ────────────────────────────────────────────────────────────
+  signedOut("login", ({ goto }) => goto("/login")),
+  signedOut("invite-valid", async ({ goto, page }) => {
+    await goto("/invite/harness-pending-teacher");
+    await page.getByRole("button", { name: "Create account" }).waitFor();
+  }),
+  ...[
+    ["invite-expired", "harness-expired-teacher", "This invite has expired"],
+    ["invite-used", "harness-accepted-teacher", "already been used"],
+    ["invite-revoked", "harness-revoked-admin", "no longer active"],
+    ["invite-invalid", "harness-no-such-invite", "isn't valid"],
+  ].map(([name, token, heading]) =>
+    signedOut(name, async ({ goto, page }) => {
+      await goto(`/invite/${token}`);
+      await page.getByRole("heading", { name: new RegExp(heading) }).waitFor();
+    }),
+  ),
 ];
 
 /** Shot under `emulateMedia({ media: "print" })`, at the desktop size only. */
