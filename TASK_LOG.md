@@ -18,7 +18,7 @@ used fixed palette classes. They now use theme tokens, Badge tones, `PageHeader`
 - Concern: red and green confirm buttons lose their meaning → Mitigation: destructive confirms use `variant="destructive"`; the reactivate confirm is the plain primary button, which is school green.
 
 ### Sub-tasks
-- [x] 1. `lib/tones.ts`: fee status, receipt status, session status, payment mode and fee type tone maps; `lib/transactionLogUtils.ts` `getSessionStatusTone` and `getPaymentModeTone` replace `getStatusBadgeStyle`.
+- [x] 1. `lib/tones.ts`: fee status, receipt status, session status, payment mode and fee type tone maps; their key types come from the schema and the fee type list; `getStatusBadgeStyle` is gone from `lib/transactionLogUtils.ts`.
 - [x] 2. Fee structures (`/fees`, `/fees/[levelId]`) and `/student-fees`: `PageHeader`, `Card`, tokens and tone Badges.
 - [x] 3. Receipts list, filters and receipt page chrome; transaction log page, columns, filters and session sheet.
 - [x] 4. Student page: `FeesTab`, `FeeDetailDialog`, `CollectFeesDialog`, `AssignFeeDialog`.
