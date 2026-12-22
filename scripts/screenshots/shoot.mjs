@@ -19,6 +19,7 @@ const ACCOUNTS = {
   admin: "admin@harness.test",
   teacher: "teacher@harness.test",
   student: "student@harness.test",
+  deactivated: "former.teacher@harness.test",
 };
 
 const baseURL = requiredEnv("SIS_SHOT_BASE_URL");
@@ -106,7 +107,7 @@ async function main() {
   const sessions = {};
   const results = [];
   try {
-    for (const role of ["admin", "teacher", "student"]) {
+    for (const role of Object.keys(ACCOUNTS)) {
       sessions[role] = await signIn(browser, role);
     }
     sessions.signedOut = await openContext(browser);

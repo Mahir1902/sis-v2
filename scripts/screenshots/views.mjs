@@ -89,6 +89,8 @@ async function openStatusMenu(page, status) {
 const admin = (name, open) => ({ name, role: "admin", open });
 const teacher = (name, open) => ({ name, role: "teacher", open });
 const student = (name, open) => ({ name, role: "student", open });
+/** An account an administrator has switched off. */
+const deactivated = (name, open) => ({ name, role: "deactivated", open });
 /** No session: the public pages a person sees before signing in. */
 const signedOut = (name, open) => ({ name, role: "signedOut", open });
 
@@ -327,6 +329,28 @@ export const views = [
     await goto("/admin/settings");
     await page.getByRole("heading", { name: "Access Denied" }).waitFor();
   }),
+  // A remembered class that no longer exists makes the register's query
+  // throw, which its section's ErrorBoundary catches.
+  teacher("teacher-attendance-section-error", async ({ goto, page }) => {
+    await goto("/dashboard");
+    await page.evaluate(() =>
+      localStorage.setItem(
+        "attendance.lastClass",
+        JSON.stringify({ campus: "gone", standardLevelId: "gone" }),
+      ),
+    );
+    try {
+      await goto("/attendance");
+      await page
+        .getByText("An unexpected error occurred in this section.")
+        .waitFor();
+    } finally {
+      // The teacher's session is shared with the views after this one.
+      await page.evaluate(() =>
+        localStorage.removeItem("attendance.lastClass"),
+      );
+    }
+  }),
 
   // ── Student account ───────────────────────────────────────────────────────
   student("student-own-fees", ({ goto, ids }) =>
@@ -336,6 +360,8 @@ export const views = [
     await goto(`/students/${ids.student}`);
     await openTab(page, /^grades/i);
   }),
+  // ── Deactivated account ───────────────────────────────────────────────────
+  deactivated("deactivated-account", ({ goto }) => goto("/dashboard")),
 
   // ── Signed out ────────────────────────────────────────────────────────────
   signedOut("login", ({ goto }) => goto("/login")),

@@ -39,10 +39,10 @@ What it does, in order:
    attendance, assessments and marks, invites, audit rows, and an admin, a
    teacher and a student account with a random password.
 3. Builds the app against that backend and serves it on port 3100.
-4. Signs in as each role with Playwright and saves every view named in
-   `scripts/screenshots/views.mjs` at 375x812 and 1280x800, opened dialogs and
-   student-page tabs included, plus the sign-in and invite pages with no
-   session and the receipt under print media.
+4. Signs in as each role, and as a deactivated account, with Playwright and
+   saves every view named in `scripts/screenshots/views.mjs` at 375x812 and
+   1280x800, opened dialogs and student-page tabs included, plus the sign-in
+   and invite pages with no session and the receipt under print media.
 5. Stops the backend and the server.
 
 Pictures go to `~/sis-v2-screenshots/<branch>-<commit>/<theme>/`, with a
