@@ -124,8 +124,10 @@ export function AcademicHistoryTab({ studentId }: AcademicHistoryTabProps) {
   ) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <p className="text-lg font-medium text-gray-700">No Academic History</p>
-        <p className="text-sm text-gray-400 mt-1">
+        <p className="text-lg font-medium text-foreground">
+          No Academic History
+        </p>
+        <p className="text-sm text-muted-foreground mt-1">
           Enrollment history will appear here once the student is enrolled.
         </p>
       </div>
@@ -251,7 +253,7 @@ function AcademicHistoryContent({
     <div className="space-y-6">
       {/* Semester toggle */}
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">
+        <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide">
           This term
         </h2>
         <fieldset className="inline-flex rounded-lg border p-0.5">
@@ -267,8 +269,8 @@ function AcademicHistoryContent({
               onClick={() => onSemesterChange(s)}
               className={
                 semester === s
-                  ? "bg-school-green text-white hover:bg-school-green/90 hover:text-white"
-                  : "text-gray-600"
+                  ? "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground"
+                  : "text-muted-foreground"
               }
             >
               Sem {s}
@@ -352,17 +354,17 @@ function AcademicHistoryContent({
             <AccordionItem
               key={enrollment._id}
               value={enrollment._id}
-              className={`border rounded-lg overflow-hidden ${isCurrent ? "border-school-green" : "border-gray-200"}`}
+              className={`border rounded-lg overflow-hidden ${isCurrent ? "border-school-green" : "border-border"}`}
             >
-              <AccordionTrigger className="px-4 py-3 hover:no-underline hover:bg-gray-50 [&[data-state=open]]:bg-gray-50">
+              <AccordionTrigger className="px-4 py-3 hover:no-underline hover:bg-muted/50 [&[data-state=open]]:bg-muted/50">
                 <div className="flex items-center gap-3 text-left w-full">
                   <div className="flex-1">
-                    <span className="font-medium text-sm text-gray-900">
+                    <span className="font-medium text-sm text-foreground">
                       {enrollment.academicYearDoc?.name} &bull;{" "}
                       {enrollment.standardLevelDoc?.name}
                     </span>
                     {enrollment.section && (
-                      <span className="text-xs text-gray-500 ml-2">
+                      <span className="text-xs text-muted-foreground ml-2">
                         Section {enrollment.section}
                       </span>
                     )}
@@ -374,7 +376,7 @@ function AcademicHistoryContent({
                       </Badge>
                     )}
                     {overallAvg !== null && (
-                      <span className="text-sm font-semibold text-gray-700">
+                      <span className="text-sm font-semibold text-foreground">
                         {overallAvg.toFixed(1)}%
                       </span>
                     )}
@@ -430,7 +432,7 @@ function EnrollmentPerformanceCard({
 
   if (allGrades.length === 0) {
     return (
-      <p className="text-sm text-gray-400 py-2">
+      <p className="text-sm text-muted-foreground py-2">
         No grade data for this enrollment.
       </p>
     );
@@ -452,22 +454,30 @@ function EnrollmentPerformanceCard({
       {/* Semester averages */}
       <div className="flex flex-wrap gap-4 text-sm">
         {sem1Avg !== null && (
-          <div className="bg-gray-50 rounded px-3 py-2">
-            <p className="text-xs text-gray-500 font-medium">Semester 1</p>
-            <p className="font-semibold text-gray-900">{sem1Avg.toFixed(1)}%</p>
+          <div className="bg-muted/50 rounded px-3 py-2">
+            <p className="text-xs text-muted-foreground font-medium">
+              Semester 1
+            </p>
+            <p className="font-semibold text-foreground">
+              {sem1Avg.toFixed(1)}%
+            </p>
           </div>
         )}
         {sem2Avg !== null && (
-          <div className="bg-gray-50 rounded px-3 py-2">
-            <p className="text-xs text-gray-500 font-medium">Semester 2</p>
-            <p className="font-semibold text-gray-900">{sem2Avg.toFixed(1)}%</p>
+          <div className="bg-muted/50 rounded px-3 py-2">
+            <p className="text-xs text-muted-foreground font-medium">
+              Semester 2
+            </p>
+            <p className="font-semibold text-foreground">
+              {sem2Avg.toFixed(1)}%
+            </p>
           </div>
         )}
       </div>
 
       {/* Grade distribution */}
       <div>
-        <p className="text-xs font-semibold text-gray-500 uppercase mb-1.5">
+        <p className="text-xs font-semibold text-muted-foreground uppercase mb-1.5">
           Grade Distribution
         </p>
         <div className="flex flex-wrap gap-1.5">
@@ -482,7 +492,7 @@ function EnrollmentPerformanceCard({
       {/* Top/Bottom subjects */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <p className="text-xs font-semibold text-green-600 uppercase mb-1">
+          <p className="text-xs font-semibold text-tone-success-foreground uppercase mb-1">
             Top Subjects
           </p>
           <div className="space-y-0.5">
@@ -490,7 +500,7 @@ function EnrollmentPerformanceCard({
               <div
                 // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton elements never reorder
                 key={i}
-                className="flex justify-between text-xs text-gray-700"
+                className="flex justify-between text-xs text-foreground"
               >
                 <span>{g.subjectDoc?.name ?? "—"}</span>
                 <span className="font-medium">
@@ -501,7 +511,7 @@ function EnrollmentPerformanceCard({
           </div>
         </div>
         <div>
-          <p className="text-xs font-semibold text-red-500 uppercase mb-1">
+          <p className="text-xs font-semibold text-destructive uppercase mb-1">
             Needs Improvement
           </p>
           <div className="space-y-0.5">
@@ -509,7 +519,7 @@ function EnrollmentPerformanceCard({
               <div
                 // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton elements never reorder
                 key={i}
-                className="flex justify-between text-xs text-gray-700"
+                className="flex justify-between text-xs text-foreground"
               >
                 <span>{g.subjectDoc?.name ?? "—"}</span>
                 <span className="font-medium">

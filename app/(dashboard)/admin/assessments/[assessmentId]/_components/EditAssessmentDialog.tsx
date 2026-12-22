@@ -145,7 +145,7 @@ export function EditAssessmentDialog({
                     />
                   </FormControl>
                   {assessment.allocatedMarks > 0 && (
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-muted-foreground">
                       {assessment.allocatedMarks} marks currently allocated
                       across questions (minimum value)
                     </p>

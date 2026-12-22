@@ -6,6 +6,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import {
   Select,
@@ -172,18 +173,18 @@ export function MarkEntryGrid({
         changesRef.current.delete(key);
         setChangeCount(changesRef.current.size);
         recalculateTotal(studentId);
-        inputElement.classList.remove("border-red-500");
+        inputElement.classList.remove("border-destructive");
         return;
       }
 
       const value = parseFloat(rawValue);
 
       if (Number.isNaN(value) || value < 0 || value > maxMarks) {
-        inputElement.classList.add("border-red-500");
+        inputElement.classList.add("border-destructive");
         return;
       }
 
-      inputElement.classList.remove("border-red-500");
+      inputElement.classList.remove("border-destructive");
 
       const key = `${studentId}|${questionId}`;
       changesRef.current.set(key, {
@@ -241,7 +242,7 @@ export function MarkEntryGrid({
   const campusPicker = (
     <div className="flex flex-col gap-1.5 sm:max-w-xs">
       <label
-        className="text-sm font-medium text-gray-700"
+        className="text-sm font-medium text-foreground"
         htmlFor="mark-entry-campus"
       >
         Campus
@@ -275,22 +276,22 @@ export function MarkEntryGrid({
   // No campus chosen yet — the roster cannot be read without one.
   if (!campus) {
     return (
-      <div className="bg-white rounded-lg border p-6 space-y-4">
+      <Card className="gap-4 p-6">
         {campusPicker}
         <div className="flex flex-col items-center justify-center py-12 text-center">
-          <Users className="h-10 w-10 text-gray-300 mb-3" />
-          <p className="text-gray-500 font-medium">
+          <Users className="h-10 w-10 text-muted-foreground/50 mb-3" />
+          <p className="text-muted-foreground font-medium">
             Select a campus to open its mark sheet
           </p>
         </div>
-      </div>
+      </Card>
     );
   }
 
   // Loading state
   if (enrollments === undefined || existingAnswers === undefined) {
     return (
-      <div className="bg-white rounded-lg border p-6 space-y-4">
+      <Card className="gap-4 p-6">
         {campusPicker}
         <Skeleton className="h-6 w-48" />
         <div className="space-y-2">
@@ -299,40 +300,40 @@ export function MarkEntryGrid({
             <Skeleton key={`skeleton-row-${i}`} className="h-10 w-full" />
           ))}
         </div>
-      </div>
+      </Card>
     );
   }
 
   // Empty state — no students enrolled
   if (enrollments.length === 0) {
     return (
-      <div className="bg-white rounded-lg border p-6 space-y-4">
+      <Card className="gap-4 p-6">
         {campusPicker}
         <div className="flex flex-col items-center justify-center py-12 text-center">
-          <Users className="h-10 w-10 text-gray-300 mb-3" />
-          <p className="text-gray-500 font-medium">
+          <Users className="h-10 w-10 text-muted-foreground/50 mb-3" />
+          <p className="text-muted-foreground font-medium">
             No students enrolled in this class
           </p>
-          <p className="text-sm text-gray-400 mt-1">
+          <p className="text-sm text-muted-foreground mt-1">
             Students must be enrolled at this campus in the matching level and
             academic year.
           </p>
         </div>
-      </div>
+      </Card>
     );
   }
 
   return (
-    <div className="bg-white rounded-lg border">
+    <Card className="gap-0 py-0">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 p-4 border-b">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
           {campusPicker}
           <div>
-            <h2 className="text-base font-semibold text-gray-900">
+            <h2 className="text-base font-semibold text-foreground">
               Mark Entry{campusName ? ` · ${campusName}` : ""}
             </h2>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-muted-foreground">
               {enrollments.length} student
               {enrollments.length !== 1 ? "s" : ""} enrolled
             </p>
@@ -364,7 +365,7 @@ export function MarkEntryGrid({
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="sticky left-0 z-10 bg-white min-w-[180px]">
+              <TableHead className="sticky left-0 z-10 bg-card min-w-[180px]">
                 Student
               </TableHead>
               <TableHead className="min-w-[80px]">ID</TableHead>
@@ -372,7 +373,7 @@ export function MarkEntryGrid({
                 <TableHead key={q._id} className="text-center min-w-[80px]">
                   <div className="flex flex-col items-center">
                     <span>Q{q.questionNumber}</span>
-                    <span className="text-xs text-gray-400 font-normal">
+                    <span className="text-xs text-muted-foreground font-normal">
                       /{q.marksAllocated}
                     </span>
                   </div>
@@ -394,22 +395,15 @@ export function MarkEntryGrid({
               return (
                 <TableRow
                   key={enrollment.enrollmentId}
-                  className={cn(isAbsent && "bg-red-50/50")}
+                  className={cn(isAbsent && "bg-tone-danger/15")}
                 >
-                  <TableCell className="sticky left-0 z-10 bg-white font-medium text-sm text-gray-900">
+                  <TableCell className="sticky left-0 z-10 bg-card font-medium text-sm text-foreground">
                     <div className="flex items-center gap-2">
                       {enrollment.studentName}
-                      {isAbsent && (
-                        <Badge
-                          variant="secondary"
-                          className="text-xs bg-red-100 text-red-600"
-                        >
-                          Absent
-                        </Badge>
-                      )}
+                      {isAbsent && <Badge variant="danger">Absent</Badge>}
                     </div>
                   </TableCell>
-                  <TableCell className="text-xs text-gray-500">
+                  <TableCell className="text-xs text-muted-foreground">
                     {enrollment.studentNumber}
                   </TableCell>
                   {assessment.questions.map((q) => {
@@ -439,7 +433,7 @@ export function MarkEntryGrid({
                             "w-16 h-8 text-center text-sm border rounded-md",
                             "focus:outline-none focus:ring-2 focus:ring-school-green/30 focus:border-school-green",
                             "transition-colors",
-                            isAbsent && "bg-gray-100 text-gray-400",
+                            isAbsent && "bg-muted text-muted-foreground",
                           )}
                           aria-label={`Marks for ${enrollment.studentName}, Question ${q.questionNumber}, max ${q.marksAllocated}`}
                         />
@@ -450,11 +444,13 @@ export function MarkEntryGrid({
                     <span
                       className={cn(
                         "font-semibold text-sm",
-                        displayTotal > 0 ? "text-gray-900" : "text-gray-400",
+                        displayTotal > 0
+                          ? "text-foreground"
+                          : "text-muted-foreground",
                       )}
                     >
                       {displayTotal}
-                      <span className="text-xs font-normal text-gray-400">
+                      <span className="text-xs font-normal text-muted-foreground">
                         /{assessment.questionTotal}
                       </span>
                     </span>
@@ -470,7 +466,7 @@ export function MarkEntryGrid({
                           enrollment.studentName,
                         )
                       }
-                      className="text-red-500 hover:text-red-700 hover:bg-red-50"
+                      className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                       aria-label={`Mark ${enrollment.studentName} as absent`}
                     >
                       <UserX className="h-4 w-4 mr-1" />
@@ -487,8 +483,8 @@ export function MarkEntryGrid({
 
       {/* Bottom save bar for mobile */}
       {changeCount > 0 && (
-        <div className="sticky bottom-0 border-t bg-white p-3 flex items-center justify-between sm:hidden">
-          <span className="text-sm text-gray-500">
+        <div className="sticky bottom-0 border-t bg-card p-3 flex items-center justify-between sm:hidden">
+          <span className="text-sm text-muted-foreground">
             {changeCount} unsaved change{changeCount !== 1 ? "s" : ""}
           </span>
           <Button
@@ -502,6 +498,6 @@ export function MarkEntryGrid({
           </Button>
         </div>
       )}
-    </div>
+    </Card>
   );
 }

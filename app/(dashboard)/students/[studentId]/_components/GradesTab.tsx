@@ -84,10 +84,10 @@ export function GradesTab({ studentId }: GradesTabProps) {
   if (!enrollments || enrollments.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <p className="text-lg font-medium text-gray-700">
+        <p className="text-lg font-medium text-foreground">
           No Enrollments Found
         </p>
-        <p className="text-sm text-gray-400 mt-1 max-w-sm">
+        <p className="text-sm text-muted-foreground mt-1 max-w-sm">
           This student has no enrollment history. Create an enrollment first.
         </p>
       </div>
@@ -143,9 +143,9 @@ export function GradesTab({ studentId }: GradesTabProps) {
 
       {/* Summary banner */}
       {averagePercentage !== null && (
-        <div className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg border text-sm">
-          <span className="text-gray-500">Average:</span>
-          <span className="font-semibold text-gray-900">
+        <div className="flex items-center gap-4 p-3 bg-muted/50 rounded-lg border text-sm">
+          <span className="text-muted-foreground">Average:</span>
+          <span className="font-semibold text-foreground">
             {averagePercentage.toFixed(1)}%
           </span>
           <Badge
@@ -155,8 +155,8 @@ export function GradesTab({ studentId }: GradesTabProps) {
           >
             {calculateLetterGrade(averagePercentage)}
           </Badge>
-          <span className="text-gray-400">|</span>
-          <span className="text-gray-500">
+          <span className="text-muted-foreground">|</span>
+          <span className="text-muted-foreground">
             {grades?.length ?? 0} subject{grades?.length !== 1 ? "s" : ""}
           </span>
         </div>
@@ -172,10 +172,10 @@ export function GradesTab({ studentId }: GradesTabProps) {
         </div>
       ) : grades.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-16 text-center">
-          <p className="text-gray-500 font-medium">
+          <p className="text-muted-foreground font-medium">
             No grades yet for this semester
           </p>
-          <p className="text-sm text-gray-400 mt-1">
+          <p className="text-sm text-muted-foreground mt-1">
             Grades update automatically as marks are entered for this
             semester&apos;s assessments (CA-1/2/3).
           </p>
@@ -184,7 +184,7 @@ export function GradesTab({ studentId }: GradesTabProps) {
         <div className="rounded-lg border overflow-hidden">
           <Table>
             <TableHeader>
-              <TableRow className="bg-gray-50">
+              <TableRow className="bg-muted/50">
                 <TableHead>Subject</TableHead>
                 <TableHead className="text-center">CA-1</TableHead>
                 <TableHead className="text-center">CA-2</TableHead>
@@ -223,7 +223,7 @@ export function GradesTab({ studentId }: GradesTabProps) {
                       <>
                         {marks}/{total}
                         {pct !== undefined && (
-                          <span className="text-gray-400 text-xs block">
+                          <span className="text-muted-foreground text-xs block">
                             {pct.toFixed(1)}%
                           </span>
                         )}
@@ -239,7 +239,7 @@ export function GradesTab({ studentId }: GradesTabProps) {
                         ) : (
                           <button
                             type="button"
-                            className="hover:bg-gray-100 rounded px-1.5 py-0.5 transition-colors cursor-pointer"
+                            className="hover:bg-muted rounded px-1.5 py-0.5 transition-colors cursor-pointer"
                             aria-label={`View CA-${caNum} detail for ${g.subjectDoc?.name}`}
                             onClick={() =>
                               setDetailDialog({

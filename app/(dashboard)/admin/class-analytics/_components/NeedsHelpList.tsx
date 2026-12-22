@@ -33,7 +33,7 @@ function GradePill({
 }) {
   return (
     <span className="flex shrink-0 items-center gap-1.5">
-      <span className="tabular-nums text-sm font-medium text-gray-900">
+      <span className="tabular-nums text-sm font-medium text-foreground">
         {formatPercentage(weightedAverage)}
       </span>
       <Badge variant={getLetterGradeTone(letterGrade)}>{letterGrade}</Badge>
@@ -68,7 +68,7 @@ export function NeedsHelpList(props: Props) {
           <ul className="divide-y">
             {props.students.map((student) => (
               <li key={student.studentId} className="py-3">
-                <p className="font-medium text-gray-900">
+                <p className="font-medium text-foreground">
                   {student.studentName}
                 </p>
                 <ul className="mt-1.5 space-y-1">
@@ -77,7 +77,7 @@ export function NeedsHelpList(props: Props) {
                       key={subject.subjectId}
                       className="flex items-center justify-between gap-3"
                     >
-                      <span className="text-sm text-gray-600">
+                      <span className="text-sm text-muted-foreground">
                         {subject.subjectName}
                       </span>
                       <GradePill
@@ -98,10 +98,10 @@ export function NeedsHelpList(props: Props) {
                 className="flex items-center justify-between gap-3 py-3"
               >
                 <span className="min-w-0">
-                  <span className="block truncate font-medium text-gray-900">
+                  <span className="block truncate font-medium text-foreground">
                     {row.studentName}
                   </span>
-                  <span className="block truncate text-xs text-gray-500">
+                  <span className="block truncate text-xs text-muted-foreground">
                     {row.subjectName}
                   </span>
                 </span>

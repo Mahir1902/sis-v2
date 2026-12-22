@@ -260,14 +260,14 @@ export function QuestionManager({
           {/* ── Progress bar ─────────────────────────────────────────── */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-sm">
-              <span className="text-gray-500">Marks Allocated</span>
+              <span className="text-muted-foreground">Marks Allocated</span>
               <span className="font-medium">
                 {existingMarksTotal}{" "}
-                <span className="text-gray-400">/ {totalMarks}</span>
+                <span className="text-muted-foreground">/ {totalMarks}</span>
               </span>
             </div>
             <div
-              className="h-2 rounded-full bg-gray-100 overflow-hidden"
+              className="h-2 rounded-full bg-muted overflow-hidden"
               role="progressbar"
               aria-valuenow={existingMarksTotal}
               aria-valuemin={0}
@@ -279,14 +279,14 @@ export function QuestionManager({
                   existingMarksTotal === totalMarks
                     ? "bg-school-green"
                     : existingMarksTotal > totalMarks
-                      ? "bg-red-500"
+                      ? "bg-destructive"
                       : "bg-school-yellow"
                 }`}
                 style={{ width: `${allocationPercent}%` }}
               />
             </div>
             {remainingMarks > 0 && (
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-muted-foreground">
                 {remainingMarks} marks remaining
               </p>
             )}
@@ -302,7 +302,7 @@ export function QuestionManager({
             <>
               <Separator />
               <div className="space-y-2">
-                <p className="text-sm font-medium text-gray-700">
+                <p className="text-sm font-medium text-foreground">
                   Questions ({existingQuestions.length})
                 </p>
                 <div className="space-y-1.5 max-h-48 overflow-y-auto">
@@ -313,7 +313,7 @@ export function QuestionManager({
                     >
                       {editingId === q._id ? (
                         <>
-                          <span className="text-gray-500 font-medium shrink-0">
+                          <span className="text-muted-foreground font-medium shrink-0">
                             Q{q.questionNumber}
                           </span>
                           <Input
@@ -338,7 +338,7 @@ export function QuestionManager({
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-7 w-7 text-green-600 hover:text-green-700"
+                            className="h-7 w-7 text-tone-success-foreground hover:text-tone-success-foreground"
                             onClick={() => saveEdit(q._id)}
                             aria-label="Save changes"
                           >
@@ -347,7 +347,7 @@ export function QuestionManager({
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-7 w-7 text-gray-400 hover:text-gray-600"
+                            className="h-7 w-7 text-muted-foreground hover:text-foreground"
                             onClick={cancelEdit}
                             aria-label="Cancel editing"
                           >
@@ -356,7 +356,7 @@ export function QuestionManager({
                         </>
                       ) : (
                         <>
-                          <span className="text-gray-700 flex-1">
+                          <span className="text-foreground flex-1">
                             Q{q.questionNumber}
                             {q.questionText ? `: ${q.questionText}` : ""}
                           </span>
@@ -369,7 +369,7 @@ export function QuestionManager({
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-7 w-7 text-gray-400 hover:text-gray-600"
+                            className="h-7 w-7 text-muted-foreground hover:text-foreground"
                             onClick={() => startEdit(q)}
                             aria-label={`Edit question ${q.questionNumber}`}
                           >
@@ -378,7 +378,7 @@ export function QuestionManager({
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-7 w-7 text-gray-400 hover:text-red-500"
+                            className="h-7 w-7 text-muted-foreground hover:text-destructive"
                             onClick={() => handleDelete(q._id)}
                             aria-label={`Delete question ${q.questionNumber}`}
                           >
@@ -409,13 +409,13 @@ export function QuestionManager({
 
                 {/* ── Custom tab ──────────────────────────────────── */}
                 <TabsContent value="custom" className="space-y-3 mt-3">
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-muted-foreground">
                     Add questions with different marks for each.
                   </p>
                   <div className="space-y-2 max-h-52 overflow-y-auto">
                     {customRows.map((row, idx) => (
                       <div key={row.id} className="flex items-center gap-2">
-                        <span className="text-xs text-gray-500 w-8 shrink-0">
+                        <span className="text-xs text-muted-foreground w-8 shrink-0">
                           Q{existingQuestions.length + idx + 1}
                         </span>
                         <Input
@@ -451,7 +451,7 @@ export function QuestionManager({
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-8 w-8 text-gray-400 hover:text-red-500 shrink-0"
+                          className="h-8 w-8 text-muted-foreground hover:text-destructive shrink-0"
                           onClick={() => removeCustomRow(row.id)}
                           disabled={customRows.length <= 1}
                           aria-label={`Remove question row ${idx + 1}`}
@@ -478,16 +478,16 @@ export function QuestionManager({
                   <output
                     className={`block text-xs px-3 py-2 rounded-md ${
                       customTotal === 0
-                        ? "bg-gray-50 text-gray-500"
+                        ? "bg-muted/50 text-muted-foreground"
                         : customFitsRemaining
-                          ? "bg-green-50 text-green-700"
-                          : "bg-red-50 text-red-700"
+                          ? "bg-tone-success/30 text-tone-success-foreground dark:bg-tone-success"
+                          : "bg-tone-danger/30 text-tone-danger-foreground dark:bg-tone-danger"
                     }`}
                     aria-live="polite"
                   >
                     Adding: {customTotal} marks
                     {customTotal > 0 && (
-                      <span className="text-gray-400">
+                      <span className="text-muted-foreground">
                         {" "}
                         (
                         {remainingMarks - customTotal >= 0
@@ -520,7 +520,7 @@ export function QuestionManager({
 
                 {/* ── Quick Fill tab ──────────────────────────────── */}
                 <TabsContent value="quick" className="space-y-3 mt-3">
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-muted-foreground">
                     Add multiple questions with the same marks each.
                   </p>
                   <Form {...quickForm}>
@@ -582,16 +582,16 @@ export function QuestionManager({
                       <output
                         className={`block text-xs px-3 py-2 rounded-md ${
                           quickProjectedTotal === 0
-                            ? "bg-gray-50 text-gray-500"
+                            ? "bg-muted/50 text-muted-foreground"
                             : quickFitsRemaining
-                              ? "bg-green-50 text-green-700"
-                              : "bg-red-50 text-red-700"
+                              ? "bg-tone-success/30 text-tone-success-foreground dark:bg-tone-success"
+                              : "bg-tone-danger/30 text-tone-danger-foreground dark:bg-tone-danger"
                         }`}
                         aria-live="polite"
                       >
                         Projected total: {quickProjectedTotal} marks
                         {quickProjectedTotal > 0 && (
-                          <span className="text-gray-400">
+                          <span className="text-muted-foreground">
                             {" "}
                             (
                             {remainingMarks - quickProjectedTotal >= 0

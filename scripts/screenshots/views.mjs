@@ -156,6 +156,21 @@ export const views = [
     await goto(`/students/${ids.student}`);
     await openTab(page, /report cards/i);
   }),
+  admin("student-assessment-detail-dialog", async ({ goto, ids, page }) => {
+    await goto(`/students/${ids.student}`);
+    await openTab(page, /^grades/i);
+    await openDialog(page, /^View CA-1 detail/);
+  }),
+  admin("student-academic-history-year-open", async ({ goto, ids, page }) => {
+    await goto(`/students/${ids.student}`);
+    await openTab(page, /academic history/i);
+    await page.locator("[data-slot=accordion-trigger]").first().click();
+  }),
+  admin("student-report-card-upload-dialog", async ({ goto, ids, page }) => {
+    await goto(`/students/${ids.student}`);
+    await openTab(page, /report cards/i);
+    await openDialog(page, "Upload", { exact: true });
+  }),
   admin("student-assign-fee-dialog", async ({ goto, ids, page }) => {
     await goto(`/students/${ids.student}`);
     await openTab(page, /fees/i);
@@ -225,6 +240,16 @@ export const views = [
     await goto(`/admin/assessments/${ids.assessment}`);
     await openDialog(page, "Manage questions for this assessment");
   }),
+  admin("assessments-level-picker", ({ goto }) => goto("/admin/assessments")),
+  admin("assessment-edit-dialog", async ({ goto, ids, page }) => {
+    await goto(`/admin/assessments/${ids.assessment}`);
+    await openDialog(page, "Edit assessment");
+  }),
+  admin("assessment-delete-dialog", async ({ goto, ids, page }) => {
+    await goto(`/admin/assessments/${ids.assessment}`);
+    await openDialog(page, "Delete assessment");
+  }),
+  admin("class-analytics-prompt", ({ goto }) => goto("/admin/class-analytics")),
   admin("class-analytics", async ({ goto, ids, page }) => {
     await goto("/admin/class-analytics");
     await choose(page, "Select campus", "Campus 01");

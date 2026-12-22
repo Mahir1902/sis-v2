@@ -2,6 +2,35 @@
 
 ---
 
+## Current Feature: Grades and assessments on theme tokens, PageHeader and Card (2026-12-22)
+**Status**: Implemented on branch `inf/move-sis-v2-grades-and-assessments-screens-to-a4d9` — awaiting review
+**Active Agent**: CODING AGENT
+
+Source: the shadcn survey, Phase 3, the grades and assessments part of five by-area parts. The
+assessments list, an assessment's page with its mark sheet and dialogs, class analytics and the
+student page's Grades, Academic History and Report Cards tabs still used fixed palette classes.
+
+### Devil's Advocate Findings
+- Concern: mark inputs show through the mark sheet's sticky student column or its phone save bar → Mitigation: both keep an opaque `bg-card`; a browser check scrolls the sheet at 375px and reads the computed background.
+- Concern: two grades end up the same colour → Mitigation: grade pills already read `LETTER_GRADE_TONE`; this part changes no grade colour, and a browser check reads each pill's colours.
+- Concern: the invalid-mark red border is added by class name at run time and is never compiled → Mitigation: `border-destructive` is written as a literal in `MarkEntryGrid.tsx`, so Tailwind emits it; a browser check enters a mark over the maximum.
+- Concern: the assessment page loses an action when its header box becomes `PageHeader` → Mitigation: edit, manage questions and delete moved into `actions` unchanged; the harness opens all three dialogs.
+- Concern: a Card clips the mark sheet's sticky save bar → Mitigation: the mark sheet's Card takes no `overflow-hidden`, so the page scroller stays the bar's scroller.
+
+### Sub-tasks
+- [x] 1. 14 files moved to theme tokens and tones; removed from `scripts/colour-tokens/allowlist.mjs` (41 files left).
+- [x] 2. `PageHeader` on the assessments list, an assessment's page (back link, pills and facts in the description, actions) and class analytics.
+- [x] 3. `Card` for the filter bars, empty states, level picker, assessments table, mark sheet and report card tiles.
+- [x] 4. Destructive actions use the `destructive` variant; Active, Semester and Absent pills use Badge tones.
+- [x] 5. Screenshot harness: seven more views (level picker, edit and delete dialogs, analytics prompt, assessment detail dialog, opened academic year, report card upload dialog).
+
+### Follow-ups (not built)
+- The create dialog's Single/Bulk switch and the level picker are still hand-written buttons, now on tokens.
+- Table frames inside the student tabs and the assessment detail dialog stay plain bordered wrappers, as the students list table does.
+- Chart colours on both Recharts charts wait for the dark-mode part.
+
+---
+
 ## Current Feature: Theme tones, PageHeader and Card; students area on theme tokens (2026-12-22)
 **Status**: Implemented on branch `inf/add-theme-tones-and-page-patterns-move-the-sis-c30b` — awaiting review
 **Active Agent**: CODING AGENT

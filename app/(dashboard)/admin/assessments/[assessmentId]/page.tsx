@@ -1,11 +1,11 @@
 "use client";
 
 import { useMutation, useQuery } from "convex/react";
-import { ArrowLeft, BookOpen, Pencil, Settings, Trash2 } from "lucide-react";
-import Link from "next/link";
+import { BookOpen, Pencil, Settings, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { use, useState } from "react";
 import { toast } from "sonner";
+import { PageBackLink, PageHeader } from "@/components/PageHeader";
 import { RoleGate } from "@/components/shared/RoleGate";
 import {
   AlertDialog,
@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
@@ -43,6 +44,11 @@ export default function AssessmentDetailPage({
     </RoleGate>
   );
 }
+
+const ASSESSMENTS_LIST = {
+  href: "/admin/assessments",
+  label: "All Assessments",
+};
 
 function AssessmentDetailContent({
   assessmentId,
@@ -79,23 +85,16 @@ function AssessmentDetailContent({
   if (assessment === null) {
     return (
       <div className="space-y-6">
-        {canBrowse && (
-          <Link
-            href="/admin/assessments"
-            className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 transition-colors"
-            aria-label="Back to all assessments"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            All Assessments
-          </Link>
-        )}
-        <div className="flex flex-col items-center justify-center py-20 text-center bg-white rounded-lg border">
-          <BookOpen className="h-10 w-10 text-gray-300 mb-3" />
-          <p className="text-gray-500 font-medium">Assessment not found</p>
-          <p className="text-sm text-gray-400 mt-1">
+        {canBrowse && <PageBackLink {...ASSESSMENTS_LIST} />}
+        <Card className="items-center gap-0 px-6 py-20 text-center">
+          <BookOpen className="h-10 w-10 text-muted-foreground/50 mb-3" />
+          <p className="text-muted-foreground font-medium">
+            Assessment not found
+          </p>
+          <p className="text-sm text-muted-foreground mt-1">
             This assessment may have been deleted.
           </p>
-        </div>
+        </Card>
       </div>
     );
   }
@@ -104,66 +103,34 @@ function AssessmentDetailContent({
 
   return (
     <div className="space-y-6">
-      {/* Back link */}
-      {canBrowse && (
-        <Link
-          href="/admin/assessments"
-          className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 transition-colors"
-          aria-label="Back to all assessments"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          All Assessments
-        </Link>
-      )}
-
-      {/* Assessment Header Card */}
-      <div className="bg-white rounded-lg border p-6">
-        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-xl font-bold text-gray-900">
-                {assessment.name}
-              </h1>
-              <Badge variant="outline" className="text-xs">
-                CA-{assessment.assessmentNumber}
-              </Badge>
-              <Badge
-                variant="outline"
-                className="text-xs text-blue-600 border-blue-200"
-              >
-                Semester {assessment.semester}
-              </Badge>
-              <Badge
-                className={
-                  assessment.isActive
-                    ? "bg-green-100 text-green-700 border-green-200"
-                    : "bg-gray-100 text-gray-500"
-                }
-              >
+      <PageHeader
+        back={canBrowse ? ASSESSMENTS_LIST : undefined}
+        title={assessment.name}
+        description={
+          <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            <span className="flex flex-wrap items-center gap-2">
+              <Badge variant="outline">CA-{assessment.assessmentNumber}</Badge>
+              <Badge variant="info">Semester {assessment.semester}</Badge>
+              <Badge variant={assessment.isActive ? "success" : "neutral"}>
                 {assessment.isActive ? "Active" : "Inactive"}
               </Badge>
-            </div>
-
-            <p className="text-sm text-gray-600">
-              {assessment.subjectDoc?.name ?? "Unknown Subject"}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500">
+            </span>
+            <span>{assessment.subjectDoc?.name ?? "Unknown Subject"}</span>
+            <span>
+              Total marks: <strong>{assessment.totalMarks}</strong>
+            </span>
+            <span>
+              Questions: <strong>{assessment.questions.length}</strong>
+            </span>
+            {assessment.passingMarks !== undefined && (
               <span>
-                Total marks: <strong>{assessment.totalMarks}</strong>
+                Passing marks: <strong>{assessment.passingMarks}</strong>
               </span>
-              <span>
-                Questions: <strong>{assessment.questions.length}</strong>
-              </span>
-              {assessment.passingMarks !== undefined && (
-                <span>
-                  Passing marks: <strong>{assessment.passingMarks}</strong>
-                </span>
-              )}
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
+            )}
+          </span>
+        }
+        actions={
+          <>
             <Button
               variant="outline"
               size="icon"
@@ -183,24 +150,24 @@ function AssessmentDetailContent({
             <Button
               variant="outline"
               size="icon"
-              className="text-red-500 hover:text-red-600 hover:bg-red-50"
+              className="text-destructive hover:bg-destructive/10 hover:text-destructive"
               onClick={() => setDeleteDialogOpen(true)}
               aria-label="Delete assessment"
             >
               <Trash2 className="h-4 w-4" />
             </Button>
-          </div>
-        </div>
-      </div>
+          </>
+        }
+      />
 
       {/* Conditional content */}
       {!hasQuestions ? (
-        <div className="flex flex-col items-center justify-center py-20 text-center bg-white rounded-lg border">
-          <BookOpen className="h-10 w-10 text-gray-300 mb-3" />
-          <p className="text-gray-500 font-medium">
+        <Card className="items-center gap-0 px-6 py-20 text-center">
+          <BookOpen className="h-10 w-10 text-muted-foreground/50 mb-3" />
+          <p className="text-muted-foreground font-medium">
             Add questions before entering marks
           </p>
-          <p className="text-sm text-gray-400 mt-1">
+          <p className="text-sm text-muted-foreground mt-1">
             Define the questions and their mark allocations first.
           </p>
           <Button
@@ -210,7 +177,7 @@ function AssessmentDetailContent({
           >
             Add Questions
           </Button>
-        </div>
+        </Card>
       ) : (
         <MarkEntryGrid
           assessmentId={assessmentId}
@@ -275,7 +242,7 @@ function AssessmentDetailContent({
           <AlertDialogFooter>
             <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-red-600 hover:bg-red-700 text-white"
+              variant="destructive"
               disabled={isDeleting}
               onClick={async (e) => {
                 e.preventDefault();

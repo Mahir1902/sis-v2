@@ -80,15 +80,19 @@ export function AssessmentDetailDialog({
           </div>
         ) : detail === null ? (
           <div className="py-8 text-center">
-            <p className="text-gray-500 font-medium">No assessment found</p>
-            <p className="text-sm text-gray-400 mt-1">
+            <p className="text-muted-foreground font-medium">
+              No assessment found
+            </p>
+            <p className="text-sm text-muted-foreground mt-1">
               CA-{assessmentNumber} has not been created for this subject yet.
             </p>
           </div>
         ) : detail.questions.length === 0 ? (
           <div className="py-8 text-center">
-            <p className="text-gray-500 font-medium">No questions configured</p>
-            <p className="text-sm text-gray-400 mt-1">
+            <p className="text-muted-foreground font-medium">
+              No questions configured
+            </p>
+            <p className="text-sm text-muted-foreground mt-1">
               This assessment has no questions added yet.
             </p>
           </div>
@@ -99,7 +103,7 @@ export function AssessmentDetailDialog({
             <div className="rounded-lg border overflow-hidden">
               <Table>
                 <TableHeader>
-                  <TableRow className="bg-gray-50">
+                  <TableRow className="bg-muted/50">
                     <TableHead className="w-12">#</TableHead>
                     <TableHead>Question</TableHead>
                     <TableHead className="text-center w-20">Max</TableHead>
@@ -109,12 +113,12 @@ export function AssessmentDetailDialog({
                 <TableBody>
                   {detail.questions.map((q) => (
                     <TableRow key={q.questionNumber}>
-                      <TableCell className="text-gray-500">
+                      <TableCell className="text-muted-foreground">
                         Q{q.questionNumber}
                       </TableCell>
                       <TableCell className="text-sm">
                         {q.questionText || (
-                          <span className="text-gray-400 italic">
+                          <span className="text-muted-foreground italic">
                             No description
                           </span>
                         )}
@@ -126,13 +130,13 @@ export function AssessmentDetailDialog({
                         {q.marksObtained !== null ? (
                           q.marksObtained
                         ) : (
-                          <span className="text-gray-400">—</span>
+                          <span className="text-muted-foreground">—</span>
                         )}
                       </TableCell>
                     </TableRow>
                   ))}
                   {/* Total row */}
-                  <TableRow className="bg-gray-50 font-semibold">
+                  <TableRow className="bg-muted/50 font-semibold">
                     <TableCell />
                     <TableCell>Total</TableCell>
                     <TableCell className="text-center">
@@ -141,7 +145,7 @@ export function AssessmentDetailDialog({
                     <TableCell className="text-center">
                       {detail.totalObtained}
                       {percentage !== null && (
-                        <span className="text-gray-500 text-xs font-normal ml-1">
+                        <span className="text-muted-foreground text-xs font-normal ml-1">
                           ({percentage.toFixed(1)}%)
                         </span>
                       )}
