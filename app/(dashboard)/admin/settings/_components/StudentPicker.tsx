@@ -50,7 +50,7 @@ export function StudentPicker({ value, onChange }: StudentPickerProps) {
   }
   if (students.length === 0) {
     return (
-      <p className="rounded-md border border-dashed p-3 text-sm text-gray-500">
+      <p className="rounded-md border border-dashed p-3 text-sm text-muted-foreground">
         There are no student records yet.{" "}
         <Link
           href="/students"
@@ -77,7 +77,7 @@ export function StudentPicker({ value, onChange }: StudentPickerProps) {
             aria-expanded={open}
             className={cn(
               "w-full justify-between font-normal",
-              !picked && "text-gray-500",
+              !picked && "text-muted-foreground",
             )}
           >
             <span className="truncate">
@@ -114,7 +114,7 @@ export function StudentPicker({ value, onChange }: StudentPickerProps) {
                     )}
                   />
                   <span className="truncate">{student.studentFullName}</span>
-                  <span className="ml-auto text-xs text-gray-500">
+                  <span className="ml-auto text-xs text-muted-foreground">
                     {[student.studentNumber, student.standardLevelName]
                       .filter(Boolean)
                       .join(" · ")}

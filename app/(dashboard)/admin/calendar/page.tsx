@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { PageHeader } from "@/components/PageHeader";
 import { AcademicYearSelect } from "@/components/shared/AcademicYearSelect";
 import { RoleGate } from "@/components/shared/RoleGate";
 import {
@@ -20,6 +21,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Form,
@@ -30,6 +32,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
@@ -82,21 +85,14 @@ function SchoolCalendarContent() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <div className="flex items-center gap-3">
-          <CalendarOff className="h-6 w-6 text-school-green" />
-          <h1 className="text-2xl font-bold text-gray-900">School Calendar</h1>
-        </div>
-        <p className="ml-9 mt-1 text-sm text-gray-500">
-          Closure days and the semester boundary. A closed day counts for nobody
-          in any attendance figure; marks are kept, never deleted.
-        </p>
-      </div>
+      <PageHeader
+        icon={CalendarOff}
+        title="School Calendar"
+        description="Closure days and the semester boundary. A closed day counts for nobody in any attendance figure; marks are kept, never deleted."
+      />
 
       <div className="flex items-center gap-2">
-        <label htmlFor="calendar-year" className="text-sm text-gray-700">
-          Academic year
-        </label>
+        <Label htmlFor="calendar-year">Academic year</Label>
         <AcademicYearSelect
           id="calendar-year"
           years={years}
@@ -119,7 +115,7 @@ function SchoolCalendarContent() {
         current === undefined ? (
         <Skeleton className="h-40 w-full rounded-lg" />
       ) : (
-        <p className="rounded-lg border border-dashed bg-white p-8 text-center text-sm text-gray-500">
+        <p className="rounded-lg border border-dashed bg-card p-8 text-center text-sm text-muted-foreground">
           {current.status === "overlap"
             ? `Today falls inside ${current.years.map((y) => y.name).join(" and ")} — their dates overlap. Choose a year.`
             : years.length === 0
@@ -158,19 +154,19 @@ function SemesterBoundary({ year }: { year: Doc<"academicYears"> }) {
   }
 
   return (
-    <div className="rounded-lg border bg-white p-4">
-      <h2 className="text-sm font-semibold text-gray-900">
+    <Card className="gap-0 p-4">
+      <h2 className="text-sm font-semibold text-foreground">
         Semester 1 end date · {year.name}
       </h2>
-      <p className="mt-0.5 text-xs text-gray-500">
+      <p className="mt-0.5 text-xs text-muted-foreground">
         Semester 2 starts the next day. Until this is set, every attendance
         figure for {year.name} reads "—".
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <input
+        <Input
           type="date"
           aria-label="Semester 1 end date"
-          className="h-9 rounded-md border border-input bg-transparent px-2 text-sm"
+          className="w-auto"
           value={value}
           min={dhakaDate(year.startDate)}
           max={dhakaDate(year.endDate)}
@@ -184,12 +180,12 @@ function SemesterBoundary({ year }: { year: Doc<"academicYears"> }) {
           Save
         </Button>
         {saved && (
-          <span className="text-xs text-gray-500">
+          <span className="text-xs text-muted-foreground">
             Currently {formatDisplayDate(saved)}
           </span>
         )}
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -217,8 +213,8 @@ function ClosureList({
   }
 
   return (
-    <div className="rounded-lg border bg-white">
-      <h2 className="border-b px-4 py-3 text-sm font-semibold text-gray-900">
+    <Card className="gap-0 overflow-hidden py-0">
+      <h2 className="border-b px-4 py-3 text-sm font-semibold text-foreground">
         Closure days
       </h2>
       {closures === undefined ? (
@@ -229,8 +225,8 @@ function ClosureList({
         </div>
       ) : closures.length === 0 ? (
         <div className="py-12 text-center">
-          <p className="text-sm font-medium text-gray-900">No closures yet</p>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="text-sm font-medium text-foreground">No closures yet</p>
+          <p className="mt-1 text-sm text-muted-foreground">
             Add holidays and unplanned closures with the form.
           </p>
         </div>
@@ -248,16 +244,16 @@ function ClosureList({
             <TableBody>
               {closures.map((c) => (
                 <TableRow key={c._id}>
-                  <TableCell className="whitespace-nowrap font-medium text-gray-900">
+                  <TableCell className="whitespace-nowrap font-medium text-foreground">
                     {formatDisplayDate(c.date)}
                   </TableCell>
                   <TableCell>
                     {c.reason}
-                    <span className="block text-xs text-gray-500">
+                    <span className="block text-xs text-muted-foreground">
                       by {c.createdByName}
                     </span>
                   </TableCell>
-                  <TableCell className="text-sm text-gray-700">
+                  <TableCell className="text-sm text-foreground">
                     {c.campuses.length === campuses.length
                       ? "All campuses"
                       : c.campuses.map(nameOf).join(", ")}
@@ -268,7 +264,7 @@ function ClosureList({
                       size="icon"
                       aria-label={`Remove closure on ${formatDisplayDate(c.date)}`}
                       onClick={() => handleRemove(c._id, c.date)}
-                      className="text-gray-400 hover:text-red-600"
+                      className="text-muted-foreground hover:text-destructive"
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>
@@ -279,7 +275,7 @@ function ClosureList({
           </Table>
         </div>
       )}
-    </div>
+    </Card>
   );
 }
 
@@ -342,14 +338,14 @@ function AddClosureForm({
   }
 
   return (
-    <div className="rounded-lg border bg-white p-4">
-      <h2 className="text-sm font-semibold text-gray-900">Add closure</h2>
+    <Card className="gap-0 p-4">
+      <h2 className="text-sm font-semibold text-foreground">Add closure</h2>
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit((v) => submit(v))}
           className="mt-3 space-y-3"
         >
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid gap-2 sm:grid-cols-2">
             <FormField
               control={form.control}
               name="startDate"
@@ -386,7 +382,7 @@ function AddClosureForm({
             />
           </div>
           {existing && (
-            <p className="rounded-md bg-amber-50 px-2 py-1.5 text-xs text-amber-800">
+            <p className="rounded-md bg-tone-caution/30 px-2 py-1.5 text-xs text-tone-caution-foreground">
               {formatDayMonth(existing.date)} is already closed ("
               {existing.reason}"). Campuses you tick are added to it; the
               earlier reason is kept.
@@ -415,10 +411,7 @@ function AddClosureForm({
                   {campuses.map((c) => {
                     const checked = field.value.includes(c._id);
                     return (
-                      <div
-                        key={c._id}
-                        className="flex items-center gap-2 text-sm text-gray-700"
-                      >
+                      <div key={c._id} className="flex items-center gap-2">
                         <Checkbox
                           id={`closure-campus-${c._id}`}
                           checked={checked}
@@ -430,9 +423,12 @@ function AddClosureForm({
                             )
                           }
                         />
-                        <label htmlFor={`closure-campus-${c._id}`}>
+                        <Label
+                          htmlFor={`closure-campus-${c._id}`}
+                          className="font-normal"
+                        >
                           {c.name}
-                        </label>
+                        </Label>
                       </div>
                     );
                   })}
@@ -465,7 +461,7 @@ function AddClosureForm({
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-red-600 text-white hover:bg-red-700"
+              variant="destructive"
               onClick={() => {
                 if (!pending) return;
                 const values = pending;
@@ -478,6 +474,6 @@ function AddClosureForm({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
+    </Card>
   );
 }

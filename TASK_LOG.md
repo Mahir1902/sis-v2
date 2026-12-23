@@ -2,6 +2,35 @@
 
 ---
 
+## Current Feature: Admin screens on theme tokens, PageHeader, Card and shadcn controls (2026-12-22)
+**Status**: Implemented on branch `inf/move-sis-v2-admin-screens-to-tokens-and-shadcn-c6ae` — awaiting review
+**Active Agent**: CODING AGENT
+
+Source: the shadcn survey, Phase 3, the admin part of five by-area parts. Ten admin files held 280
+fixed palette classes, hand-written page titles and bordered boxes, and the student import still
+drew a raw label, raw filter chips and raw row buttons.
+
+### Devil's Advocate Findings
+- Concern: two audit actions or import outcomes end up the same colour → Mitigation: `AUDIT_ACTION_TONE` and the import page's `OUTCOME` are exhaustive `Record` maps; only the two green actions that were near-identical before (collect payment, collect fees) and create share a tone.
+- Concern: the filter chips lose "one filter always applies" on a ToggleGroup, which lets a pressed item be unpressed → Mitigation: the empty value Radix sends is ignored, so the chip stays selected.
+- Concern: the row list loses `aria-current` or keyboard use → Mitigation: each row is a ghost `Button` (a native button) that keeps `aria-current`; its focus ring is drawn inside the clipped list.
+- Concern: the "New Academic Year" entry inside the target-year list stops opening its dialog → Mitigation: it keeps its mouse-down handler on a ghost `Button`; the harness opens the dialog through it.
+- Concern: the import's e2e spec finds the chips by the button role → Mitigation: its `chip` helper now asks for the radio role.
+- Concern: destructive confirm buttons lose their red → Mitigation: they use `AlertDialogAction variant="destructive"`.
+
+### Sub-tasks
+- [x] 1. Screenshot harness: views for the admin dialogs, sheets and the import page with a wrong file, a preview, a rejected row, after a commit and with updates; made-up spreadsheets built in memory (`scripts/screenshots/import-files.mjs`).
+- [x] 2. `components/PageHeader.tsx`: optional `icon`, used by the audit log, promotions, calendar and settings titles.
+- [x] 3. Audit log, subjects, promotions, calendar, settings (page, `PendingInvitesTable`, `ManageAccessSheet`, `InviteUserDialog`, `StudentPicker`) and import-students on theme tokens, Badge tones, `PageHeader` and `Card`.
+- [x] 4. Raw controls replaced: labels → `Label`; the calendar's date input → `Input`; the import filter chips → a single-select `ToggleGroup`; the import row list, the "New Academic Year" entry and the invite alerts' inline actions → `Button`. react-dropzone's hidden input stays.
+- [x] 5. The ten files are off `scripts/colour-tokens/allowlist.mjs` (45 files left).
+
+### Follow-ups (not built)
+- The import page's two progress bars are still hand-drawn; shadcn's Progress is not installed.
+- `school-green` and `school-yellow` still mark the import's changed and derived values, the invite count and the page icons.
+
+---
+
 ## Current Feature: Attendance and shared screens on theme tokens (2026-12-22)
 **Status**: Implemented on branch `inf/move-sis-v2-attendance-and-shared-screens-to-6026` — awaiting review
 **Active Agent**: CODING AGENT
