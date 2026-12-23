@@ -34,6 +34,8 @@ import {
 } from "@/components/ui/table";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
+import type { FeeStatus } from "@/lib/feeCollectionUtils";
+import { FEE_STATUS_TONE } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 
 // ── Types ──────────────────────────────────────────────────────────────────────
@@ -54,7 +56,7 @@ interface FeeRecord {
   originalAmount: number;
   paidAmount: number;
   balance: number;
-  status: string;
+  status: FeeStatus;
   dueDate: number;
   academicYear: Id<"academicYears">;
   appliedDiscounts: AppliedDiscount[];
@@ -70,13 +72,6 @@ interface FeeDetailDialogProps {
   studentId: Id<"students">;
   onCollectFee: () => void;
 }
-
-// ── Status badge styles ────────────────────────────────────────────────────────
-
-const feeStatusStyles: Record<string, string> = {
-  paid: "bg-green-100 text-green-700 border-green-200",
-  unpaid: "bg-red-100 text-red-700 border-red-200",
-};
 
 // ── Main Dialog ────────────────────────────────────────────────────────────────
 
@@ -112,17 +107,20 @@ export function FeeDetailDialog({
         <ScrollArea className="flex-1 -mx-6 px-6">
           <div className="space-y-6 pb-2">
             {/* ── Section 1: Fee Breakdown ─────────────────────────────── */}
-            <div className="bg-gray-50 border rounded-lg p-4 space-y-2">
+            <div className="space-y-2 rounded-lg border bg-muted p-4">
               <div className="flex items-center gap-2 mb-3">
-                <Receipt className="h-4 w-4 text-gray-500" aria-hidden="true" />
-                <h3 className="text-sm font-semibold text-gray-700">
+                <Receipt
+                  className="h-4 w-4 text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <h3 className="text-sm font-semibold text-foreground">
                   Fee Breakdown
                 </h3>
               </div>
 
               {/* Original amount */}
               <div className="flex justify-between text-sm">
-                <span className="text-gray-600">Original Amount</span>
+                <span className="text-muted-foreground">Original Amount</span>
                 <span className="font-medium">
                   ৳{fee.originalAmount.toLocaleString()}
                 </span>
@@ -136,10 +134,10 @@ export function FeeDetailDialog({
                       key={`${String(discount.discountId)}-${idx}`}
                       className="flex justify-between text-sm"
                     >
-                      <span className="text-green-600">
+                      <span className="text-tone-success-foreground">
                         {discount.ruleName}
                         {discount.ruleValue != null && (
-                          <span className="text-green-500 ml-1 text-xs">
+                          <span className="ml-1 text-xs text-tone-success-foreground/80">
                             (
                             {discount.type === "percentage"
                               ? `${discount.ruleValue}%`
@@ -148,15 +146,17 @@ export function FeeDetailDialog({
                           </span>
                         )}
                       </span>
-                      <span className="text-green-600 font-medium">
+                      <span className="font-medium text-tone-success-foreground">
                         -৳{discount.amount.toLocaleString()}
                       </span>
                     </div>
                   ))}
 
                   <div className="flex justify-between text-sm font-medium">
-                    <span className="text-green-700">Total Discounts</span>
-                    <span className="text-green-700">
+                    <span className="text-tone-success-foreground">
+                      Total Discounts
+                    </span>
+                    <span className="text-tone-success-foreground">
                       -৳{totalDiscounts.toLocaleString()}
                     </span>
                   </div>
@@ -167,19 +167,21 @@ export function FeeDetailDialog({
 
               {/* Paid */}
               <div className="flex justify-between text-sm">
-                <span className="text-gray-600">Paid</span>
-                <span className="font-medium text-green-700">
+                <span className="text-muted-foreground">Paid</span>
+                <span className="font-medium text-tone-success-foreground">
                   ৳{fee.paidAmount.toLocaleString()}
                 </span>
               </div>
 
               {/* Balance */}
               <div className="flex justify-between text-sm">
-                <span className="text-gray-600">Balance</span>
+                <span className="text-muted-foreground">Balance</span>
                 <span
                   className={cn(
                     "font-medium",
-                    fee.balance > 0 ? "text-red-600" : "text-green-700",
+                    fee.balance > 0
+                      ? "text-destructive"
+                      : "text-tone-success-foreground",
                   )}
                 >
                   ৳{fee.balance.toLocaleString()}
@@ -188,19 +190,16 @@ export function FeeDetailDialog({
 
               {/* Status */}
               <div className="flex justify-between items-center text-sm">
-                <span className="text-gray-600">Status</span>
-                <Badge
-                  variant="outline"
-                  className={feeStatusStyles[fee.status]}
-                >
+                <span className="text-muted-foreground">Status</span>
+                <Badge variant={FEE_STATUS_TONE[fee.status]}>
                   {fee.status}
                 </Badge>
               </div>
 
               {/* Due date */}
               <div className="flex justify-between text-sm">
-                <span className="text-gray-600">Due Date</span>
-                <span className="text-gray-700">
+                <span className="text-muted-foreground">Due Date</span>
+                <span className="text-foreground">
                   {format(new Date(fee.dueDate), "dd/MM/yyyy")}
                 </span>
               </div>
@@ -256,8 +255,13 @@ function PaymentHistorySection({ feeId }: { feeId: Id<"studentFees"> }) {
   return (
     <div>
       <div className="flex items-center gap-2 mb-3">
-        <CreditCard className="h-4 w-4 text-gray-500" aria-hidden="true" />
-        <h3 className="text-sm font-semibold text-gray-700">Payment History</h3>
+        <CreditCard
+          className="h-4 w-4 text-muted-foreground"
+          aria-hidden="true"
+        />
+        <h3 className="text-sm font-semibold text-foreground">
+          Payment History
+        </h3>
       </div>
 
       {transactions === undefined ? (
@@ -270,16 +274,18 @@ function PaymentHistorySection({ feeId }: { feeId: Id<"studentFees"> }) {
       ) : transactions.length === 0 ? (
         <div className="text-center py-8 border border-dashed rounded-lg">
           <CreditCard
-            className="h-8 w-8 text-gray-300 mx-auto mb-2"
+            className="mx-auto mb-2 h-8 w-8 text-muted-foreground/50"
             aria-hidden="true"
           />
-          <p className="text-sm text-gray-500">No payments recorded yet</p>
+          <p className="text-sm text-muted-foreground">
+            No payments recorded yet
+          </p>
         </div>
       ) : (
         <div className="rounded-lg border overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-gray-50">
+              <TableRow className="bg-muted hover:bg-muted">
                 <TableHead className="text-xs">Date</TableHead>
                 <TableHead className="text-xs text-right">Amount</TableHead>
                 <TableHead className="text-xs">Mode</TableHead>
@@ -294,7 +300,7 @@ function PaymentHistorySection({ feeId }: { feeId: Id<"studentFees"> }) {
                   <TableRow
                     key={txn._id}
                     className={cn(
-                      txn.voidedAt !== undefined && "text-gray-500",
+                      txn.voidedAt !== undefined && "text-muted-foreground",
                     )}
                   >
                     <TableCell className="text-sm">
@@ -304,33 +310,23 @@ function PaymentHistorySection({ feeId }: { feeId: Id<"studentFees"> }) {
                       className={cn(
                         "text-sm text-right font-medium",
                         txn.voidedAt === undefined
-                          ? "text-green-700"
+                          ? "text-tone-success-foreground"
                           : "line-through",
                       )}
                     >
                       ৳{txn.amount.toLocaleString()}
                     </TableCell>
-                    <TableCell className="text-sm text-gray-600">
+                    <TableCell className="text-sm text-muted-foreground">
                       {txn.paymentMode}
                     </TableCell>
-                    <TableCell className="text-sm text-gray-500 font-mono text-xs">
+                    <TableCell className="font-mono text-xs text-muted-foreground">
                       {txn.referenceNumber ?? "—"}
                     </TableCell>
                     <TableCell>
                       {txn.voidedAt !== undefined ? (
-                        <Badge
-                          variant="outline"
-                          className="bg-red-400/40 text-red-700 border-transparent"
-                        >
-                          Voided
-                        </Badge>
+                        <Badge variant="danger">Voided</Badge>
                       ) : (
-                        <Badge
-                          variant="outline"
-                          className="bg-green-400/40 text-green-700 border-transparent"
-                        >
-                          Live
-                        </Badge>
+                        <Badge variant="success">Live</Badge>
                       )}
                     </TableCell>
                   </TableRow>
@@ -446,10 +442,10 @@ function ApplyDiscountSubDialog({
           ) : activeRules.length === 0 ? (
             <div className="text-center py-6 border border-dashed rounded-lg">
               <Tag
-                className="h-8 w-8 text-gray-300 mx-auto mb-2"
+                className="mx-auto mb-2 h-8 w-8 text-muted-foreground/50"
                 aria-hidden="true"
               />
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-muted-foreground">
                 No active discount rules available
               </p>
             </div>
@@ -458,7 +454,7 @@ function ApplyDiscountSubDialog({
               <div className="space-y-1.5">
                 <label
                   htmlFor="discount-rule-select"
-                  className="text-sm font-medium text-gray-700"
+                  className="text-sm font-medium text-foreground"
                 >
                   Discount Rule
                 </label>
@@ -473,7 +469,7 @@ function ApplyDiscountSubDialog({
                     {activeRules.map((rule) => (
                       <SelectItem key={rule._id} value={String(rule._id)}>
                         {rule.name}{" "}
-                        <span className="text-gray-400">
+                        <span className="text-muted-foreground">
                           (
                           {rule.discountType === "percentage"
                             ? `${rule.amount}%`
@@ -488,8 +484,8 @@ function ApplyDiscountSubDialog({
 
               {/* Discount preview */}
               {selectedRule && (
-                <div className="bg-green-50 border border-green-200 rounded-lg p-3">
-                  <p className="text-sm text-green-700">
+                <div className="rounded-lg border border-tone-success bg-tone-success/30 p-3">
+                  <p className="text-sm text-tone-success-foreground">
                     This will apply a{" "}
                     <span className="font-bold">
                       ৳{previewAmount.toLocaleString()}
@@ -497,7 +493,7 @@ function ApplyDiscountSubDialog({
                     discount
                   </p>
                   {selectedRule.discountType === "percentage" && (
-                    <p className="text-xs text-green-600 mt-1">
+                    <p className="mt-1 text-xs text-tone-success-foreground">
                       {selectedRule.amount}% of ৳
                       {fee.originalAmount.toLocaleString()}
                       {selectedRule.maxDiscountAmount
@@ -505,7 +501,7 @@ function ApplyDiscountSubDialog({
                         : ""}
                     </p>
                   )}
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     New balance: ৳
                     {(fee.balance - previewAmount).toLocaleString()}
                   </p>

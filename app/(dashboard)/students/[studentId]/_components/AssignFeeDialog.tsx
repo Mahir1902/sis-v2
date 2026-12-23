@@ -159,7 +159,7 @@ export function AssignFeeDialog({
             {structures === undefined ? (
               <Skeleton className="h-10 w-full" />
             ) : structures.length === 0 ? (
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-muted-foreground">
                 No assignable fee structures available for this student&apos;s
                 level.
               </p>
@@ -178,7 +178,7 @@ export function AssignFeeDialog({
                   {structures.map((s) => (
                     <SelectItem key={s._id} value={s._id}>
                       <span className="capitalize">{s.name}</span>
-                      <span className="text-gray-400 ml-2">
+                      <span className="ml-2 text-muted-foreground">
                         ৳{s.baseAmount.toLocaleString()} &middot; {s.frequency}
                       </span>
                     </SelectItem>
@@ -193,7 +193,7 @@ export function AssignFeeDialog({
             <div className="space-y-2">
               <Label htmlFor="billing-month">Billing Month</Label>
               {availableMonths.length === 0 ? (
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-muted-foreground">
                   All months for this fee structure are already assigned.
                 </p>
               ) : (
@@ -221,12 +221,14 @@ export function AssignFeeDialog({
 
           {/* Fee amount preview */}
           {selectedStructure && (
-            <div className="bg-gray-50 rounded-lg p-3 border">
-              <p className="text-xs text-gray-500 font-medium">Amount</p>
-              <p className="text-lg font-bold text-gray-900 mt-0.5">
+            <div className="rounded-lg border bg-muted p-3">
+              <p className="text-xs font-medium text-muted-foreground">
+                Amount
+              </p>
+              <p className="text-lg font-bold text-foreground mt-0.5">
                 ৳{selectedStructure.baseAmount.toLocaleString()}
               </p>
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="mt-1 text-xs text-muted-foreground">
                 Will be added as unpaid
               </p>
             </div>

@@ -5,9 +5,11 @@ import { format } from "date-fns";
 import { ChevronRight, Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { PageHeader } from "@/components/PageHeader";
 import { RoleGate } from "@/components/shared/RoleGate";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
@@ -31,10 +33,10 @@ function FeesPageContent() {
     return (
       <div className="space-y-4">
         <Skeleton className="h-8 w-48" />
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div className="space-y-2">
           {Array.from({ length: 8 }).map((_, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton elements never reorder
-            <Skeleton key={i} className="h-32 rounded-lg" />
+            <Skeleton key={i} className="h-12 rounded-lg" />
           ))}
         </div>
       </div>
@@ -44,22 +46,24 @@ function FeesPageContent() {
   if (levels.length === 0) {
     return (
       <div className="space-y-6">
-        <h1 className="text-2xl font-bold text-gray-900">Fee Structures</h1>
-        <div className="flex flex-col items-center justify-center py-20 text-center bg-white rounded-lg border">
-          <p className="text-gray-500 font-medium">No standard levels found</p>
-          <p className="text-sm text-gray-400 mt-1">
+        <PageHeader title="Fee Structures" />
+        <Card className="items-center justify-center gap-0 py-20 text-center">
+          <p className="font-medium text-muted-foreground">
+            No standard levels found
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
             Add standard levels before managing fee structures.
           </p>
-        </div>
+        </Card>
       </div>
     );
   }
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Fee Structures</h1>
+      <PageHeader title="Fee Structures" />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-5 gap-4">
+      <Card className="gap-0 divide-y overflow-hidden py-0">
         {levels.map((level) => {
           const levelFees = allFees.filter(
             (f) => f.standardLevel === level._id,
@@ -70,39 +74,27 @@ function FeesPageContent() {
               : null;
 
           return (
-            <Link
+            <div
               key={level._id}
-              href={`/fees/${level._id}`}
-              className="block"
-              aria-label={`View fee structure for ${level.name}`}
+              className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/50"
             >
-              <div className="bg-white border rounded-lg p-4 space-y-3 hover:border-gray-300 hover:shadow-sm transition-all cursor-pointer group">
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-semibold text-sm text-gray-900">
+              <Link
+                href={`/fees/${level._id}`}
+                className="flex min-w-0 flex-1 flex-col gap-1.5 xl:flex-row xl:items-center xl:gap-4"
+                aria-label={`View fee structure for ${level.name}`}
+              >
+                <span className="flex shrink-0 items-baseline gap-2 xl:w-52">
+                  <span className="text-sm font-semibold text-foreground">
                     {level.name}
-                  </h3>
-                  <div className="flex items-center gap-1.5">
-                    <div className="flex-shrink-0 w-7 h-7 rounded-full bg-school-green/10 flex items-center justify-center">
-                      <span className="text-xs font-bold text-school-green">
-                        {levelFees.length}
-                      </span>
-                    </div>
-                    <ChevronRight className="h-4 w-4 text-gray-400 group-hover:text-gray-600 transition-colors" />
-                  </div>
-                </div>
-                <div className="space-y-0.5">
-                  <p className="text-xs text-gray-500">
-                    Total Fee Types: {levelFees.length}
-                  </p>
-                  {lastUpdated && (
-                    <p className="text-xs text-gray-400">
-                      Last updated:{" "}
-                      {format(new Date(lastUpdated), "dd MMM yyyy")}
-                    </p>
-                  )}
-                </div>
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    {levelFees.length === 1
+                      ? "1 fee type"
+                      : `${levelFees.length} fee types`}
+                  </span>
+                </span>
                 {levelFees.length > 0 && (
-                  <div className="flex flex-wrap gap-1">
+                  <span className="flex min-w-0 flex-1 flex-wrap gap-1">
                     {levelFees.map((f) => (
                       <Badge
                         key={f._id}
@@ -112,27 +104,36 @@ function FeesPageContent() {
                         {f.feeType}
                       </Badge>
                     ))}
-                  </div>
+                  </span>
                 )}
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="w-full text-xs"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    setCreateFor(level._id);
-                  }}
-                  aria-label={`Add fee type for ${level.name}`}
-                >
-                  <Plus className="h-3.5 w-3.5 mr-1" />
-                  Add Fee Type
-                </Button>
-              </div>
-            </Link>
+                {lastUpdated && (
+                  <span className="shrink-0 text-xs text-muted-foreground">
+                    Last updated: {format(new Date(lastUpdated), "dd MMM yyyy")}
+                  </span>
+                )}
+              </Link>
+              <Button
+                size="sm"
+                variant="outline"
+                className="shrink-0 text-xs"
+                onClick={() => setCreateFor(level._id)}
+                aria-label={`Add fee type for ${level.name}`}
+              >
+                <Plus className="h-3.5 w-3.5 sm:mr-1" />
+                <span className="hidden sm:inline">Add Fee Type</span>
+              </Button>
+              <Link
+                href={`/fees/${level._id}`}
+                aria-hidden="true"
+                tabIndex={-1}
+                className="shrink-0"
+              >
+                <ChevronRight className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-foreground" />
+              </Link>
+            </div>
           );
         })}
-      </div>
+      </Card>
 
       {createFor && (
         <CreateFeeDialog

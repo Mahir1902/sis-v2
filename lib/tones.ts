@@ -6,6 +6,10 @@
  * The maps below are exhaustive records, so a new status or mark does not
  * compile until it is given a tone.
  */
+import type { Doc } from "@/convex/_generated/dataModel";
+import type { FeeStatus } from "@/lib/feeCollectionUtils";
+import type { feeTypes } from "@/lib/validations/feesSchema";
+
 export const TONES = [
   "success",
   "info",
@@ -33,6 +37,47 @@ export const STUDENT_STATUS_TONE: Record<StudentStatus, Tone> = {
   withdrawn: "neutral",
   suspended: "warning",
   expelled: "danger",
+};
+
+export const FEE_STATUS_TONE: Record<FeeStatus, Tone> = {
+  paid: "success",
+  unpaid: "danger",
+};
+
+export type ReceiptStatus = Doc<"receipts">["status"];
+
+export const RECEIPT_STATUS_TONE: Record<ReceiptStatus, Tone> = {
+  issued: "success",
+  voided: "neutral",
+};
+
+/** A fee collection session in the transaction log. */
+export type SessionStatus = Doc<"feeCollectionSessions">["status"];
+
+export const SESSION_STATUS_TONE: Record<SessionStatus, Tone> = {
+  completed: "success",
+  voided: "danger",
+};
+
+export type PaymentMode = Doc<"feeCollectionSessions">["paymentMode"];
+
+export const PAYMENT_MODE_TONE: Record<PaymentMode, Tone> = {
+  Cash: "success",
+  "Bank Transfer": "info",
+  Cheque: "caution",
+  UPI: "highlight",
+  Online: "neutral",
+};
+
+export type FeeType = (typeof feeTypes)[number];
+
+export const FEE_TYPE_TONE: Record<FeeType, Tone> = {
+  admission: "success",
+  tuition: "info",
+  registration: "caution",
+  library: "highlight",
+  sports: "warning",
+  computer: "neutral",
 };
 
 export type AttendanceStatus = "present" | "late" | "absent";

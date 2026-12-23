@@ -4,9 +4,11 @@ import { useQuery } from "convex/react";
 import { DollarSign, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { PageHeader } from "@/components/PageHeader";
 import { RoleGate } from "@/components/shared/RoleGate";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -26,6 +28,7 @@ import {
 } from "@/components/ui/table";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
+import { FEE_STATUS_TONE } from "@/lib/tones";
 
 // `name` is optional because `students.studentFullName` was widened for the
 // Excel import (#93). An unnamed record shows an em-dash, never invented
@@ -39,11 +42,6 @@ function getInitials(name: string | undefined) {
     .join("")
     .toUpperCase();
 }
-
-const statusStyles: Record<string, string> = {
-  paid: "bg-green-100 text-green-700 border-green-200",
-  unpaid: "bg-red-100 text-red-700 border-red-200",
-};
 
 export default function StudentFeesPage() {
   return (
@@ -98,12 +96,12 @@ function StudentFeesPageContent() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Student Fees</h1>
+      <PageHeader title="Student Fees" />
 
       {/* Filters */}
-      <div className="bg-white rounded-lg border p-4 flex flex-wrap gap-3">
+      <Card className="flex-row flex-wrap gap-3 p-4">
         <div className="relative flex-1 min-w-48">
-          <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-gray-400" />
+          <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
           <Input
             placeholder="Search by name or ID…"
             value={search}
@@ -137,19 +135,19 @@ function StudentFeesPageContent() {
             ))}
           </SelectContent>
         </Select>
-      </div>
+      </Card>
 
       {/* Table */}
       {filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20 bg-white rounded-lg border text-center">
-          <DollarSign className="h-10 w-10 text-gray-300 mb-3" />
-          <p className="text-gray-500 font-medium">No students found</p>
-        </div>
+        <Card className="items-center justify-center gap-0 py-20 text-center">
+          <DollarSign className="mb-3 h-10 w-10 text-muted-foreground/50" />
+          <p className="font-medium text-muted-foreground">No students found</p>
+        </Card>
       ) : (
-        <div className="bg-white rounded-lg border overflow-x-auto">
+        <Card className="gap-0 overflow-x-auto py-0">
           <Table>
             <TableHeader>
-              <TableRow className="bg-gray-50">
+              <TableRow className="bg-muted hover:bg-muted">
                 <TableHead>Student</TableHead>
                 <TableHead>Level</TableHead>
                 <TableHead>Year</TableHead>
@@ -171,7 +169,7 @@ function StudentFeesPageContent() {
               ))}
             </TableBody>
           </Table>
-        </div>
+        </Card>
       )}
     </div>
   );
@@ -205,10 +203,7 @@ function StudentFeeRow({
     fees === undefined ? "loading" : totalBalance <= 0 ? "paid" : "unpaid";
 
   return (
-    <TableRow
-      onClick={onClick}
-      className="cursor-pointer hover:bg-gray-50 transition-colors"
-    >
+    <TableRow onClick={onClick} className="cursor-pointer transition-colors">
       <TableCell>
         <div className="flex items-center gap-3">
           <Avatar className="h-8 w-8">
@@ -225,35 +220,39 @@ function StudentFeeRow({
             </AvatarFallback>
           </Avatar>
           <div>
-            <p className="font-medium text-sm text-gray-900">
+            <p className="font-medium text-sm text-foreground">
               {student.studentFullName ?? (
-                <span className="italic text-gray-400">Name not recorded</span>
+                <span className="italic text-muted-foreground">
+                  Name not recorded
+                </span>
               )}
             </p>
-            <p className="text-xs text-gray-500">{student.studentNumber}</p>
+            <p className="text-xs text-muted-foreground">
+              {student.studentNumber}
+            </p>
           </div>
         </div>
       </TableCell>
-      <TableCell className="text-sm text-gray-600">
+      <TableCell className="text-sm text-muted-foreground">
         {student.standardLevelName ?? "—"}
       </TableCell>
-      <TableCell className="text-sm text-gray-600">
+      <TableCell className="text-sm text-muted-foreground">
         {student.academicYearName ?? "—"}
       </TableCell>
       <TableCell className="text-right text-sm">
         {fees === undefined ? "—" : `৳${totalFees.toLocaleString()}`}
       </TableCell>
-      <TableCell className="text-right text-sm text-green-700">
+      <TableCell className="text-right text-sm text-tone-success-foreground">
         {fees === undefined ? "—" : `৳${totalPaid.toLocaleString()}`}
       </TableCell>
       <TableCell
-        className={`text-right text-sm font-medium ${totalBalance > 0 ? "text-red-600" : "text-gray-900"}`}
+        className={`text-right text-sm font-medium ${totalBalance > 0 ? "text-destructive" : "text-foreground"}`}
       >
         {fees === undefined ? "—" : `৳${totalBalance.toLocaleString()}`}
       </TableCell>
       <TableCell>
         {overallStatus !== "loading" && (
-          <Badge variant="outline" className={statusStyles[overallStatus]}>
+          <Badge variant={FEE_STATUS_TONE[overallStatus]}>
             {overallStatus}
           </Badge>
         )}

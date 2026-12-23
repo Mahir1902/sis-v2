@@ -3,7 +3,6 @@ import {
   formatCurrency,
   formatLineItem,
   formatTransactionDate,
-  getStatusBadgeStyle,
 } from "./transactionLogUtils";
 
 describe("formatCurrency", () => {
@@ -46,23 +45,6 @@ describe("formatTransactionDate", () => {
     expect(result).toContain("Dec");
     expect(result).toContain("25");
     expect(result).toContain("2024");
-  });
-});
-
-describe("getStatusBadgeStyle", () => {
-  it("returns green style for completed status", () => {
-    const style = getStatusBadgeStyle("completed");
-    expect(style).toContain("green");
-  });
-
-  it("returns red style for voided status", () => {
-    const style = getStatusBadgeStyle("voided");
-    expect(style).toContain("red");
-  });
-
-  it("returns gray style for unknown status", () => {
-    const style = getStatusBadgeStyle("unknown");
-    expect(style).toContain("gray");
   });
 });
 

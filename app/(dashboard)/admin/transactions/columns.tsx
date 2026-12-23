@@ -4,9 +4,14 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { Badge } from "@/components/ui/badge";
 import type { Id } from "@/convex/_generated/dataModel";
 import {
+  PAYMENT_MODE_TONE,
+  type PaymentMode,
+  SESSION_STATUS_TONE,
+  type SessionStatus,
+} from "@/lib/tones";
+import {
   formatCurrency,
   formatTransactionDate,
-  getStatusBadgeStyle,
 } from "@/lib/transactionLogUtils";
 
 export type SessionRow = {
@@ -14,20 +19,12 @@ export type SessionRow = {
   transactionDate: number;
   campus: string | null;
   totalAmount: number;
-  paymentMode: string;
-  status: "completed" | "voided";
+  paymentMode: PaymentMode;
+  status: SessionStatus;
   feeCount: number;
   studentName: string;
   studentNumber: string;
   collectedByName: string;
-};
-
-const PAYMENT_MODE_STYLES: Record<string, string> = {
-  Cash: "bg-emerald-400/40 text-emerald-700",
-  "Bank Transfer": "bg-blue-400/40 text-blue-700",
-  Cheque: "bg-amber-400/40 text-amber-700",
-  UPI: "bg-violet-400/40 text-violet-700",
-  Online: "bg-cyan-400/40 text-cyan-700",
 };
 
 export const columns: ColumnDef<SessionRow>[] = [
@@ -72,19 +69,11 @@ export const columns: ColumnDef<SessionRow>[] = [
   {
     accessorKey: "paymentMode",
     header: "Payment Mode",
-    cell: ({ row }) => {
-      const mode = row.original.paymentMode;
-      return (
-        <Badge
-          variant="secondary"
-          className={
-            PAYMENT_MODE_STYLES[mode] ?? "bg-gray-400/40 text-gray-700"
-          }
-        >
-          {mode}
-        </Badge>
-      );
-    },
+    cell: ({ row }) => (
+      <Badge variant={PAYMENT_MODE_TONE[row.original.paymentMode]}>
+        {row.original.paymentMode}
+      </Badge>
+    ),
   },
   {
     accessorKey: "collectedByName",
@@ -97,10 +86,7 @@ export const columns: ColumnDef<SessionRow>[] = [
     accessorKey: "status",
     header: "Status",
     cell: ({ row }) => (
-      <Badge
-        variant="secondary"
-        className={getStatusBadgeStyle(row.original.status)}
-      >
+      <Badge variant={SESSION_STATUS_TONE[row.original.status]}>
         {row.original.status === "completed" ? "Completed" : "Voided"}
       </Badge>
     ),
